@@ -1,0 +1,66 @@
+[
+  {
+    "id": "health-learning-articles",
+    "title": "Health Learning Articles",
+    "subtitle": "A practical collection for safer daily health decisions.",
+    "content": "This collection introduces reliable habits across medicine safety, lifestyle choices, and preventive health awareness. Start here to build confidence in understanding common health topics, risk signals, and when to seek professional advice.",
+    "image": "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=80"
+  },
+  {
+    "id": "cardio-fitness",
+    "title": "Learn About Cardio Fitness",
+    "subtitle": "How heart health habits improve long-term outcomes.",
+    "content": "Cardio fitness supports blood pressure control, heart efficiency, and improved energy. A balanced plan combines walking, moderate exercise, stress control, and regular checkups. Begin with small goals and increase activity gradually based on your clinician's guidance.",
+    "image": "https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=1200&q=80"
+  },
+  {
+    "id": "hearing-health",
+    "title": "Why Hearing Health Matters",
+    "subtitle": "Protect hearing early to reduce social and cognitive strain.",
+    "content": "Hearing changes can affect communication, confidence, and cognitive load over time. Reduce prolonged noise exposure, use protective devices in high-noise environments, and seek hearing checks if you notice persistent ringing or speech clarity issues.",
+    "image": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80"
+  },
+  {
+    "id": "handwashing-protection",
+    "title": "How Handwashing Protects Your Health",
+    "subtitle": "Simple hygiene with significant infection prevention value.",
+    "content": "Correct handwashing lowers transmission of respiratory and gastrointestinal infections. Wash hands with soap for at least 20 seconds, especially before meals, after public exposure, and after handling medicines for vulnerable family members.",
+    "image": "https://images.unsplash.com/photo-1584744982491-665216d95f8b?auto=format&fit=crop&w=1200&q=80"
+  },
+  {
+    "id": "sleep-habits",
+    "title": "Understanding Good Sleep Habits",
+    "subtitle": "Sleep quality is a core pillar of health stability.",
+    "content": "Consistent sleep timing improves mood, immunity, and metabolic regulation. Keep a calm bedtime routine, reduce late caffeine and screen exposure, and seek clinical advice if snoring, daytime fatigue, or insomnia persist for weeks.",
+    "image": "https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=1200&q=80"
+  },
+  {
+    "id": "mental-health-stress",
+    "title": "Introduction to Mental Health & Stress",
+    "subtitle": "Recognize stress signals before they become persistent burdens.",
+    "content": "Mental health includes emotional resilience, sleep quality, and coping capacity. Daily habits such as brief exercise, structured breaks, and social support help. Persistent anxiety, low mood, or concentration issues should be discussed with trained professionals.",
+    "image": "https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=1200&q=80"
+  },
+  {
+    "id": "medication-tracking",
+    "title": "Tracking Your Medications Safely",
+    "subtitle": "Prevent missed doses and dangerous duplicate therapy.",
+    "content": "Maintain an updated medicine list including dose, timing, and purpose. Use reminders, pill organizers, and pharmacist review for complex schedules. Always confirm interactions before adding over-the-counter medicines or supplements.",
+    "image": "https://images.unsplash.com/photo-1580281657527-47f249e8f4df?auto=format&fit=crop&w=1200&q=80"
+  },
+  {
+    "id": "nutrition-immunity",
+    "title": "Basics of Nutrition & Immunity",
+    "subtitle": "Balanced eating supports recovery and medication tolerance.",
+    "content": "Immune resilience benefits from diverse whole foods, hydration, and adequate protein. Prioritize vegetables, fruits, fiber, and healthy fats while minimizing excess sugar and ultra-processed foods. Discuss tailored plans for diabetes, kidney disease, or cardiac care.",
+    "image": "https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1200&q=80"
+  },
+  {
+    "id": "preventive-healthcare",
+    "title": "Preventive Healthcare Basics",
+    "subtitle": "Early screening and vaccination reduce avoidable complications.",
+    "content": "Preventive care includes routine blood pressure checks, vaccination updates, age-appropriate screenings, and timely follow-up. Early detection leads to simpler treatment pathways and better long-term outcomes for families and communities.",
+    "image": "https://images.unsplash.com/photo-1579684288361-5c1a295d7f26?auto=format&fit=crop&w=1200&q=80"
+  }
+]
+

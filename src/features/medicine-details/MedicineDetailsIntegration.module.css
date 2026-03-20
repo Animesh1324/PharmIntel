@@ -1,0 +1,491 @@
+/* MedicineDetailsIntegration Styles */
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+    background: #f5f7fa;
+}
+
+.section {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+
+    h3 {
+        font-size: 18px;
+        font-weight: 600;
+        color: #1e293b;
+        margin: 0 0 16px 0;
+    }
+
+    h4 {
+        font-size: 14px;
+        font-weight: 600;
+        color: #1e293b;
+        margin: 12px 0 8px 0;
+    }
+}
+
+/* Forms */
+.profileForm,
+.prescriptionForm {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+
+    label {
+        font-weight: 600;
+        font-size: 13px;
+        color: #475569;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 6px;
+    }
+
+    input,
+    select {
+        padding: 10px 12px;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        font-size: 14px;
+        color: #1e293b;
+        background: white;
+        transition: all 0.2s;
+
+        &:focus {
+            outline: none;
+            border-color: #0ea5e9;
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+
+        &:hover {
+            border-color: #cbd5e1;
+        }
+    }
+
+    input[type='checkbox'] {
+        width: 18px;
+        height: 18px;
+        margin-right: 8px;
+        cursor: pointer;
+    }
+}
+
+.inputRow {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+
+    input {
+        flex: 1;
+    }
+
+    select {
+        width: 90px;
+    }
+}
+
+.validateBtn,
+.exportBtn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 16px;
+}
+
+.validateBtn {
+    background: #0ea5e9;
+    color: white;
+    width: 100%;
+
+    &:hover {
+        background: #0284c7;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(14, 165, 233, 0.4);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+}
+
+.exportBtn {
+    background: #f1f5f9;
+    color: #1e293b;
+    width: 100%;
+    margin-top: 8px;
+    border: 1px solid #e2e8f0;
+
+    &:hover {
+        background: #e2e8f0;
+    }
+}
+
+/* Validation Results */
+.resultCard {
+    background: linear-gradient(135deg, #fafbfc 0%, #f1f5f9 100%);
+    border-radius: 8px;
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+}
+
+.statusBox {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background: white;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    border: 2px solid #e2e8f0;
+}
+
+.statusIndicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 24px;
+}
+
+.checkmark {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.xmark {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.statusText {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
+    flex: 1;
+}
+
+.safetyScore {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+
+    strong {
+        font-size: 13px;
+        color: #64748b;
+    }
+}
+
+.scoreBar {
+    width: 150px;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.scoreFill {
+    height: 100%;
+    width: var(--score-width, 100%);
+    transition: width 0.3s ease;
+    background-color: var(--score-color, #22c55e);
+}
+
+.scoreProgress {
+    width: 150px;
+    height: 10px;
+    border: none;
+    border-radius: 999px;
+    overflow: hidden;
+    background: #e2e8f0;
+}
+
+.scoreProgress::-webkit-progress-bar {
+    background: #e2e8f0;
+    border-radius: 999px;
+}
+
+.scoreProgress::-webkit-progress-value {
+    border-radius: 999px;
+}
+
+.scoreProgress::-moz-progress-bar {
+    border-radius: 999px;
+}
+
+.scoreGood::-webkit-progress-value {
+    background: #22c55e;
+}
+
+.scoreGood::-moz-progress-bar {
+    background: #22c55e;
+}
+
+.scoreMedium::-webkit-progress-value {
+    background: #eab308;
+}
+
+.scoreMedium::-moz-progress-bar {
+    background: #eab308;
+}
+
+.scoreLow::-webkit-progress-value {
+    background: #ef4444;
+}
+
+.scoreLow::-moz-progress-bar {
+    background: #ef4444;
+}
+
+/* Alerts */
+.alertsBox {
+    margin-bottom: 16px;
+    padding: 12px;
+    background: white;
+    border-radius: 6px;
+
+    h4 {
+        margin-top: 0;
+    }
+}
+
+.alert {
+    padding: 12px;
+    margin-bottom: 8px;
+    background: #f8f9fa;
+    border-left: 4px solid var(--alert-color, #64748b);
+    border-radius: 4px;
+    font-size: 13px;
+    line-height: 1.5;
+
+    strong {
+        font-weight: 600;
+        display: block;
+        margin-bottom: 4px;
+    }
+
+    p {
+        margin: 4px 0 0 0;
+        color: #475569;
+    }
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.alertCritical {
+    border-left-color: #dc2626;
+}
+
+.alertDanger {
+    border-left-color: #f97316;
+}
+
+.alertWarning {
+    border-left-color: #eab308;
+}
+
+.alertInfo {
+    border-left-color: #0ea5e9;
+}
+
+.alertDefault {
+    border-left-color: #64748b;
+}
+
+/* Recommendations */
+.recommendationsBox {
+    padding: 12px;
+    background: white;
+    border-radius: 6px;
+    margin-bottom: 16px;
+
+    ul {
+        margin: 8px 0 0 0;
+        padding-left: 20px;
+        list-style: disc;
+
+        li {
+            font-size: 13px;
+            color: #475569;
+            margin-bottom: 6px;
+        }
+    }
+}
+
+/* Special Flags */
+.pharmacistReview {
+    padding: 12px;
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border: 1px solid #fcd34d;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: #92400e;
+
+    strong {
+        font-weight: 600;
+    }
+
+    p {
+        margin: 6px 0 0 0;
+    }
+}
+
+.contraindicated {
+    padding: 12px;
+    background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #7f1d1d;
+
+    strong {
+        font-weight: 600;
+    }
+
+    p {
+        margin: 6px 0 0 0;
+    }
+}
+
+/* Quick Reference */
+.quickRef {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.refItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: #f8fafc;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+
+    strong {
+        font-weight: 600;
+        color: #475569;
+        font-size: 13px;
+    }
+
+    span {
+        padding: 4px 8px;
+        background: white;
+        border-radius: 4px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #1e293b;
+        border: 1px solid #e2e8f0;
+    }
+}
+
+.badge {
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 4px 12px !important;
+}
+
+.badgeDanger {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 4px 12px !important;
+}
+
+.badgeSuccess {
+    background: #dcfce7;
+    color: #166534;
+    padding: 4px 12px !important;
+}
+
+/* Checkbox Styling */
+.formGroup label {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    text-transform: none;
+    letter-spacing: normal;
+    margin-bottom: 0;
+
+    input[type='checkbox'] {
+        margin: 0 8px 0 0;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: 16px;
+    }
+
+    .section {
+        padding: 16px;
+    }
+
+    .profileForm,
+    .prescriptionForm {
+        grid-template-columns: 1fr;
+    }
+
+    .statusBox {
+        flex-direction: column;
+        text-align: center;
+
+        .safetyScore {
+            align-items: center;
+        }
+    }
+
+    .scoreBar {
+        width: 100px;
+    }
+
+    .quickRef {
+        grid-template-columns: 1fr;
+    }
+
+    .alert,
+    .pharmacistReview,
+    .contraindicated {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .statusBox {
+        gap: 12px;
+    }
+
+    .statusIndicator {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+    }
+
+    .statusText {
+        font-size: 12px;
+    }
+
+    .safetyScore strong {
+        font-size: 11px;
+    }
+}

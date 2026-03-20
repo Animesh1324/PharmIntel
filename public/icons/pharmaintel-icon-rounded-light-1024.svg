@@ -1,0 +1,27 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1024' height='1024' viewBox='0 0 1024 1024'>
+  <defs>
+    <linearGradient id='bg' x1='0' y1='0' x2='1024' y2='1024' gradientUnits='userSpaceOnUse'>
+      <stop offset='0' stop-color='#f2f9ff'/>
+      <stop offset='1' stop-color='#e8f7f2'/>
+    </linearGradient>
+    <linearGradient id='brand' x1='164' y1='164' x2='860' y2='860' gradientUnits='userSpaceOnUse'>
+      <stop offset='0' stop-color='#6cc8ff'/>
+      <stop offset='0.52' stop-color='#2f93ff'/>
+      <stop offset='1' stop-color='#24b99f'/>
+    </linearGradient>
+    <filter id='glow' x='0' y='0' width='1024' height='1024' filterUnits='userSpaceOnUse'>
+      <feGaussianBlur stdDeviation='20'/>
+    </filter>
+  </defs>
+
+  <rect width='1024' height='1024' rx='348' fill='url(#bg)'/>
+  <g filter='url(#glow)' opacity='0.34'>
+    <rect x='164' y='164' width='696' height='696' rx='244' fill='url(#brand)'/>
+  </g>
+  <rect x='164' y='164' width='696' height='696' rx='244' fill='url(#brand)'/>
+  <rect x='165' y='165' width='694' height='694' rx='243' fill='none' stroke='rgba(255,255,255,0.65)' stroke-width='2'/>
+
+  <path d='M307 512 h410' stroke='white' stroke-width='39' stroke-linecap='round'/>
+  <path d='M512 307 v410' stroke='white' stroke-width='39' stroke-linecap='round'/>
+  <path d='M307 635 h102 l41 -72 l45 148 l49 -72 h144' stroke='white' stroke-width='18' stroke-linecap='round' stroke-linejoin='round' fill='none' opacity='0.94'/>
+</svg>

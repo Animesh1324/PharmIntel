@@ -1,0 +1,105 @@
+/**
+ * Toast Notification Styles
+ * ✅ Uses theme variables
+ * ✅ Glass morphism design
+ * ✅ Smooth animations
+ */
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  
+  /* Theme-aware colors */
+  background: var(--ui-toast-background, rgba(0, 0, 0, 0.9));
+  color: var(--ui-toast-text, #ffffff);
+  border: 1px solid var(--ui-border-color, rgba(255, 255, 255, 0.1));
+  
+  /* Glass morphism */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  
+  /* Layout */
+  padding: 12px 20px;
+  border-radius: 12px;
+  max-width: 90%;
+  text-align: center;
+  z-index: 9999;
+  
+  /* Transitions */
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Shadow */
+  box-shadow: 
+    0 4px 16px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  
+  /* Typography */
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.toast.visible {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
+  transform: translateX(-50%) translateY(0);
+}
+
+.toast:hover {
+  box-shadow: 
+    0 6px 20px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+}
+
+/* Dark mode specific styles */
+[data-theme='dark'] .toast {
+  background: var(--ui-toast-background, rgba(255, 255, 255, 0.1));
+  color: var(--ui-toast-text, #ffffff);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Light mode specific styles */
+[data-theme='light'] .toast {
+  background: var(--ui-toast-background, rgba(0, 0, 0, 0.85));
+  color: var(--ui-toast-text, #ffffff);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Animations */
+@keyframes slideUp {
+  from {
+    transform: translateX(-50%) translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+}
+
+.toast.visible {
+  animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Mobile optimizations */
+@media (max-width: 640px) {
+  .toast {
+    bottom: 16px;
+    max-width: calc(100% - 32px);
+    font-size: 13px;
+    padding: 10px 16px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    transition: none;
+    animation: none;
+  }
+}

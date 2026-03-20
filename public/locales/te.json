@@ -1,0 +1,104 @@
+{
+  "welcome_message": "AushadhiAIకు స్వాగతం",
+  "button_login": "లాగిన్ చేయండి",
+  "button_logout": "లాగ్ అవుట్ చేయండి",
+  "header": {
+    "title": "AushadhiAI",
+    "languageLabel": "భాష",
+    "languageEnglish": "English",
+    "languageHindi": "हिंदी",
+    "languageTelugu": "తెలుగు",
+    "languageChanged": "భాష {{language}} కు మార్చబడింది",
+    "openMenu": "మెను తెరువు",
+    "closeMenu": "మెను మూసివేయు"
+  },
+  "home": {
+    "title": "హోమ్ పేజ్"
+  },
+  "medicines": {
+    "title": "medicines Page"
+  },
+  "analytics": {
+    "title": "విశ్లేషణ"
+  },
+  "medicineSearch": {
+    "title": "ఔషధ సంధానం",
+    "placeholder": "ఔషధం పేరు ద్వారా సంధానం (ఉదా: పారాసెటమాల్, ఐబుప్రోఫెన్)...",
+    "button": "సంధానం",
+    "sortBy": "ఆధారంగా సర్టు చేయండి",
+    "sortByName": "పేరు",
+    "sortById": "ID",
+    "sortAscending": "ఆరోహణ",
+    "sortDescending": "అవరోహణ",
+    "sortOrderLabel": "సర్టు క్రమం",
+    "prevButton": "మునుపటిది",
+    "nextButton": "తరువాత",
+    "ariaSearchLabel": "ఔషధాలను సంధానం చేయండి",
+    "ariaRemoveFilter": "ఫిల్టర్ను నిర్ణీకరించు",
+    "empty": {
+      "startTyping": "ఔషధ సంధానం చేయడానికి ఔషధం పేరు టైప్ చేయండి...",
+      "noResults": "\"{{query}}\" కు ఔషధం కనుగొనబడలేదు. వేరే కీవర్డ్‌లను ప్రయత్నించండి।"
+    },
+    "errors": {
+      "searchFailed": "సంధానం విఫలమైంది. దయచేసి మళ్ళీ ప్రయత్నించండి।"
+    },
+    "pagination": "పేజ్ {{page}} యొక్క {{totalPages}} — {{total}} ఫలితాలు",
+    "searching": "ఔషధాలను సంధానం చేస్తున్నాం..."
+  },
+  "aiRecommendations": {
+    "title": "AI ఔషధ సిఫారసులు",
+    "symptomsLabel": "మీ సంకేతాలను వివరించండి",
+    "symptomsPlaceholder": "ఉదా: తల నొప్పి, జ్వరం, జలుబు, ఖండ痛...",
+    "getRecommendations": "సిఫారసులు పొందండి",
+    "loading": "సిఫారసులు పొందుతున్నాం...",
+    "recommendedMedicines": "సిఫారసు చేయబడిన ఔషధాలు",
+    "dosage": "మోతాదు",
+    "category": "విభాగం",
+    "uses": "ఉపయోగాలు",
+    "sideEffects": "సైడ్ ఎఫెక్ట్‌లు",
+    "disclaimer": "ఈ సిఫారసులు సమాచారం ప్రయోజనాల కోసం మాత్రమే. ఎల్లప్పుడు ఆరోగ్య సేవా ప్రదాతకు సంప్రదించండి.",
+    "error": "సిఫారసులను పొందడం విఫలమైంది. దయచేసి మళ్ళీ ప్రయత్నించండి.",
+    "noResults": "మీ సంకేతాలకు ఔషధం కనుగొనబడలేదు. వేరే సంకేతాలతో ప్రయత్నించండి।"
+  },
+  "chatAssistant": {
+    "title": "వర్చువల్ ఆరోగ్య సహాయకుడు",
+    "inputPlaceholder": "ఔషధాలు మరియు ఆరోగ్యం గురించి ఎవరికైనా కుడా...",
+    "sendButton": "పంపండి",
+    "initialGreeting": "హలో! నేను AushadhiAI సహాయకుడిని. నేను మీకు ఎలా సహాయం చేయవచ్చు?",
+    "errorMessage": "క్షమించండి, ఒక లోపం ఎదురైనది. దయచేసి మళ్ళీ ప్రయత్నించండి।"
+  },
+  "comparison": {
+    "title": "ఔషధాలను పోల్చండి",
+    "medicinesSelected": "ఔషధాలు ఎంపిక చేయబడ్డాయి",
+    "noMedicines": "ఔషధాన్ని ఎంచుకోలేదు",
+    "selectMedicines": "పోల్చడానికి సంధానం నుండి ఔషధాలను ఎంచుకోండి",
+    "medicine": "ఔషధం",
+    "dosage": "మోతాదు",
+    "category": "విభాగం",
+    "segment": "సెగ్మెంట్",
+    "manufacturer": "నిర్మాత",
+    "uses": "ఉపయోగాలు",
+    "sideEffects": "సైడ్ ఎఫెక్ట్‌లు",
+    "share": "భాగస్వామ్యం చేయండి",
+    "print": "ముద్రణ",
+    "download": "డౌన్‌లోడ్ చేయండి"
+  },
+  "emptyState": {
+    "errorLoadingData": "డేటా లోడ్ చేయడంలో లోపం",
+    "noData": "డేటా అందుబాటులో లేనంది",
+    "somethingWentWrong": "ఏదో పొరపాటైంది. దయచేసి మళ్ళీ ప్రయత్నించండి।"
+  },
+  "notFound": {
+    "title": "పేజ్ కనుగొనబడలేదు",
+    "description": "మీరు చదివిన పేజ్ ఉనికిలో లేనిది."
+  },
+  "auth": {
+    "login": "ప్రవేశం",
+    "signup": "నమోదు చేయండి",
+    "logout": "లాగ్ అవుట్",
+    "email": "ఇమెయిల్",
+    "password": "పాస్‌వర్డ్",
+    "forgotPassword": "పాస్‌వర్డ్ మర్చిపోయారా?",
+    "signupLink": "ఖాతా సృష్టించండి"
+  }
+}

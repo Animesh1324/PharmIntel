@@ -1,0 +1,96 @@
+.pi-splash {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: min(100svh, 100dvh);
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+}
+
+.pi-splash--light {
+    background:
+        radial-gradient(circle at 18% 20%, rgb(108 200 255 / 26%), transparent 34%),
+        radial-gradient(circle at 84% 16%, rgb(36 185 159 / 24%), transparent 36%),
+        linear-gradient(145deg, #f7fbff 0%, #eaf4ff 48%, #eaf9f4 100%);
+}
+
+.pi-splash--dark {
+    background:
+        radial-gradient(circle at 20% 18%, rgb(108 200 255 / 20%), transparent 34%),
+        radial-gradient(circle at 82% 14%, rgb(36 185 159 / 20%), transparent 36%),
+        linear-gradient(155deg, #09131d 0%, #10233a 55%, #0f2c31 100%);
+}
+
+.pi-splash__veil {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at center, rgb(255 255 255 / 24%), transparent 42%),
+        radial-gradient(circle at 36% 72%, rgb(108 200 255 / 20%), transparent 40%);
+    filter: blur(8px);
+    animation: piSplashPulse 3.2s ease-in-out infinite;
+}
+
+.pi-splash__core {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    gap: var(--space-4);
+    padding: var(--space-7);
+}
+
+.pi-splash__logo-wrap {
+    padding: 18px 22px;
+    border-radius: 26px;
+    border: 1px solid rgb(255 255 255 / 28%);
+    background: var(--glass-bg);
+    box-shadow: var(--shadow-lg), var(--shadow-inset);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    transform: scale(0.88);
+    opacity: 0;
+    animation: piSplashLogoIn 900ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.pi-splash__tagline {
+    margin: 0;
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: clamp(0.94rem, 2vw, 1.06rem);
+    letter-spacing: -0.01em;
+    opacity: 0;
+    animation: piSplashTextIn 780ms ease-out 280ms forwards;
+    text-align: center;
+}
+
+@keyframes piSplashLogoIn {
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes piSplashTextIn {
+    from {
+        transform: translateY(8px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes piSplashPulse {
+
+    0%,
+    100% {
+        opacity: 0.62;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}

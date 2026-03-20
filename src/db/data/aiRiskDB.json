@@ -1,0 +1,271 @@
+{
+    "riskProfiles": [
+        {
+            "id": "risk_001_paracetamol",
+            "medicineID": "med_001_paracetamol",
+            "medicineName": "Paracetamol",
+            "riskLevel": "low",
+            "requiresMonitoring": false,
+            "monitoringParameters": [],
+            "ageGroupSafety": {
+                "pediatric": "safe",
+                "geriatric": "safe",
+                "adolescent": "safe"
+            },
+            "pregnancy": {
+                "category": "A",
+                "riskLevel": "safe",
+                "trimesterSpecific": {
+                    "first": "Safe - most commonly used analgesic in pregnancy",
+                    "second": "Safe - first-line choice",
+                    "third": "Safe - does not increase labor complications"
+                }
+            },
+            "lactation": {
+                "safe": true,
+                "concentrationInMilk": "minimal",
+                "riskLevel": "safe"
+            },
+            "renalImpairment": "caution",
+            "hepaticImpairment": "avoid",
+            "cardiacConditions": [],
+            "alcoholInteraction": "avoid",
+            "foodInteraction": [],
+            "suicideRisk": false,
+            "dependencePotential": false,
+            "toleranceDevelopment": false,
+            "bloodTestRequired": false,
+            "liverFunctionTest": true,
+            "renalFunctionTest": false,
+            "created": "2024-01-15",
+            "lastUpdated": "2024-03-20"
+        },
+        {
+            "id": "risk_002_amoxicillin",
+            "medicineID": "med_002_amoxicillin",
+            "medicineName": "Amoxicillin",
+            "riskLevel": "low",
+            "requiresMonitoring": false,
+            "monitoringParameters": [],
+            "ageGroupSafety": {
+                "pediatric": "safe",
+                "geriatric": "safe",
+                "adolescent": "safe"
+            },
+            "pregnancy": {
+                "category": "B",
+                "riskLevel": "probably_safe",
+                "trimesterSpecific": {
+                    "first": "Probably safe - no human fetal harm reported",
+                    "second": "Safe - first-line antibiotic in pregnancy",
+                    "third": "Safe - no adverse birth outcomes"
+                }
+            },
+            "lactation": {
+                "safe": true,
+                "concentrationInMilk": "low",
+                "riskLevel": "safe"
+            },
+            "renalImpairment": "caution",
+            "hepaticImpairment": "safe",
+            "cardiacConditions": [],
+            "alcoholInteraction": "safe",
+            "foodInteraction": [
+                {
+                    "food": "Any food",
+                    "type": "increase_effect",
+                    "severity": "low",
+                    "advice": "Can be taken with or without food"
+                }
+            ],
+            "suicideRisk": false,
+            "dependencePotential": false,
+            "toleranceDevelopment": false,
+            "bloodTestRequired": false,
+            "liverFunctionTest": false,
+            "renalFunctionTest": true,
+            "created": "2024-01-15",
+            "lastUpdated": "2024-03-20"
+        },
+        {
+            "id": "risk_003_metformin",
+            "medicineID": "med_005_metformin",
+            "medicineName": "Metformin",
+            "riskLevel": "medium",
+            "requiresMonitoring": true,
+            "monitoringParameters": [
+                "Renal function",
+                "Liver function",
+                "Vitamin B12 levels"
+            ],
+            "monitoringFrequency": "quarterly",
+            "ageGroupSafety": {
+                "pediatric": "caution",
+                "geriatric": "caution",
+                "adolescent": "safe"
+            },
+            "pregnancy": {
+                "category": "B",
+                "riskLevel": "probably_safe",
+                "trimesterSpecific": {
+                    "first": "Caution - limited human data",
+                    "second": "Probably safe - some studies support use",
+                    "third": "Probably safe - does not cause fetal harm"
+                }
+            },
+            "lactation": {
+                "safe": true,
+                "concentrationInMilk": "low",
+                "riskLevel": "safe"
+            },
+            "renalImpairment": "contraindicated",
+            "hepaticImpairment": "avoid",
+            "cardiacConditions": [
+                "Heart failure"
+            ],
+            "alcoholInteraction": "avoid",
+            "foodInteraction": [
+                {
+                    "food": "High-fiber foods",
+                    "type": "decrease_effect",
+                    "severity": "low",
+                    "advice": "Take separately from high-fiber supplements"
+                }
+            ],
+            "suicideRisk": false,
+            "dependencePotential": false,
+            "toleranceDevelopment": false,
+            "bloodTestRequired": true,
+            "bloodTestType": [
+                "Fasting glucose",
+                "HbA1c",
+                "Renal function",
+                "Vitamin B12"
+            ],
+            "liverFunctionTest": true,
+            "renalFunctionTest": true,
+            "created": "2024-01-15",
+            "lastUpdated": "2024-03-20"
+        },
+        {
+            "id": "risk_004_atorvastatin",
+            "medicineID": "med_006_atorvastatin",
+            "medicineName": "Atorvastatin",
+            "riskLevel": "medium",
+            "requiresMonitoring": true,
+            "monitoringParameters": [
+                "Liver function",
+                "Muscle symptoms",
+                "Lipid levels"
+            ],
+            "monitoringFrequency": "6months",
+            "ageGroupSafety": {
+                "pediatric": "caution",
+                "geriatric": "safe",
+                "adolescent": "caution"
+            },
+            "pregnancy": {
+                "category": "X",
+                "riskLevel": "definitely_unsafe",
+                "trimesterSpecific": {
+                    "first": "Contraindicated - teratogenic",
+                    "second": "Contraindicated - teratogenic",
+                    "third": "Contraindicated - teratogenic"
+                }
+            },
+            "lactation": {
+                "safe": false,
+                "concentrationInMilk": "minimal",
+                "riskLevel": "probably_unsafe"
+            },
+            "renalImpairment": "safe",
+            "hepaticImpairment": "contraindicated",
+            "cardiacConditions": [],
+            "alcoholInteraction": "caution",
+            "foodInteraction": [
+                {
+                    "food": "Grapefruit juice",
+                    "type": "increase_effect",
+                    "severity": "moderate",
+                    "advice": "Avoid grapefruit and grapefruit juice - increases drug levels"
+                }
+            ],
+            "suicideRisk": false,
+            "dependencePotential": false,
+            "toleranceDevelopment": false,
+            "bloodTestRequired": true,
+            "bloodTestType": [
+                "Lipid panel",
+                "Liver function",
+                "Muscle enzymes (CK)"
+            ],
+            "liverFunctionTest": true,
+            "renalFunctionTest": false,
+            "created": "2024-01-15",
+            "lastUpdated": "2024-03-20"
+        },
+        {
+            "id": "risk_005_lisinopril",
+            "medicineID": "med_010_lisinopril",
+            "medicineName": "Lisinopril",
+            "riskLevel": "medium",
+            "requiresMonitoring": true,
+            "monitoringParameters": [
+                "Blood pressure",
+                "Potassium levels",
+                "Renal function"
+            ],
+            "monitoringFrequency": "monthly",
+            "ageGroupSafety": {
+                "pediatric": "caution",
+                "geriatric": "safe",
+                "adolescent": "caution"
+            },
+            "pregnancy": {
+                "category": "D",
+                "riskLevel": "probably_unsafe",
+                "trimesterSpecific": {
+                    "first": "Use not recommended - increased risk after first trimester",
+                    "second": "Contraindicated - renal abnormalities",
+                    "third": "Contraindicated - renal failure, death"
+                }
+            },
+            "lactation": {
+                "safe": true,
+                "concentrationInMilk": "minimal",
+                "riskLevel": "safe"
+            },
+            "renalImpairment": "caution",
+            "hepaticImpairment": "safe",
+            "cardiacConditions": [],
+            "alcoholInteraction": "caution",
+            "foodInteraction": [
+                {
+                    "food": "High-potassium foods",
+                    "type": "increase_effect",
+                    "severity": "moderate",
+                    "advice": "Monitor potassium intake - do not take potassium supplements without medical advice"
+                }
+            ],
+            "suicideRisk": false,
+            "dependencePotential": false,
+            "toleranceDevelopment": false,
+            "bloodTestRequired": true,
+            "bloodTestType": [
+                "Potassium",
+                "Creatinine",
+                "BUN"
+            ],
+            "liverFunctionTest": false,
+            "renalFunctionTest": true,
+            "created": "2024-01-15",
+            "lastUpdated": "2024-03-20"
+        }
+    ],
+    "metadata": {
+        "totalRiskProfiles": 5,
+        "lastUpdated": "2024-03-20T12:00:00Z",
+        "dataSource": "AushadhiAI AI Risk Engine",
+        "notes": "Risk profiles based on FDA classification, clinical evidence, and pharmacovigilance data. To expand: add risk profiles for all medicines, integrate real-time adverse event data, update pregnancy categories annually, track new safety information from medical journals, adjust risk levels based on emerging evidence."
+    }
+}

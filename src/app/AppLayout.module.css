@@ -1,0 +1,23 @@
+.root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+  width: min(1248px, 100%);
+  margin: 0 auto;
+  padding: clamp(120px, 12vw, 144px) var(--space-6) var(--space-9);
+}
+
+.mainNoChrome {
+  width: min(1320px, 100%);
+  padding: 10px;
+}
+
+@media (width <= 768px) {
+  .main {
+    padding: 112px var(--space-4) var(--space-7);
+  }
+}

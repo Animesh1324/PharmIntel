@@ -1,0 +1,126 @@
+/* src/features/pwa/InstallPrompt.css */
+
+.install-prompt {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, var(--accent) 0%, rgb(170 59 255 / 90%) 100%);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 8px 24px rgb(170 59 255 / 30%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 340px;
+  z-index: 1000;
+  animation: slide-up 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.install-prompt-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.install-prompt-icon {
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.install-prompt-text h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: white;
+  margin: 0 0 4px;
+  line-height: 1.2;
+}
+
+.install-prompt-text p {
+  font-size: 13px;
+  color: rgb(255 255 255 / 90%);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.install-prompt-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.install-prompt-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.install-prompt-btn.primary {
+  background: white;
+  color: var(--accent);
+}
+
+.install-prompt-btn.primary:hover {
+  background: rgb(255 255 255 / 95%);
+  transform: scale(1.05);
+}
+
+.install-prompt-btn.secondary {
+  background: rgb(255 255 255 / 20%);
+  color: white;
+  padding: 6px 8px;
+  min-width: unset;
+}
+
+.install-prompt-btn.secondary:hover {
+  background: rgb(255 255 255 / 30%);
+}
+
+/* Mobile responsive */
+@media (max-width: 480px) {
+  .install-prompt {
+    bottom: 16px;
+    right: 16px;
+    left: 16px;
+    max-width: unset;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .install-prompt-content {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .install-prompt-actions {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .install-prompt-btn {
+    flex: 1;
+  }
+}
+
+/* Dark theme */
+[data-theme='dark'] .install-prompt {
+  background: linear-gradient(135deg, #bb86fc 0%, rgb(187 134 252 / 90%) 100%);
+  box-shadow: 0 8px 24px rgb(187 134 252 / 25%);
+}

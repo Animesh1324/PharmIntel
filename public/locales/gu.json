@@ -1,0 +1,16 @@
+{
+  "welcome_message": "AushadhiAI માં આપનું સ્વાગત છે",
+  "button_login": "લૉગ ઇન કરો",
+  "button_logout": "લૉગ આઉટ કરો",
+  "header": {"title": "AushadhiAI", "languageLabel": "ભાષા", "languageChanged": "ભાષા {{language}} માં બદલી દીધી", "openMenu": "મેનુ ખોલો", "closeMenu": "મેનુ બંધ કરો"},
+  "home": {"title": "હોમ પૃષ્ઠ"},
+  "medicines": {"title": "દવાઓ પૃષ્ઠ"},
+  "analytics": {"title": "વિશ્લેષણ"},
+  "medicineSearch": {"title": "દવા શોધ", "placeholder": "દવાનું નામ શોધો (ઉદા: પેરાસેટામોલ, ઇબુપ્રોફેન)...", "button": "શોધ", "sortBy": "ક્રમાંક", "sortByName": "નામ", "prevButton": "પૂર્વ", "nextButton": "આગલું", "empty": {"startTyping": "દવા શોધવા માટે દવાનું નામ ટાઇપ કરો...", "noResults": "\"{{query}}\" માટે દવા મળી નહીં।"}, "pagination": "પૃષ્ઠ {{page}} | {{totalPages}} — {{total}} પરિણામો"},
+  "aiRecommendations": {"title": "AI દવા સુધારણાઓ", "symptomsLabel": "તમારા લક્ષણો વર્ણન કરો", "recommendedMedicines": "ભલામણ કરેલી દવાઓ", "dosage": "ડોઝ", "category": "શ્રેણી", "uses": "ઉપયોગ", "sideEffects": "આડ અસરો"},
+  "chatAssistant": {"title": "વર્ચુયલ હેલ્થ સહાયક", "inputPlaceholder": "દવા અને સ્વાસ્થ્ય વિશે મને કોઇ પણ પ્રશ્ન પૂછો...", "sendButton": "મોકલો", "initialGreeting": "નમસ્તે! હું AushadhiAI સહાયક છું।"},
+  "comparison": {"title": "દવાઓની તુલના કરો", "medicinesSelected": "દવાઓ પસંદ કરેલી છે", "share": "શેર કરો", "print": "છાપો", "download": "ડાઉનલોડ કરો"},
+  "emptyState": {"errorLoadingData": "ડેટા લોડ કરવામાં ભૂલ", "noData": "કોઇ ડેટા ઉપલબ્ધ નથી"},
+  "notFound": {"title": "પૃષ્ઠ મળ્યું નહીં"},
+  "auth": {"login": "લૉગ ઇન", "signup": "સાઇન અપ", "logout": "લૉગ આઉટ", "email": "ઇમેલ", "password": "પાસવર્ડ"}
+}

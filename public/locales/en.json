@@ -1,0 +1,160 @@
+{
+  "welcome_message": "Welcome to AushadhiAI",
+  "button_login": "Login",
+  "button_logout": "Logout",
+  "header": {
+    "title": "AushadhiAI",
+    "languageLabel": "Language",
+    "languageEnglish": "English",
+    "languageHindi": "Hindi",
+    "languageChanged": "Language changed to {{language}}",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "home": {
+    "title": "Home Page"
+  },
+  "medicines": {
+    "title": "Medicines Page"
+  },
+  "analytics": {
+    "title": "Analytics"
+  },
+  "medicineSearch": {
+    "title": "Medicine Search",
+    "placeholder": "Search medicines by name (e.g., Paracetamol, Ibuprofen)...",
+    "button": "Search",
+    "sortBy": "Sort by",
+    "sortByName": "Name",
+    "sortById": "ID",
+    "sortAscending": "Ascending",
+    "sortDescending": "Descending",
+    "sortOrderLabel": "Sort order",
+    "prevButton": "Prev",
+    "nextButton": "Next",
+    "ariaSearchLabel": "Search medicines",
+    "ariaRemoveFilter": "Remove filter",
+    "empty": {
+      "startTyping": "Start typing a medicine name to search...",
+      "noResults": "No medicines found for \"{{query}}\". Try searching with different keywords."
+    },
+    "errors": {
+      "searchFailed": "Search failed. Please try again."
+    },
+    "pagination": "Page {{page}} of {{totalPages}} — {{total}} results",
+    "searching": "Searching medicines..."
+  },
+  "aiRecommendations": {
+    "title": "AI Medicine Recommendations",
+    "symptomsLabel": "Describe Your Symptoms",
+    "symptomsPlaceholder": "e.g., headache, fever, cold, joint pain...",
+    "getRecommendations": "Get Recommendations",
+    "loading": "Getting recommendations...",
+    "recommendedMedicines": "Recommended Medicines",
+    "dosage": "Dosage",
+    "category": "Category",
+    "uses": "Uses",
+    "sideEffects": "Side Effects",
+    "disclaimer": "These recommendations are for informational purposes only. Always consult with a healthcare professional before taking any medicine.",
+    "error": "Failed to get recommendations. Please try again.",
+    "noResults": "No medicines found for your symptoms. Please try again with different symptoms."
+  },
+  "chatAssistant": {
+    "title": "Virtual Health Assistant",
+    "inputPlaceholder": "Ask me anything about medicines and health...",
+    "sendButton": "Send",
+    "initialGreeting": "Hello! I'm AushadhiAI assistant. How can I help you today?",
+    "errorMessage": "Sorry, I encountered an error. Please try again."
+  },
+  "emptyState": {
+    "errorLoadingData": "Error loading data",
+    "noData": "No data available",
+    "somethingWentWrong": "Something went wrong. Please try again."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for doesn't exist."
+  },
+  "comparison": {
+    "title": "Compare Medicines",
+    "medicinesSelected": "medicines selected",
+    "noMedicines": "No Medicines Selected",
+    "selectMedicines": "Select medicines from search to compare them side by side",
+    "medicine": "Medicine",
+    "dosage": "Dosage",
+    "category": "Category",
+    "segment": "Segment",
+    "manufacturer": "Manufacturer",
+    "uses": "Uses",
+    "sideEffects": "Side Effects",
+    "sortBy": "Sort by:",
+    "sortByName": "Name",
+    "sortByCategory": "Category",
+    "share": "Share",
+    "print": "Print",
+    "download": "Download",
+    "shareComparison": "Copy shareable comparison link",
+    "exportCSV": "Export comparison as CSV",
+    "downloadCSV": "Download comparison data",
+    "removeMedicine": "Remove from comparison",
+    "export": "Comparison",
+    "exportedAsCSV": "Comparison exported as CSV!",
+    "linkCopied": "Comparison link copied to clipboard!",
+    "copyFailed": "Failed to copy link"
+  },
+  "common": {
+    "actions": "Actions",
+    "addFavorite": "Add to favorites",
+    "removeFavorite": "Remove from favorites",
+    "error": "Error",
+    "compare": "Compare",
+    "loading": "Loading..."
+  },
+  "auth": {
+    "email": "Email",
+    "emailPlaceholder": "Enter your email address",
+    "password": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "login": {
+      "title": "Login",
+      "signIn": "Sign In",
+      "signingIn": "Signing in...",
+      "noAccount": "Don't have an account?",
+      "signUp": "Sign up"
+    },
+    "signup": {
+      "title": "Sign Up",
+      "createAccount": "Create Account",
+      "creatingAccount": "Creating account...",
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign in"
+    },
+    "displayName": "Full Name",
+    "displayNamePlaceholder": "Enter your full name",
+    "confirmPassword": "Confirm Password",
+    "confirmPasswordPlaceholder": "Confirm your password",
+    "errors": {
+      "emailRequired": "Email is required",
+      "passwordRequired": "Password is required",
+      "displayNameRequired": "Full name is required",
+      "confirmPasswordRequired": "Please confirm your password",
+      "passwordMismatch": "Passwords do not match",
+      "loginFailed": "Login failed. Please check your credentials.",
+      "signupFailed": "Sign up failed. Please try again.",
+      "emailInUse": "This email is already registered",
+      "weakPassword": "Password must be at least 6 characters",
+      "invalidEmail": "Please enter a valid email address",
+      "userNotFound": "User not found",
+      "wrongPassword": "Wrong password",
+      "tooManyRequests": "Too many login attempts. Please try again later."
+    },
+    "profile": {
+      "title": "Profile",
+      "welcome": "Welcome, {{name}}!",
+      "logout": "Logout",
+      "preferences": "Preferences"
+    }
+  }
+}

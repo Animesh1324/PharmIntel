@@ -1,0 +1,16 @@
+{
+  "welcome_message": "AushadhiAI मध्ये स्वागतम",
+  "button_login": "लॉगइन करा",
+  "button_logout": "लॉगआउट करा",
+  "header": {"title": "AushadhiAI", "languageLabel": "भाषा", "languageChanged": "भाषा {{language}} मध्ये बदलली गेली", "openMenu": "मेनू उघडा", "closeMenu": "मेनू बंद करा"},
+  "home": {"title": "मुख्य पृष्ठ"},
+  "medicines": {"title": "औषधे पृष्ठ"},
+  "analytics": {"title": "विश्लेषण"},
+  "medicineSearch": {"title": "औषधे शोध", "placeholder": "औषधीचे नाव शोधा (उदा: पॅरासेटामॉल, इबुप्रोफेन)...", "button": "शोध", "sortBy": "द्वारे क्रमवारीत करा", "sortByName": "नाव", "prev Button": "मागील", "nextButton": "पुढील", "empty": {"startTyping": "औषधे द्वारे शोधण्यासाठी औषधीचे नाव टाइप करा...", "noResults": "\"{{query}}\" साठी औषधे सापडली नाहीत।"}, "pagination": "पृष्ठ {{page}} | {{totalPages}} — {{total}} परिणाम"},
+  "aiRecommendations": {"title": "AI औषधे शिफारसी", "symptomsLabel": "आपले लक्षण वर्णन करा", "recommendedMedicines": "शिफारस केलेली औषधे", "dosage": "डोज", "category": "श्रेणी", "uses": "वापर", "sideEffects": "दुष्परिणाम"},
+  "chatAssistant": {"title": "आभासी स्वास्थ्य सहायक", "inputPlaceholder": "औषधे आणि आरोग्य याबद्दल मला काही विचारा...", "sendButton": "पाठवा", "initialGreeting": "नमस्कार! मी AushadhiAI सहायक आहे।"},
+  "comparison": {"title": "औषधांची तुलना करा", "medicinesSelected": "औषधे निवडली गेली", "share": "शेअर करा", "print": "मुद्रण", "download": "डाउनलोड करा"},
+  "emptyState": {"errorLoadingData": "डेटा लोड करण्यात त्रुटी", "noData": "डेटा उपलब्ध नाही"},
+  "notFound": {"title": "पृष्ठ सापडले नाही"},
+  "auth": {"login": "लॉगइन", "signup": "साइन अप", "logout": "लॉगआउट", "email": "ईमेल", "password": "पासवर्ड"}
+}

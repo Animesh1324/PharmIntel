@@ -1,0 +1,598 @@
+{
+    "diseaseMappings": [
+        {
+            "medicineID": "med_metformin",
+            "medicineName": "Metformin",
+            "drugClass": "Antidiabetic",
+            "commonIndications": [
+                "Type 2 Diabetes Mellitus",
+                "Prediabetes",
+                "Metabolic syndrome",
+                "PCOS (Polycystic Ovary Syndrome)",
+                "Prevention of diabetes (high-risk individuals)"
+            ],
+            "mechanism": "Decreases hepatic glucose production, improves insulin sensitivity",
+            "ageRestrictions": {
+                "minimumAge": 10,
+                "maximumAge": null,
+                "notes": "Not typically used in children < 10 years"
+            },
+            "pediatricUse": {
+                "approved": true,
+                "minimumAge": 10,
+                "indication": "Type 2 diabetes in children",
+                "dosage": "Reduced initial doses; titrate based on response"
+            },
+            "pregnancyRisk": {
+                "category": "B",
+                "explanation": "Usually safe in pregnancy - helps control gestational diabetes",
+                "recommendation": "Can be continued or started in pregnancy for glycemic control"
+            },
+            "contraindications": [
+                "eGFR < 30 mL/min",
+                "Heart failure (severe)",
+                "Recent contrast dye exposure",
+                "Lactic acidosis history"
+            ],
+            "specialPopulations": {
+                "elderly": "Use with caution; monitor renal function closely",
+                "pregnant": "Safe; first-line for gestational diabetes",
+                "breastfeeding": "Safe; minimal excretion in breast milk"
+            }
+        },
+        {
+            "medicineID": "med_statins",
+            "medicineName": "Statins",
+            "brands": [
+                "Atorvastatin",
+                "Simvastatin",
+                "Rosuvastatin",
+                "Pravastatin"
+            ],
+            "drugClass": "HMG-CoA Reductase Inhibitor",
+            "commonIndications": [
+                "Hyperlipidemia (High cholesterol)",
+                "Primary prevention of cardiovascular disease",
+                "Secondary prevention after MI or stroke",
+                "Atherosclerosis",
+                "Diabetic dyslipidemia"
+            ],
+            "mechanism": "Inhibits cholesterol synthesis, increases LDL receptor expression",
+            "ageRestrictions": {
+                "minimumAge": 8,
+                "maximumAge": null,
+                "notes": "Rarely used in children; consider only in familial hypercholesterolemia"
+            },
+            "pediatricUse": {
+                "approved": true,
+                "minimumAge": 8,
+                "indication": "Familial hypercholesterolemia",
+                "dosage": "Low doses; pravastatin or rosuvastatin preferred"
+            },
+            "pregnancyRisk": {
+                "category": "X",
+                "explanation": "Teratogenic; may affect fetal development",
+                "recommendation": "Contraindicated - use alternative lipid management during pregnancy"
+            },
+            "contraindications": [
+                "Active liver disease",
+                "Pregnancy",
+                "Breastfeeding",
+                "Unexplained persistent liver enzyme elevation"
+            ],
+            "specialPopulations": {
+                "elderly": "Generally safe; monitor muscle symptoms",
+                "pregnant": "Contraindicated - switch to bile acid sequestrants",
+                "breastfeeding": "Avoid - may pass to infant"
+            }
+        },
+        {
+            "medicineID": "med_warfarin",
+            "medicineName": "Warfarin",
+            "drugClass": "Vitamin K Antagonist Anticoagulant",
+            "commonIndications": [
+                "Atrial fibrillation",
+                "Venous thromboembolism (DVT/PE)",
+                "Mechanical heart valves",
+                "Myocardial infarction (post-MI prophylaxis)",
+                "Hypercoagulable states",
+                "Stroke prevention"
+            ],
+            "mechanism": "Inhibits vitamin K-dependent clotting factors (II, VII, IX, X)",
+            "ageRestrictions": {
+                "minimumAge": "Any age can receive",
+                "maximumAge": null,
+                "notes": "Dosing challenges in elderly; monitor INR closely"
+            },
+            "pediatricUse": {
+                "approved": true,
+                "minimumAge": "Neonatal",
+                "indication": "Venous thrombosis, mechanical heart valves in children",
+                "dosage": "Adjusted for weight and clinical response"
+            },
+            "pregnancyRisk": {
+                "category": "X",
+                "explanation": "Teratogenic - causes fetal warfarin syndrome (nasal hypoplasia, bone abnormalities)",
+                "recommendation": "Contraindicated in first trimester; switch to heparin or LMWH"
+            },
+            "contraindications": [
+                "Pregnancy (especially first trimester)",
+                "Active bleeding",
+                "Recent surgery or trauma",
+                "Lumbar puncture planned",
+                "Severe liver disease"
+            ],
+            "specialPopulations": {
+                "elderly": "Increased bleeding risk; frequent INR monitoring",
+                "pregnant": "Contraindicated first trimester; use heparin; consider warfarin after 12 weeks",
+                "breastfeeding": "Minimal transfer; generally safe"
+            }
+        },
+        {
+            "medicineID": "med_pantoprazole",
+            "medicineName": "Pantoprazole",
+            "drugClass": "Proton Pump Inhibitor (PPI)",
+            "commonIndications": [
+                "GERD (Gastroesophageal Reflux Disease)",
+                "Peptic ulcer disease",
+                "Acid reduction before endoscopy",
+                "Stress ulcer prophylaxis",
+                "Zollinger-Ellison syndrome"
+            ],
+            "mechanism": "Inhibits H+/K+-ATPase in gastric parietal cells; reduces acid production",
+            "ageRestrictions": {
+                "minimumAge": 5,
+                "maximumAge": null,
+                "notes": "Not typically used in young children"
+            },
+            "pediatricUse": {
+                "approved": true,
+                "minimumAge": 5,
+                "indication": "GERD in children",
+                "dosage": "Weight-based dosing; usually 10-20 mg daily"
+            },
+            "pregnancyRisk": {
+                "category": "B",
+                "explanation": "Limited human data; generally considered safe",
+                "recommendation": "Can be used if benefits outweigh risks; use lowest effective dose"
+            },
+            "contraindications": [
+                "Hypersensitivity to pantoprazole",
+                "Clopidogrel use (reduces clopidogrel effectiveness)"
+            ],
+            "specialPopulations": {
+                "elderly": "Safe; may increase fracture risk with long-term use",
+                "pregnant": "Monitor; consider other agents first but generally safe",
+                "breastfeeding": "Safe; minimal excretion"
+            }
+        },
+        {
+            "medicineID": "med_ace_inhibitors",
+            "medicineName": "ACE Inhibitors",
+            "brands": [
+                "Lisinopril",
+                "Enalapril",
+                "Ramipril",
+                "Perindopril"
+            ],
+            "drugClass": "Angiotensin-Converting Enzyme Inhibitor",
+            "commonIndications": [
+                "Hypertension",
+                "Heart failure",
+                "Diabetic nephropathy",
+                "Post-MI (secondary prevention)",
+                "Left ventricular dysfunction"
+            ],
+            "mechanism": "Inhibits ACE; reduces angiotensin II, decreases peripheral resistance",
+            "ageRestrictions": {
+                "minimumAge": "Neonatal (selected agents)",
+                "maximumAge": null,
+                "notes": "Dosing requires adjustment in children"
+            },
+            "pediatricUse": {
+                "approved": true,
+                "minimumAge": "Some agents from 6 weeks; most from 6 years",
+                "indication": "Hypertension, heart failure in children",
+                "dosage": "Weight-based; titrate to response"
+            },
+            "pregnancyRisk": {
+                "category": "D (second/third trimester), C (first trimester)",
+                "explanation": "Associated with renal dysgenesis, oligohydramnios, IUGR in 2nd/3rd trimester",
+                "recommendation": "Switch to safe alternative (methyldopa, labetalol) from conception onwards"
+            },
+            "contraindications": [
+                "Pregnancy",
+                "History of angioedema with ACE-I",
+                "Bilateral renal artery stenosis",
+                "Potassium > 5.5 mEq/L"
+            ],
+            "specialPopulations": {
+                "elderly": "Safe; usually first-line; effective blood pressure control",
+                "pregnant": "Contraindicated - switch immediately to safe alternative",
+                "breastfeeding": "Safe; minimal excretion"
+            }
+        },
+        {
+            "medicineID": "med_digoxin",
+            "medicineName": "Digoxin",
+            "drugClass": "Cardiac Glycoside",
+            "commonIndications": [
+                "Atrial fibrillation (rate control)",
+                "Heart failure (systolic dysfunction)",
+                "Supraventricular arrhythmias",
+                "Congenital heart disease"
+            ],
+            "mechanism": "Inhibits Na+/K+-ATPase; increases contractility and decreases AV conduction",
+            "ageRestrictions": {
+                "minimumAge": "Neonatal",
+                "maximumAge": null,
+                "notes": "Age-specific dosing; narrow therapeutic window"
+            },
+            "pediatricUse": {
+                "approved": true,
+                "minimumAge": "Neonatal",
+                "indication": "Heart failure, arrhythmias in children",
+                "dosage": "Highly age and weight dependent; frequent monitoring required"
+            },
+            "pregnancyRisk": {
+                "category": "C",
+                "explanation": "Crosses placenta; generally safe if clinically indicated",
+                "recommendation": "Can be used if benefits outweigh risks; maintain therapeutic levels"
+            },
+            "contraindications": [
+                "Hypokalemia (increases toxicity)",
+                "Hypercalcemia",
+                "Hypomagnesemia",
+                "Sick sinus syndrome (without pacemaker)",
+                "AV block (severe)"
+            ],
+            "specialPopulations": {
+                "elderly": "Narrow therapeutic window; frequent monitoring",
+                "pregnant": "Can be used; maintain close monitoring",
+                "breastfeeding": "Safe; minimal excretion"
+            }
+        },
+        {
+            "medicineID": "med_lithium",
+            "medicineName": "Lithium Carbonate",
+            "drugClass": "Mood Stabilizer",
+            "commonIndications": [
+                "Bipolar disorder (acute mania and prophylaxis)",
+                "Major depressive disorder (augmentation)",
+                "Schizoaffective disorder",
+                "Cluster headaches",
+                "Reducing suicide risk in bipolar patients"
+            ],
+            "mechanism": "Unclear; affects neurotransmitter activity and neuroprotection",
+            "ageRestrictions": {
+                "minimumAge": 12,
+                "maximumAge": null,
+                "notes": "Off-label use in children; caution in elderly"
+            },
+            "pediatricUse": {
+                "approved": true,
+                "minimumAge": 12,
+                "indication": "Bipolar disorder in adolescents",
+                "dosage": "Lower doses than adults; frequent monitoring"
+            },
+            "pregnancyRisk": {
+                "category": "D",
+                "explanation": "Associated with Ebstein's anomaly (tricuspid valve); metabolic effects",
+                "recommendation": "Generally avoid; if essential, use lowest dose; close fetal monitoring"
+            },
+            "contraindications": [
+                "Severe renal impairment",
+                "Dehydration or sodium depletion",
+                "Severe cardiovascular disease",
+                "Breastfeeding",
+                "Untreated hypothyroidism"
+            ],
+            "specialPopulations": {
+                "elderly": "Significant caution; lower doses; renal monitoring critical",
+                "pregnant": "Generally avoid; consider alternatives; if used, close monitoring",
+                "breastfeeding": "Contraindicated - significant infant exposure"
+            }
+        },
+        {
+            "medicineID": "med_nsaids",
+            "medicineName": "NSAIDs",
+            "brands": [
+                "Ibuprofen",
+                "Naproxen",
+                "Indomethacin",
+                "Meloxicam"
+            ],
+            "drugClass": "Non-Steroidal Anti-Inflammatory Drug",
+            "commonIndications": [
+                "Pain (acute and chronic)",
+                "Inflammation (arthritis, injury)",
+                "Fever",
+                "Dysmenorrhea",
+                "Headaches",
+                "Post-operative pain"
+            ],
+            "mechanism": "Inhibits COX-1 and COX-2; reduces prostaglandins",
+            "ageRestrictions": {
+                "minimumAge": 3,
+                "maximumAge": null,
+                "notes": "Avoid ibuprofen < 3 months; aspirin only for specific indications"
+            },
+            "pediatricUse": {
+                "approved": true,
+                "minimumAge": 6,
+                "indication": "Pain, fever in children > 6 months",
+                "dosage": "Weight-based; limit duration"
+            },
+            "pregnancyRisk": {
+                "category": "C (first/second trimester), D (third trimester)",
+                "explanation": "Third trimester: premature ductus arteriosus closure, renal effects",
+                "recommendation": "Avoid third trimester; acetaminophen preferred in third trimester"
+            },
+            "contraindications": [
+                "Active GI bleeding",
+                "Severe renal disease",
+                "Aspirin allergy/sensitivity",
+                "Third trimester pregnancy"
+            ],
+            "specialPopulations": {
+                "elderly": "Increased GI and renal risk; use lowest effective dose",
+                "pregnant": "Avoid third trimester; first/second trimester use acceptable for specific indications",
+                "breastfeeding": "Minimal transfer; short-acting NSAIDs safe"
+            }
+        },
+        {
+            "medicineID": "med_methotrexate",
+            "medicineName": "Methotrexate",
+            "drugClass": "Antimetabolite/Immunosuppressant",
+            "commonIndications": [
+                "Rheumatoid arthritis",
+                "Psoriasis",
+                "Cancer (various types)",
+                "Systemic lupus erythematosus",
+                "Vasculitis",
+                "Crohn's disease"
+            ],
+            "mechanism": "Inhibits dihydrofolate reductase; suppresses cell proliferation and immune response",
+            "ageRestrictions": {
+                "minimumAge": "Varies by indication",
+                "maximumAge": null,
+                "notes": "Caution in very young children; teratogenic"
+            },
+            "pediatricUse": {
+                "approved": true,
+                "minimumAge": "Varies by indication (some indications from 2 years)",
+                "indication": "Leukemia, rheumatoid arthritis",
+                "dosage": "Highly individualized; close monitoring required"
+            },
+            "pregnancyRisk": {
+                "category": "X",
+                "explanation": "Highly teratogenic - causes multiple congenital abnormalities",
+                "recommendation": "Absolutely contraindicated; women of childbearing age must use reliable contraception"
+            },
+            "contraindications": [
+                "Pregnancy or planning pregnancy",
+                "Breastfeeding",
+                "Severe liver disease",
+                "Severe renal impairment",
+                "Active infection",
+                "Significant cytopenias"
+            ],
+            "specialPopulations": {
+                "elderly": "Generally safe; monitor renal function and CBC",
+                "pregnant": "Absolutely contraindicated",
+                "breastfeeding": "Contraindicated - significant transfer possible"
+            }
+        },
+        {
+            "medicineID": "med_aminoglycosides",
+            "medicineName": "Aminoglycosides",
+            "brands": [
+                "Gentamicin",
+                "Tobramycin",
+                "Amikacin",
+                "Streptomycin"
+            ],
+            "drugClass": "Antibiotic - Protein Synthesis Inhibitor",
+            "commonIndications": [
+                "Gram-negative bacterial infections",
+                "Severe aerobic infections",
+                "Cystic fibrosis airway infections",
+                "Typhoid fever",
+                "Brucellosis",
+                "Endocarditis (combination therapy)"
+            ],
+            "mechanism": "Inhibits bacterial protein synthesis; primarily gram-negative coverage",
+            "ageRestrictions": {
+                "minimumAge": "Neonatal",
+                "maximumAge": null,
+                "notes": "Dosing highly dependent on renal function and age"
+            },
+            "pediatricUse": {
+                "approved": true,
+                "minimumAge": "Birth",
+                "indication": "Serious gram-negative infections",
+                "dosage": "Age and weight-based; adjusted for gestational age in neonates"
+            },
+            "pregnancyRisk": {
+                "category": "D",
+                "explanation": "Ototoxicity and nephrotoxicity; crosses placenta",
+                "recommendation": "Avoid if possible; use only if severe infection and no alternatives"
+            },
+            "contraindications": [
+                "Myasthenia gravis",
+                "Parkinson's disease",
+                "Recent colon surgery"
+            ],
+            "specialPopulations": {
+                "elderly": "Increased ototoxicity and nephrotoxicity risk; monitor closely",
+                "pregnant": "Avoid if possible; if essential, close monitoring",
+                "breastfeeding": "Generally safe - minimal absorption"
+            }
+        },
+        {
+            "medicineID": "med_thiazide",
+            "medicineName": "Thiazide Diuretics",
+            "brands": [
+                "Hydrochlorothiazide",
+                "Chlorthalidone",
+                "Indapamide"
+            ],
+            "drugClass": "Thiazide Diuretic",
+            "commonIndications": [
+                "Hypertension (first-line)",
+                "Edema (heart failure, liver disease, renal disease)",
+                "Nephrolithiasis (thiazide for stone prevention)",
+                "Diabetes insipidus",
+                "Hypercalcemia"
+            ],
+            "mechanism": "Inhibits Na-Cl cotransport in distal convoluted tubule; increases sodium excretion",
+            "ageRestrictions": {
+                "minimumAge": "Generally not used < 6 months unless specific indication",
+                "maximumAge": null,
+                "notes": "Generally well-tolerated across age groups"
+            },
+            "pediatricUse": {
+                "approved": true,
+                "minimumAge": "6 months (some agents)",
+                "indication": "Hypertension, edema in children",
+                "dosage": "Weight-based; monitor electrolytes"
+            },
+            "pregnancyRisk": {
+                "category": "B/C",
+                "explanation": "Generally safe; may cause mild electrolyte abnormalities",
+                "recommendation": "Can be used for hypertension; monitor kidney function and electrolytes"
+            },
+            "contraindications": [
+                "Hypokalemia",
+                "Hyponatremia",
+                "Anuria",
+                "Symptomatic hypotension"
+            ],
+            "specialPopulations": {
+                "elderly": "First-line diastolic hypertension; monitor electrolytes",
+                "pregnant": "Generally safe; first-line for hypertension",
+                "breastfeeding": "Safe; minimal transfer"
+            }
+        },
+        {
+            "medicineID": "med_antiepileptics",
+            "medicineName": "Antiepileptics",
+            "brands": [
+                "Phenytoin",
+                "Valproic Acid",
+                "Lamotrigine",
+                "Levetiracetam"
+            ],
+            "drugClass": "Antiepileptic Drug",
+            "commonIndications": [
+                "Seizure disorders/Epilepsy",
+                "Migraine prophylaxis (some agents)",
+                "Neuropathic pain",
+                "Bipolar disorder",
+                "Status epilepticus"
+            ],
+            "mechanism": "Varies by agent; generally stabilize neuronal membranes or enhance GABA",
+            "ageRestrictions": {
+                "minimumAge": "Neonatal",
+                "maximumAge": null,
+                "notes": "Dosing highly agent-specific and age-dependent"
+            },
+            "pediatricUse": {
+                "approved": true,
+                "minimumAge": "Birth (some agents)",
+                "indication": "Seizures/Epilepsy",
+                "dosage": "Age and weight-based; drug-specific"
+            },
+            "pregnancyRisk": {
+                "category": "D/X (varies by agent)",
+                "explanation": "Many associated with fetal anticonvulsant syndrome; valproic acid most teratogenic",
+                "recommendation": "If epilepsy, consider lamotrigine or levetiracetam; avoid valproic acid"
+            },
+            "contraindications": [
+                "Hypersensitivity to specific agent",
+                "Some agents contraindicated in severe liver disease"
+            ],
+            "specialPopulations": {
+                "elderly": "Generally safe; monitor drug interactions",
+                "pregnant": "Use if seizure control essential; avoid valproic acid; lamotrigine preferred",
+                "breastfeeding": "Varies; many considered safe in small amounts"
+            }
+        },
+        {
+            "medicineID": "med_amoxicillin",
+            "medicineName": "Amoxicillin",
+            "drugClass": "Beta-Lactam Antibiotic - Penicillin",
+            "commonIndications": [
+                "Bacterial infections (ear, nose, throat)",
+                "Urinary tract infections",
+                "Pneumonia",
+                "Endocarditis prophylaxis",
+                "Helicobacter pylori eradication",
+                "Strep throat"
+            ],
+            "mechanism": "Inhibits bacterial cell wall synthesis; bactericidal",
+            "ageRestrictions": {
+                "minimumAge": "Birth",
+                "maximumAge": null,
+                "notes": "Dosing adjusted for age/weight"
+            },
+            "pediatricUse": {
+                "approved": true,
+                "minimumAge": "Birth",
+                "indication": "Bacterial infections in children",
+                "dosage": "Weight-based; 20-45 mg/kg/day divided"
+            },
+            "pregnancyRisk": {
+                "category": "B",
+                "explanation": "Safe; extensive data from decades of use",
+                "recommendation": "First-line antibiotic for bacterial infections in pregnancy"
+            },
+            "contraindications": [
+                "Penicillin allergy",
+                "Mononucleosis (risk of rash)"
+            ],
+            "specialPopulations": {
+                "elderly": "Safe; caution with renal impairment",
+                "pregnant": "Safe; first-line antibiotic",
+                "breastfeeding": "Safe; minimal transfer"
+            }
+        },
+        {
+            "medicineID": "med_levocetirizine",
+            "medicineName": "Levocetirizine",
+            "drugClass": "Second-Generation Antihistamine",
+            "commonIndications": [
+                "Allergic rhinitis (seasonal and perennial)",
+                "Urticaria (hives)",
+                "Allergic reactions (mild to moderate)",
+                "Itching and pruritus",
+                "Angioedema (non-hereditary)"
+            ],
+            "mechanism": "Selective H1-receptor antagonist; minimal blood-brain barrier penetration",
+            "ageRestrictions": {
+                "minimumAge": 6,
+                "maximumAge": null,
+                "notes": "Available in multiple formulations for different ages"
+            },
+            "pediatricUse": {
+                "approved": true,
+                "minimumAge": 6,
+                "indication": "Allergic rhinitis, urticaria in children",
+                "dosage": "Age-based: 2.5-5 mg daily depending on age"
+            },
+            "pregnancyRisk": {
+                "category": "B",
+                "explanation": "Limited data but well-studied; generally considered safe",
+                "recommendation": "Can be used for allergies in pregnancy; loratadine also acceptable"
+            },
+            "contraindications": [
+                "Hypersensitivity to levocetirizine or cetirizine"
+            ],
+            "specialPopulations": {
+                "elderly": "Safe; may cause dizziness",
+                "pregnant": "Safe; second-generation antihistamine preferred",
+                "breastfeeding": "Safe; minimal transfer"
+            }
+        }
+    ]
+}

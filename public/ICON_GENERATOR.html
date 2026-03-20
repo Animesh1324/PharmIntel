@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PWA Icon Generator</title>
+</head>
+
+<body>
+    <h1>PharmaIntel PWA Icons</h1>
+    <p>This HTML file generates PWA icons for PharmaIntel. Use these images to create the actual PNG files.</p>
+
+    <h2>Icon 192x192 (Standard)</h2>
+    <canvas id="canvas192" width="192" height="192"></canvas>
+    <br><button onclick="downloadIcon('canvas192', 'logo-192.png')">Download 192x192</button>
+
+    <h2>Icon 512x512 (Large)</h2>
+    <canvas id="canvas512" width="512" height="512"></canvas>
+    <br><button onclick="downloadIcon('canvas512', 'logo-512.png')">Download 512x512</button>
+
+    <h2>Icon Maskable (192x192)</h2>
+    <canvas id="canvasMaskable" width="192" height="192"></canvas>
+    <br><button onclick="downloadIcon('canvasMaskable', 'logo-maskable.png')">Download Maskable</button>
+
+    <script>
+        function drawIcon(canvasId, size) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+
+            // Clinical blue gradient background
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#1e88e5');
+            gradient.addColorStop(1, '#1565c0');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+
+            // White medicine cross/plus icon
+            ctx.fillStyle = 'white';
+            const crossSize = size * 0.4;
+            const crossX = (size - crossSize) / 2;
+            const crossY = (size - crossSize) / 2;
+            const strokeWidth = size * 0.08;
+
+            ctx.lineWidth = strokeWidth;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = 'white';
+
+            // Horizontal line
+            ctx.beginPath();
+            ctx.moveTo(crossX, size / 2);
+            ctx.lineTo(crossX + crossSize, size / 2);
+            ctx.stroke();
+
+            // Vertical line
+            ctx.beginPath();
+            ctx.moveTo(size / 2, crossY);
+            ctx.lineTo(size / 2, crossY + crossSize);
+            ctx.stroke();
+
+            // Add "Rx" text at bottom
+            ctx.font = `bold ${size * 0.12}px Arial`;
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'bottom';
+            ctx.fillText('Rx', size / 2, size - size * 0.05);
+        }
+
+        function downloadIcon(canvasId, filename) {
+            const canvas = document.getElementById(canvasId);
+            const link = document.createElement('a');
+            link.href = canvas.toDataURL('image/png');
+            link.download = filename;
+            link.click();
+        }
+
+        // Draw all icons when page loads
+        window.addEventListener('load', () => {
+            drawIcon('canvas192', 192);
+            drawIcon('canvas512', 512);
+            drawIcon('canvasMaskable', 192);
+        });
+    </script>
+</body>
+
+</html>

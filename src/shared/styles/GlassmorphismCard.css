@@ -1,0 +1,41 @@
+.glass-card {
+  border: 1px solid rgb(var(--accent-rgb) / 10%);
+  border-radius: 28px;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 88%), rgb(243 249 253 / 78%)),
+    rgb(255 255 255 / 72%);
+  box-shadow:
+    var(--shadow-md),
+    inset 0 1px 0 rgb(255 255 255 / 78%);
+  backdrop-filter: blur(22px);
+  transition:
+    transform var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard);
+}
+
+.glass-card--sm {
+  padding: var(--space-4);
+}
+
+.glass-card--md {
+  padding: var(--space-6);
+}
+
+.glass-card--lg {
+  padding: var(--space-7);
+}
+
+.glass-card--hoverable:hover {
+  transform: translateY(-3px);
+  border-color: rgb(var(--accent-rgb) / 18%);
+  box-shadow:
+    var(--shadow-lg),
+    inset 0 1px 0 rgb(255 255 255 / 78%);
+}
+
+.glass-card--elevated {
+  box-shadow:
+    var(--shadow-lg),
+    inset 0 1px 0 rgb(255 255 255 / 78%);
+}

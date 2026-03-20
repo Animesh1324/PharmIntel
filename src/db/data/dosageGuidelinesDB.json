@@ -1,0 +1,912 @@
+{
+    "dosageGuidelines": [
+        {
+            "medicineID": "med_metformin",
+            "medicineName": "Metformin",
+            "unit": "mg",
+            "dosageForms": [
+                "Tablet (500mg, 850mg, 1000mg)",
+                "Liquid (100mg/mL)"
+            ],
+            "adultRange": {
+                "min": 500,
+                "max": 2550,
+                "typical": "1500-2000",
+                "unit": "mg/day"
+            },
+            "childRange": {
+                "min": 500,
+                "max": 2000,
+                "typical": "1000-1500",
+                "unit": "mg/day",
+                "note": "Age ≥ 10 years only"
+            },
+            "elderlyRange": {
+                "min": 500,
+                "max": 1500,
+                "typical": "1000",
+                "unit": "mg/day",
+                "warning": "Higher risk of lactic acidosis; close monitoring required"
+            },
+            "maxDailyDose": {
+                "value": 2550,
+                "unit": "mg",
+                "note": "Absolute maximum; rarely used in practice"
+            },
+            "frequency": {
+                "typical": "Twice daily with meals",
+                "options": [
+                    "Once daily (extended-release)",
+                    "Twice daily",
+                    "Three times daily"
+                ],
+                "warning": "Not recommended once daily immediate-release; inadequate glycemic control"
+            },
+            "doseWarnings": [
+                "⚠️ Dose > 2000 mg/day increases GI side effects and lactic acidosis risk",
+                "⚠️ Maximum 2550 mg/day - doses above are ineffective and dangerous",
+                "⚠️ Reduce dose by 50% if eGFR 30-45 mL/min (moderate renal impairment)",
+                "⚠️ CONTRAINDICATED if eGFR < 30 mL/min",
+                "⚠️ Dangerous for elderly with baseline renal impairment",
+                "⚠️ Should NOT be used once-daily immediate-release formulation",
+                "⚠️ Take WITH MEALS to reduce GI upset",
+                "⚠️ High doses increase risk of vitamin B12 deficiency"
+            ],
+            "specialInstructions": {
+                "timing": "Take with meals (usually breakfast and dinner)",
+                "administration": "Do NOT crush or chew tablets; swallow whole or use liquid form",
+                "avoidWith": "Alcohol increases lactic acidosis risk",
+                "hydration": "Maintain adequate hydration; risk increases with dehydration"
+            },
+            "renalAdjustment": {
+                "eGFR_60": "No adjustment",
+                "eGFR_45_59": "Caution; monitor renal function",
+                "eGFR_30_44": "Reduce dose by 50%",
+                "eGFR_below_30": "CONTRAINDICATED"
+            }
+        },
+        {
+            "medicineID": "med_statins",
+            "medicineName": "Statins (Atorvastatin)",
+            "unit": "mg",
+            "dosageForms": [
+                "Tablet (10mg, 20mg, 40mg, 80mg)"
+            ],
+            "adultRange": {
+                "min": 10,
+                "max": 80,
+                "typical": "20-40",
+                "unit": "mg/day"
+            },
+            "childRange": {
+                "min": 5,
+                "max": 20,
+                "typical": "10",
+                "unit": "mg/day",
+                "note": "Age ≥ 8 years, familial hypercholesterolemia only"
+            },
+            "elderlyRange": {
+                "min": 10,
+                "max": 40,
+                "typical": "20",
+                "unit": "mg/day",
+                "warning": "Start low, titrate carefully; monitor muscle symptoms"
+            },
+            "maxDailyDose": {
+                "value": 80,
+                "unit": "mg",
+                "note": "High-intensity statin therapy"
+            },
+            "frequency": {
+                "typical": "Once daily",
+                "options": [
+                    "Once daily in evening"
+                ],
+                "warning": "NOT recommended twice daily immediate-release"
+            },
+            "doseWarnings": [
+                "⚠️ Dose 80 mg/day increases myopathy risk significantly",
+                "⚠️ Doses > 40 mg/day combined with interacting drugs is dangerous",
+                "⚠️ NOT recommended twice daily - use once daily in evening",
+                "⚠️ Dangerous for elderly patients with muscle symptoms",
+                "⚠️ CONTRAINDICATED in pregnancy (Category X)",
+                "⚠️ Risk of muscle pain/rhabdomyolysis; monitor CK if symptoms",
+                "⚠️ Grapefruit juice increases levels - AVOID consumption",
+                "⚠️ High doses affect multiple drug interactions"
+            ],
+            "specialInstructions": {
+                "timing": "Take once daily in evening",
+                "administration": "Take with or without food",
+                "lifestyleConsiderations": "Maintain diet modifications; statin alone is insufficient",
+                "avoidWith": "Grapefruit juice (increases plasma levels)"
+            },
+            "interactionWarnings": {
+                "cyclosporine": "Increases statin concentration 10-fold - use lowest dose",
+                "gemfibrozil": "Significantly increases myopathy risk",
+                "nicotinic_acid": "Combined increases myopathy risk"
+            }
+        },
+        {
+            "medicineID": "med_warfarin",
+            "medicineName": "Warfarin",
+            "unit": "mg",
+            "dosageForms": [
+                "Tablet (1mg, 2mg, 2.5mg, 5mg, 7.5mg, 10mg)"
+            ],
+            "adultRange": {
+                "min": 2,
+                "max": 10,
+                "typical": "4-6",
+                "unit": "mg/day",
+                "note": "Maintenance; individualized to INR target"
+            },
+            "childRange": {
+                "min": 0.1,
+                "max": 0.3,
+                "typical": "0.1-0.2",
+                "unit": "mg/kg/day",
+                "note": "Highly individualized; requires frequent INR monitoring"
+            },
+            "elderlyRange": {
+                "min": 2,
+                "max": 6,
+                "typical": "3-5",
+                "unit": "mg/day",
+                "warning": "Narrow therapeutic window; increased bleeding risk; frequent INR checks mandatory"
+            },
+            "maxDailyDose": {
+                "value": 10,
+                "unit": "mg",
+                "note": "Rarely exceeded unless refractory"
+            },
+            "frequency": {
+                "typical": "Once daily",
+                "options": [
+                    "Once daily (same time daily)"
+                ],
+                "warning": "MUST be once daily - NOT divided doses"
+            },
+            "doseWarnings": [
+                "⚠️ NARROW THERAPEUTIC WINDOW - small dose changes significantly affect INR",
+                "⚠️ NOT recommended twice daily - use once daily consistently",
+                "⚠️ Dose > 10 mg/day rarely effective; consider alternative anticoagulant",
+                "⚠️ Dangerous for elderly - increased bleeding risk",
+                "⚠️ CONTRAINDICATED in pregnancy first trimester (teratogenic)",
+                "⚠️ Risk of major bleeding - requires INR monitoring weekly until stable",
+                "⚠️ Hundreds of drug interactions - check before adding any medication",
+                "⚠️ Vitamin K decreases effectiveness; maintain consistent intake",
+                "⚠️ Alcohol increases bleeding risk"
+            ],
+            "specialInstructions": {
+                "timing": "Take at exact same time each day",
+                "administration": "Take with or without food",
+                "monitoring": "INR checks: weekly x 2-4 weeks, then 2-4 weekly until stable, then monthly-quarterly",
+                "targetINR": "2.0-3.0 for most indications; 2.5-3.5 for mechanical heart valves",
+                "vitaminK": "Maintain consistent vitamin K intake; do NOT change diet significantly"
+            },
+            "doseAdjustments": {
+                "based_on_INR": "Warfarin dosing is INR-based, not fixed; adjust per INR results",
+                "INR_below_target": "Increase dose by 10-25%",
+                "INR_above_range": "Decrease dose by 10-25%; may need vitamin K reversal"
+            }
+        },
+        {
+            "medicineID": "med_pantoprazole",
+            "medicineName": "Pantoprazole",
+            "unit": "mg",
+            "dosageForms": [
+                "Tablet (20mg, 40mg)",
+                "Oral suspension",
+                "IV"
+            ],
+            "adultRange": {
+                "min": 20,
+                "max": 40,
+                "typical": "40",
+                "unit": "mg/day"
+            },
+            "childRange": {
+                "min": 10,
+                "max": 40,
+                "typical": "20",
+                "unit": "mg/day",
+                "note": "Age ≥ 5 years; weight-based dosing"
+            },
+            "elderlyRange": {
+                "min": 20,
+                "max": 40,
+                "typical": "20",
+                "unit": "mg/day",
+                "warning": "Long-term use increases fracture risk; monitor calcium/vitamin D"
+            },
+            "maxDailyDose": {
+                "value": 40,
+                "unit": "mg",
+                "note": "No benefit to doses > 40 mg/day"
+            },
+            "frequency": {
+                "typical": "Once daily",
+                "options": [
+                    "Once daily in morning"
+                ],
+                "warning": "NOT recommended twice daily for maintenance; can use 40mg daily or 20mg twice daily for acute"
+            },
+            "doseWarnings": [
+                "⚠️ No benefit to doses > 40 mg/day",
+                "⚠️ Long-term use (> 1 year) increases fracture risk",
+                "⚠️ Long-term use reduces magnesium absorption - deficiency risk",
+                "⚠️ Long-term use reduces B12 absorption",
+                "⚠️ Increases hypomagnesemia risk, especially with diuretics",
+                "⚠️ Take on empty stomach (30-60 minutes before meals) for optimal absorption",
+                "⚠️ Do NOT crush tablets - swallow whole or use liquid form",
+                "⚠️ After 1 year, reassess need for continued therapy"
+            ],
+            "specialInstructions": {
+                "timing": "Take 30-60 minutes before breakfast",
+                "administration": "Swallow tablets whole; do NOT crush or chew",
+                "monitoring": "Magnesium and B12 levels annually if long-term use",
+                "duration": "Re-evaluate need after 1 year of therapy"
+            },
+            "longTermConsiderations": {
+                "fracture_risk": "Monitor bone density if > 1 year use, especially elderly",
+                "magnesium": "Monitor serum Mg; supplement if < 1.7 mg/dL",
+                "B12": "Monitor annual B12; consider supplementation if prolonged use"
+            }
+        },
+        {
+            "medicineID": "med_ace_inhibitors",
+            "medicineName": "ACE Inhibitor (Lisinopril)",
+            "unit": "mg",
+            "dosageForms": [
+                "Tablet (5mg, 10mg, 20mg, 40mg)"
+            ],
+            "adultRange": {
+                "min": 10,
+                "max": 40,
+                "typical": "20",
+                "unit": "mg/day"
+            },
+            "childRange": {
+                "min": 0.07,
+                "max": 0.6,
+                "typical": "0.1",
+                "unit": "mg/kg/day",
+                "note": "Weight-based; age ≥ 6 years recommended"
+            },
+            "elderlyRange": {
+                "min": 5,
+                "max": 20,
+                "typical": "10",
+                "unit": "mg/day",
+                "warning": "Start low; risk of hypotension and hyperkalemia in elderly"
+            },
+            "maxDailyDose": {
+                "value": 40,
+                "unit": "mg",
+                "note": "No additional benefit > 40 mg/day"
+            },
+            "frequency": {
+                "typical": "Once daily",
+                "options": [
+                    "Once daily in morning"
+                ],
+                "warning": "NOT recommended twice daily for maintenance"
+            },
+            "doseWarnings": [
+                "⚠️ Dose > 40 mg/day does not improve outcomes",
+                "⚠️ NOT recommended twice daily - use once daily",
+                "⚠️ Dangerous for elderly with baseline renal impairment",
+                "⚠️ Risk of acute kidney injury; monitor creatinine after initiation",
+                "⚠️ Hyperkalemia risk, especially with renal disease or NSAIDs",
+                "⚠️ CONTRAINDICATED in pregnancy 2nd/3rd trimester",
+                "⚠️ Persistent cough occurs in 10-20% of patients",
+                "⚠️ Angioedema risk (rare but serious); usually occurs first 2 weeks"
+            ],
+            "specialInstructions": {
+                "timing": "Take once daily in morning",
+                "administration": "Take with or without food",
+                "initiation": "Start low dose (5-10mg); increase gradually every 2-4 weeks",
+                "monitoring": "Check potassium and creatinine at baseline, 1-2 weeks, then periodically"
+            },
+            "renalAdjustment": {
+                "eGFR_60": "No adjustment",
+                "eGFR_30_59": "Caution; monitor more frequently",
+                "eGFR_below_30": "Reduce dose; consider alternatives"
+            },
+            "warnings": {
+                "hyperkalemia": "Risk in renal disease, diabetes, or with NSAIDs/potassium-sparing diuretics",
+                "cough": "Persistent dry cough in 10-20%; may require switching class",
+                "angioedema": "Rare but serious; usually first dose or early weeks"
+            }
+        },
+        {
+            "medicineID": "med_digoxin",
+            "medicineName": "Digoxin",
+            "unit": "mcg",
+            "dosageForms": [
+                "Tablet (0.125mcg, 0.25mcg)",
+                "Liquid (0.05mg/mL)"
+            ],
+            "adultRange": {
+                "min": 0.125,
+                "max": 0.5,
+                "typical": "0.25",
+                "unit": "mcg/day",
+                "note": "Highly individualized; narrow therapeutic window (0.5-2.0 ng/mL)"
+            },
+            "childRange": {
+                "min": 0.005,
+                "max": 0.015,
+                "typical": "0.01",
+                "unit": "mcg/kg/day",
+                "note": "Highly age and weight dependent"
+            },
+            "elderlyRange": {
+                "min": 0.0625,
+                "max": 0.25,
+                "typical": "0.125",
+                "unit": "mcg/day",
+                "warning": "NARROW therapeutic window; very high toxicity risk; frequent monitoring mandatory"
+            },
+            "maxDailyDose": {
+                "value": 0.5,
+                "unit": "mcg",
+                "note": "Doses > 0.5 mcg/day rarely needed; toxicity risk increases"
+            },
+            "frequency": {
+                "typical": "Once daily",
+                "options": [
+                    "Once daily"
+                ],
+                "warning": "NEVER twice daily - overdose and toxicity risk"
+            },
+            "therapeuticRange": {
+                "minimum": 0.5,
+                "maximum": 2.0,
+                "unit": "ng/mL",
+                "note": "Therapeutic window is very narrow"
+            },
+            "doseWarnings": [
+                "⚠️ EXTREMELY NARROW THERAPEUTIC WINDOW - 0.5-2.0 ng/mL",
+                "⚠️ NOT recommended twice daily - OVERDOSE RISK",
+                "⚠️ Dangerous for elderly with renal impairment - accumulates",
+                "⚠️ Toxicity symptoms: nausea, vomiting, arrhythmias, visual changes",
+                "⚠️ Hypokalemia increases toxicity risk dramatically",
+                "⚠️ Hypomagnesemia increases toxicity risk",
+                "⚠️ Many drug interactions affect digoxin levels",
+                "⚠️ Renal impairment increases levels - reduce dose significantly",
+                "⚠️ Requires therapeutic drug monitoring; digoxin levels 1-2 weeks after start"
+            ],
+            "specialInstructions": {
+                "timing": "Take once daily at consistent time",
+                "administration": "Take with or without food; consistent timing important",
+                "monitoring": "Digoxin level, potassium, magnesium, creatinine: baseline, 1-2 weeks, then every 6-12 months",
+                "electrolytes": "MUST maintain normal K+ and Mg+ - major toxicity risk"
+            },
+            "toxicityFactors": {
+                "hypokalemia": "Major risk factor - maintain K+ 4.0-5.0 mEq/L minimum",
+                "hypomagnesemia": "Risk factor - maintain Mg+ 1.7-2.2 mg/dL minimum",
+                "renalImpairment": "Significantly increases levels; reduce dose by 50% if eGFR < 30",
+                "age": "Elderly at higher risk; use lower doses"
+            }
+        },
+        {
+            "medicineID": "med_lithium",
+            "medicineName": "Lithium Carbonate",
+            "unit": "mg",
+            "dosageForms": [
+                "Tablet (300mg, 450mg, 600mg)",
+                "Liquid (300mg/5mL)"
+            ],
+            "adultRange": {
+                "min": 900,
+                "max": 1800,
+                "typical": "1200",
+                "unit": "mg/day",
+                "note": "Divided doses (usually TID); maintain lithium level 0.6-1.2 mEq/L"
+            },
+            "childRange": {
+                "min": 600,
+                "max": 1200,
+                "typical": "900",
+                "unit": "mg/day",
+                "note": "Divided doses; careful monitoring required"
+            },
+            "elderlyRange": {
+                "min": 600,
+                "max": 900,
+                "typical": "600",
+                "unit": "mg/day",
+                "warning": "VERY NARROW window; high toxicity risk; requires close monitoring"
+            },
+            "maxDailyDose": {
+                "value": 1800,
+                "unit": "mg",
+                "note": "Rarely > 1800 mg/day; toxicity risk increases"
+            },
+            "therapeuticRange": {
+                "minimum": 0.6,
+                "maximum": 1.2,
+                "unit": "mEq/L",
+                "note": "Narrow therapeutic window"
+            },
+            "frequency": {
+                "typical": "Three times daily or divided BID",
+                "options": [
+                    "Three times daily",
+                    "Twice daily (extended-release)",
+                    "Twice daily immediate-release"
+                ],
+                "warning": "NOT recommended once daily immediate-release - leads to toxicity"
+            },
+            "doseWarnings": [
+                "⚠️ EXTREMELY NARROW THERAPEUTIC WINDOW - 0.6-1.2 mEq/L",
+                "⚠️ NOT recommended once daily immediate-release - TOXICITY RISK",
+                "⚠️ Dangerous for elderly with renal impairment",
+                "⚠️ Doses > 1800 mg/day increase toxicity dramatically",
+                "⚠️ Dehydration dramatically increases lithium levels - toxicity risk",
+                "⚠️ NSAIDs increase lithium levels by 15-30%",
+                "⚠️ ACE inhibitors increase lithium levels",
+                "⚠️ Thiazide diuretics increase lithium levels",
+                "⚠️ Toxic effects: tremor, confusion, seizures, cardiac arrhythmias, renal failure",
+                "⚠️ Can cause nephrogenic diabetes insipidus - permanent kidney damage"
+            ],
+            "specialInstructions": {
+                "timing": "Take with meals to improve GI tolerance",
+                "administration": "Swallow extended-release whole; separate immediate-release doses",
+                "hydration": "Maintain consistent high fluid intake (2-3 L/day); dehydration is dangerous",
+                "salt": "Maintain consistent salt intake; changes affect lithium levels"
+            },
+            "monitoring": {
+                "lithiumLevel": "Baseline, 5 days after initiation, then 1-2 weeks, then every 3-6 months",
+                "renal": "Creatinine and BUN at baseline, every 6-12 months",
+                "thyroid": "TSH at baseline, annually",
+                "weight": "Monitor for weight gain"
+            },
+            "interactionWarnings": {
+                "NSAIDs": "Increase lithium concentration 15-30% - avoid if possible",
+                "ACE_inhibitors": "Increase lithium concentration",
+                "thiazides": "Increase lithium concentration significantly",
+                "dehydration": "MAJOR risk - increases concentration rapidly"
+            }
+        },
+        {
+            "medicineID": "med_nsaids",
+            "medicineName": "NSAIDs (Ibuprofen)",
+            "unit": "mg",
+            "dosageForms": [
+                "Tablet (200mg, 400mg, 600mg, 800mg)",
+                "Liquid suspension"
+            ],
+            "adultRange": {
+                "min": 400,
+                "max": 3200,
+                "typical": "1200",
+                "unit": "mg/day",
+                "note": "Divided doses; maximum 3200 mg/day"
+            },
+            "childRange": {
+                "min": 5,
+                "max": 40,
+                "typical": "10",
+                "unit": "mg/kg/day",
+                "note": "Divided doses; age ≥ 6 months"
+            },
+            "elderlyRange": {
+                "min": 400,
+                "max": 1200,
+                "typical": "600",
+                "unit": "mg/day",
+                "warning": "Higher GI bleeding and renal impairment risk; use lowest effective dose"
+            },
+            "maxDailyDose": {
+                "value": 3200,
+                "unit": "mg",
+                "note": "Doses above increase GI and renal risk significantly"
+            },
+            "frequency": {
+                "typical": "Three to four times daily",
+                "options": [
+                    "Every 6-8 hours as needed"
+                ],
+                "warning": "NOT recommended twice daily - inadequate pain control; use 3-4x daily or switch to extended-release"
+            },
+            "doseWarnings": [
+                "⚠️ Dose > 3200 mg/day not recommended - effectiveness plateaus",
+                "⚠️ NOT recommended twice daily for pain - use every 6-8 hours (3-4x daily)",
+                "⚠️ Dangerous for elderly - increased GI bleeding and renal impairment risk",
+                "⚠️ Increases cardiovascular event risk (MI, stroke) - especially long-term use",
+                "⚠️ Risk of GI bleeding, especially with concurrent aspirin or anticoagulants",
+                "⚠️ AVOID in third trimester pregnancy (premature ductus arteriosus closure)",
+                "⚠️ Risk of renal failure in patients with renal disease, heart failure, or dehydration",
+                "⚠️ Increases blood pressure; may reduce effectiveness of antihypertensives",
+                "⚠️ Long-term use increases risk of peptic ulcer disease"
+            ],
+            "specialInstructions": {
+                "timing": "Take with food or milk to reduce GI upset",
+                "maxDuration": "Do NOT use > 10 days without doctor approval (risk of renal damage)",
+                "indication": "For acute pain only; not for chronic use unless specifically prescribed",
+                "monitoring": "Baseline and periodic renal and liver function tests"
+            },
+            "contraindications": {
+                "GI_bleeding": "Recent ulcer or active bleeding - CONTRAINDICATED",
+                "severe_renal": "eGFR < 30 mL/min - AVOID",
+                "thirdTrimesterPregnancy": "Risk of complications - AVOID",
+                "aspirin_allergy": "NSAIDs may cause cross-reactivity"
+            }
+        },
+        {
+            "medicineID": "med_methotrexate",
+            "medicineName": "Methotrexate",
+            "unit": "mg",
+            "dosageForms": [
+                "Tablet (2.5mg)",
+                "Injection (25mg/mL)"
+            ],
+            "adultRange": {
+                "min": 2.5,
+                "max": 25,
+                "typical": "15",
+                "unit": "mg/week",
+                "note": "Usually as single weekly dose; varies by indication"
+            },
+            "childRange": {
+                "min": 0.3,
+                "max": 1.0,
+                "typical": "0.3-0.5",
+                "unit": "mg/kg/week",
+                "note": "Highly age/weight dependent; close monitoring"
+            },
+            "elderlyRange": {
+                "min": 5,
+                "max": 15,
+                "typical": "10",
+                "unit": "mg/week",
+                "warning": "Higher risk of toxicity; consider renal/hepatic impairment; monitor CBC closely"
+            },
+            "maxDailyDose": {
+                "value": 25,
+                "unit": "mg",
+                "note": "WEEKLY dose - NOT daily; major toxicity if given daily by mistake",
+                "CRITICAL_WARNING": "METHOTREXATE IS A WEEKLY MEDICINE - FATAL IF GIVEN DAILY"
+            },
+            "frequency": {
+                "typical": "Once weekly",
+                "options": [
+                    "Once weekly only"
+                ],
+                "CRITICAL_WARNING": "MUST be once weekly - NEVER daily dose"
+            },
+            "doseWarnings": [
+                "⚠️ CRITICAL: METHOTREXATE IS DOSED WEEKLY, NOT DAILY - GIVING DAILY CAUSES FATAL TOXICITY",
+                "⚠️ Doses > 25 mg/week rarely used; toxicity risk increases",
+                "⚠️ NOT recommended twice weekly - use once weekly only",
+                "⚠️ Dangerous for elderly with renal/hepatic impairment",
+                "⚠️ CONTRAINDICATED in pregnancy - highly teratogenic (Category X)",
+                "⚠️ Women of childbearing age MUST use reliable contraception",
+                "⚠️ Risk of bone marrow suppression, liver cirrhosis, renal toxicity",
+                "⚠️ Requires folic acid supplementation (1mg daily except on methotrexate day)",
+                "⚠️ NSAIDs and sulfonamides decrease methotrexate clearance - toxicity risk"
+            ],
+            "specialInstructions": {
+                "timing": "Once weekly (same day each week)",
+                "folicAcid": "Take 1mg folic acid DAILY except on methotrexate day",
+                "monitoring": "CBC, LFT, creatinine at baseline, monthly x 3, then every 8-12 weeks",
+                "contraception": "Women of childbearing age must use reliable contraception"
+            },
+            "monitoringRequirements": {
+                "CBC": "Baseline, monthly x 3, then every 8-12 weeks (bone marrow suppression risk)",
+                "LFT": "Baseline, monthly x 3, then every 8-12 weeks (cirrhosis risk)",
+                "creatinine": "Baseline, monthly x 3, then every 8-12 weeks (renal toxicity risk)",
+                "pregnancy_test": "Mandatory in women of childbearing age"
+            }
+        },
+        {
+            "medicineID": "med_aminoglycosides",
+            "medicineName": "Aminoglycosides (Gentamicin)",
+            "unit": "mg",
+            "dosageForms": [
+                "IV/IM injection"
+            ],
+            "adultRange": {
+                "min": 3,
+                "max": 7,
+                "typical": "5",
+                "unit": "mg/kg/day",
+                "note": "Once-daily dosing preferred; administered IV/IM"
+            },
+            "childRange": {
+                "min": 2.5,
+                "max": 7.5,
+                "typical": "5",
+                "unit": "mg/kg/dose",
+                "note": "Age and weight dependent; once to twice daily"
+            },
+            "elderlyRange": {
+                "min": 3,
+                "max": 5,
+                "typical": "4",
+                "unit": "mg/kg/day",
+                "warning": "Reduced renal clearance increases toxicity risk; adjust for eGFR"
+            },
+            "maxDailyDose": {
+                "value": 7,
+                "unit": "mg/kg/day",
+                "note": "Doses > 7 mg/kg/day increase nephrotoxicity and ototoxicity"
+            },
+            "frequency": {
+                "typical": "Once daily (extended-interval dosing)",
+                "options": [
+                    "Once daily",
+                    "Twice daily (traditional - higher toxicity)",
+                    "Three times daily (traditional - rarely used)"
+                ],
+                "warning": "Once-daily preferred - lower toxicity than divided dosing"
+            },
+            "doseWarnings": [
+                "⚠️ Dose > 7 mg/kg/day significantly increases nephrotoxicity and ototoxicity",
+                "⚠️ Once-daily dosing preferred - lower toxicity than twice/thrice-daily",
+                "⚠️ NOT recommended twice daily for prolonged use - increases cumulative toxicity",
+                "⚠️ Dangerous for elderly with baseline renal impairment",
+                "⚠️ Risk of nephrotoxicity (acute kidney injury); monitor creatinine daily x first 3 days",
+                "⚠️ Risk of ototoxicity (permanent deafness) - irreversible",
+                "⚠️ Synergistic renal toxicity with NSAIDs - monitor closely",
+                "⚠️ Ototoxicity irreversible; monitor for hearing changes",
+                "⚠️ Requires therapeutic drug monitoring - peak and trough levels"
+            ],
+            "specialInstructions": {
+                "timing": "IV/IM administration only",
+                "monitoring": "Creatinine and BUN daily x 3 days, then baseline, 3-7 days, then weekly",
+                "levelMonitoring": "Peak level (4-6 mcg/mL) and trough (≤ 1 mcg/mL if q24h dosing)",
+                "hydration": "Maintain adequate hydration to reduce nephrotoxicity"
+            },
+            "renalAdjustment": {
+                "eGFR_70": "Standard dosing: 5-7 mg/kg q24h",
+                "eGFR_50_70": "Reduce dose by 25-30%",
+                "eGFR_30_50": "Reduce dose by 50%; consider q36h dosing",
+                "eGFR_below_30": "Significant dose reduction; use level-based dosing"
+            }
+        },
+        {
+            "medicineID": "med_thiazide",
+            "medicineName": "Thiazide Diuretics (Hydrochlorothiazide)",
+            "unit": "mg",
+            "dosageForms": [
+                "Tablet (12.5mg, 25mg, 50mg)"
+            ],
+            "adultRange": {
+                "min": 12.5,
+                "max": 50,
+                "typical": "25",
+                "unit": "mg/day"
+            },
+            "childRange": {
+                "min": 0.5,
+                "max": 2,
+                "typical": "1",
+                "unit": "mg/kg/day"
+            },
+            "elderlyRange": {
+                "min": 12.5,
+                "max": 25,
+                "typical": "12.5",
+                "unit": "mg/day",
+                "warning": "Start low; risk of electrolyte abnormalities and hyponatremia"
+            },
+            "maxDailyDose": {
+                "value": 50,
+                "unit": "mg",
+                "note": "Doses > 25 mg/day provide minimal additional benefit; adverse effects increase"
+            },
+            "frequency": {
+                "typical": "Once daily in morning",
+                "options": [
+                    "Once daily in morning"
+                ],
+                "warning": "NOT recommended twice daily - use once daily in morning"
+            },
+            "doseWarnings": [
+                "⚠️ Dose > 25 mg/day provides no additional benefit - use only 12.5-25 mg/day",
+                "⚠️ NOT recommended twice daily - use once daily in morning",
+                "⚠️ Dangerous for elderly - hyponatremia and hypokalemia risk",
+                "⚠️ Risk of hypokalemia - monitor K+ regularly",
+                "⚠️ Risk of hyperglycemia - check glucose if diabetic",
+                "⚠️ Risk of hyperuricemia - gout may occur",
+                "⚠️ Risk of ototoxicity (rare)",
+                "⚠️ Increases lithium levels - use cautiously",
+                "⚠️ Impairs glucose tolerance - monitor in diabetics"
+            ],
+            "specialInstructions": {
+                "timing": "Once daily in morning to reduce nocturnal polyuria",
+                "administration": "Take with food if GI upset occurs",
+                "monitoring": "Electrolytes (K+, Na+), glucose, lipids at baseline, then periodically",
+                "dietaryConsiderations": "May need potassium supplementation or increase potassium-rich foods"
+            },
+            "electrolyteMonitoring": {
+                "potassium": "Check at baseline, 1-2 weeks, then every 3-6 months (hypokalemia risk)",
+                "sodium": "Check for hyponatremia, especially elderly",
+                "glucose": "Monitor in diabetics - may worsen glycemic control",
+                "lipids": "May increase cholesterol and triglycerides"
+            }
+        },
+        {
+            "medicineID": "med_antiepileptics",
+            "medicineName": "Antiepileptics (Lamotrigine)",
+            "unit": "mg",
+            "dosageForms": [
+                "Tablet (25mg, 100mg, 150mg, 200mg)"
+            ],
+            "adultRange": {
+                "min": 100,
+                "max": 500,
+                "typical": "200-400",
+                "unit": "mg/day",
+                "note": "Divided twice daily"
+            },
+            "childRange": {
+                "min": 1,
+                "max": 15,
+                "typical": "5",
+                "unit": "mg/kg/day",
+                "note": "Divided doses; age and weight dependent"
+            },
+            "elderlyRange": {
+                "min": 25,
+                "max": 200,
+                "typical": "100",
+                "unit": "mg/day",
+                "warning": "Start low, titrate slowly; confusion and hyponatremia risk"
+            },
+            "maxDailyDose": {
+                "value": 500,
+                "unit": "mg",
+                "note": "Doses > 500 mg/day rarely needed"
+            },
+            "frequency": {
+                "typical": "Twice daily",
+                "options": [
+                    "Twice daily for maintenance"
+                ],
+                "warning": "CRITICAL: Lamotrigine MUST be titrated slowly - rapid escalation causes Stevens-Johnson syndrome"
+            },
+            "doseWarnings": [
+                "⚠️ CRITICAL: Must titrate SLOWLY - rapid escalation causes Stevens-Johnson Syndrome",
+                "⚠️ Initial rash (usually benign) vs dangerous rash (SJS) - medical evaluation required",
+                "⚠️ Risk of Stevens-Johnson Syndrome - FATAL if not treated",
+                "⚠️ Doses > 500 mg/day rarely needed",
+                "⚠️ Can worsen seizures initially (paradoxical effect) - temporary",
+                "⚠️ Risk of aseptic meningitis (rare) - headache, fever, nuchal rigidity",
+                "⚠️ Valproic acid increases lamotrigine levels significantly - reduce lamotrigine dose by 50%",
+                "⚠️ Oral contraceptives decrease lamotrigine levels by 40-60% - may need dose increase",
+                "⚠️ Can cause ataxia, diplopia, blurred vision - especially at high doses"
+            ],
+            "specialInstructions": {
+                "titration": "MUST titrate slowly: Week 1-2: 25mg daily → Week 3-4: 50mg daily → Increase 50mg every 1-2 weeks to maintenance",
+                "rashMonitoring": "If rash develops - seek medical evaluation immediately (distinguish benign vs SJS)",
+                "monitoring": "Blood tests at baseline, then as indicated",
+                "contraception": "OCP decreases lamotrigine levels 40-60% - may need dose increase"
+            },
+            "criticalParameters": {
+                "titrationRate": "MUST be slow to avoid Stevens-Johnson Syndrome",
+                "rashAssessment": "Any rash requires urgent medical evaluation",
+                "drugInteractions": "Valproic acid and OCPs significantly affect levels"
+            }
+        },
+        {
+            "medicineID": "med_amoxicillin",
+            "medicineName": "Amoxicillin",
+            "unit": "mg",
+            "dosageForms": [
+                "Tablet (250mg, 500mg, 1000mg)",
+                "Capsule",
+                "Liquid suspension"
+            ],
+            "adultRange": {
+                "min": 250,
+                "max": 1000,
+                "typical": "500",
+                "unit": "mg per dose",
+                "note": "Usually three times daily; max 4000 mg/day"
+            },
+            "childRange": {
+                "min": 6.7,
+                "max": 13.3,
+                "typical": "10",
+                "unit": "mg/kg/dose",
+                "note": "Divided three times daily"
+            },
+            "elderlyRange": {
+                "min": 250,
+                "max": 500,
+                "typical": "500",
+                "unit": "mg per dose",
+                "warning": "Adjust for renal impairment"
+            },
+            "maxDailyDose": {
+                "value": 4000,
+                "unit": "mg",
+                "note": "Doses above provide diminishing benefit"
+            },
+            "frequency": {
+                "typical": "Three times daily (every 8 hours)",
+                "options": [
+                    "Three times daily",
+                    "Twice daily (high-dose formulations)"
+                ],
+                "warning": "NOT recommended once daily - inadequate levels"
+            },
+            "doseWarnings": [
+                "⚠️ Dose > 4000 mg/day provides minimal additional benefit",
+                "⚠️ NOT recommended once daily - use three times daily for standard dosing",
+                "⚠️ Can cause rash, especially if concurrent mononucleosis",
+                "⚠️ Risk of Clostridioides difficile infection (diarrhea)",
+                "⚠️ Penicillin/beta-lactam allergy - CONTRAINDICATED (cross-reactivity 1-2%)",
+                "⚠️ Interaction with oral contraceptives - reduced OCP efficacy",
+                "⚠️ Risk of cross-reactivity with cephalosporins (1-2%)",
+                "⚠️ Take with or without food - but consistent intake improves absorption"
+            ],
+            "specialInstructions": {
+                "timing": "Three times daily, every 8 hours",
+                "administration": "Take with or without food",
+                "monitoring": "Monitor for allergy signs (rash, anaphylaxis), diarrhea"
+            },
+            "renalAdjustment": {
+                "eGFR_above_30": "Standard dosing",
+                "eGFR_10_30": "250-500mg every 12 hours",
+                "eGFR_below_10": "250-500mg every 24 hours"
+            }
+        },
+        {
+            "medicineID": "med_levocetirizine",
+            "medicineName": "Levocetirizine",
+            "unit": "mg",
+            "dosageForms": [
+                "Tablet (5mg)",
+                "Liquid (2.5mg/5mL)"
+            ],
+            "adultRange": {
+                "min": 5,
+                "max": 10,
+                "typical": "5",
+                "unit": "mg/day"
+            },
+            "childRange": {
+                "min": 1.25,
+                "max": 5,
+                "typical": "2.5",
+                "unit": "mg/day",
+                "note": "Age and weight dependent"
+            },
+            "elderlyRange": {
+                "min": 5,
+                "max": 5,
+                "typical": "5",
+                "unit": "mg/day",
+                "warning": "Reduced dose may be needed with significant renal impairment"
+            },
+            "maxDailyDose": {
+                "value": 10,
+                "unit": "mg",
+                "note": "Doses > 10 mg/day not recommended"
+            },
+            "frequency": {
+                "typical": "Once daily in evening",
+                "options": [
+                    "Once daily",
+                    "Can take any time of day"
+                ],
+                "note": "Take in evening to avoid daytime drowsiness"
+            },
+            "doseWarnings": [
+                "⚠️ Dose > 10 mg/day not recommended",
+                "⚠️ Causes drowsiness in dose-dependent manner - not recommended in persons operating machinery if dose > 5mg",
+                "⚠️ Second-generation antihistamine - minimal anticholinergic effects",
+                "⚠️ Reduce dose if severe renal impairment"
+            ],
+            "specialInstructions": {
+                "timing": "Take once daily in evening to minimize daytime drowsiness",
+                "administration": "Take with or without food"
+            }
+        }
+    ]
+}

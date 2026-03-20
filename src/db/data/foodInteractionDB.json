@@ -1,0 +1,121 @@
+[
+    {
+        "drugId": "drug-metformin",
+        "foodAdvisory": "Take with meals to reduce GI discomfort.",
+        "alcoholWarning": "Limit alcohol; excess intake can increase lactic acidosis risk.",
+        "milkInteraction": "No major direct interaction.",
+        "citrusInteraction": "No major direct interaction.",
+        "spicyFoodWarning": "Spicy meals may worsen gastric irritation in sensitive users.",
+        "caffeineWarning": "Monitor caffeine if it worsens palpitations or anxiety.",
+        "fastingWarning": "Avoid skipping meals when on glucose-lowering therapy.",
+        "recommendedFoods": [
+            "High-fiber vegetables",
+            "Whole grains",
+            "Lean proteins"
+        ],
+        "avoidFoods": [
+            "Refined sugar-heavy snacks",
+            "Large late-night carb meals"
+        ],
+        "hydrationAdvice": "Aim for steady hydration through the day unless fluid restricted.",
+        "mealTiming": "with food",
+        "lifestylePrecautions": [
+            "Maintain regular meal schedule",
+            "Track fasting and post-meal glucose"
+        ]
+    },
+    {
+        "drugId": "drug-atorvastatin",
+        "foodAdvisory": "Take consistently at the same time each day.",
+        "alcoholWarning": "Excess alcohol can increase liver stress.",
+        "milkInteraction": "No major interaction.",
+        "citrusInteraction": "Avoid grapefruit and grapefruit juice due to interaction risk.",
+        "spicyFoodWarning": "No specific restriction.",
+        "caffeineWarning": "No major direct interaction.",
+        "fastingWarning": "Can be taken with or without food.",
+        "recommendedFoods": [
+            "Heart-healthy fats",
+            "Oats",
+            "Vegetables"
+        ],
+        "avoidFoods": [
+            "Grapefruit products",
+            "Trans-fat rich foods"
+        ],
+        "hydrationAdvice": "Routine hydration is recommended.",
+        "mealTiming": "with or without food",
+        "lifestylePrecautions": [
+            "Continue regular exercise",
+            "Report unexplained muscle pain"
+        ]
+    },
+    {
+        "drugId": "drug-ibuprofen",
+        "foodAdvisory": "Take after food to reduce gastric irritation.",
+        "alcoholWarning": "Avoid alcohol; may increase GI bleed risk.",
+        "milkInteraction": "May be taken with milk if stomach upset occurs.",
+        "citrusInteraction": "No major direct interaction.",
+        "spicyFoodWarning": "Limit very spicy foods if gastritis symptoms are present.",
+        "caffeineWarning": "No major direct interaction.",
+        "fastingWarning": "Avoid taking on an empty stomach.",
+        "recommendedFoods": [
+            "Soft non-acidic meals",
+            "Banana",
+            "Oatmeal"
+        ],
+        "avoidFoods": [
+            "Alcohol",
+            "Very spicy and acidic meals"
+        ],
+        "hydrationAdvice": "Ensure adequate water intake, especially with fever or dehydration.",
+        "mealTiming": "after food",
+        "lifestylePrecautions": [
+            "Use lowest effective dose",
+            "Avoid prolonged unsupervised use"
+        ]
+    },
+    {
+        "drugId": "drug-levocetirizine",
+        "foodAdvisory": "Can be taken with or without food.",
+        "alcoholWarning": "Avoid alcohol; sedation may increase.",
+        "milkInteraction": "No major direct interaction.",
+        "citrusInteraction": "No major direct interaction.",
+        "spicyFoodWarning": "No specific restriction.",
+        "caffeineWarning": "No major direct interaction.",
+        "fastingWarning": "No specific fasting issue.",
+        "recommendedFoods": [
+            "Light balanced meals"
+        ],
+        "avoidFoods": [
+            "Alcohol"
+        ],
+        "hydrationAdvice": "Maintain hydration to help with dry mouth.",
+        "mealTiming": "with or without food",
+        "lifestylePrecautions": [
+            "Avoid driving if drowsy"
+        ]
+    },
+    {
+        "drugId": "drug-amoxicillin",
+        "foodAdvisory": "Can be taken with food to reduce nausea.",
+        "alcoholWarning": "Alcohol may worsen GI side effects; avoid excess use.",
+        "milkInteraction": "No major direct interaction.",
+        "citrusInteraction": "No major direct interaction.",
+        "spicyFoodWarning": "Avoid heavy spicy meals if GI upset occurs.",
+        "caffeineWarning": "No major direct interaction.",
+        "fastingWarning": "Take doses at evenly spaced intervals.",
+        "recommendedFoods": [
+            "Probiotic-rich curd or yogurt",
+            "Light digestible meals"
+        ],
+        "avoidFoods": [
+            "High-sugar processed foods during recovery"
+        ],
+        "hydrationAdvice": "Increase water intake during infection and fever.",
+        "mealTiming": "with or without food",
+        "lifestylePrecautions": [
+            "Complete full antibiotic course",
+            "Do not self-stop early"
+        ]
+    }
+]

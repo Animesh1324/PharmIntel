@@ -1,0 +1,753 @@
+{
+    "labMonitoring": [
+        {
+            "medicineID": "med_metformin",
+            "medicineName": "Metformin",
+            "requiredTests": [
+                {
+                    "testName": "HbA1c",
+                    "testCode": "HBA1C",
+                    "normalRange": "< 7%",
+                    "reason": "Glycemic control assessment"
+                },
+                {
+                    "testName": "Renal Function (Creatinine, eGFR)",
+                    "testCode": "RENAL_PANEL",
+                    "normalRange": "eGFR > 30 mL/min",
+                    "reason": "Check kidney function - metformin contraindicated in renal failure"
+                },
+                {
+                    "testName": "Fasting Blood Glucose",
+                    "testCode": "FBS",
+                    "normalRange": "70-100 mg/dL",
+                    "reason": "Monitor blood sugar levels"
+                }
+            ],
+            "frequency": "quarterly",
+            "frequencyDescription": "Every 3 months or as per diabetes protocol",
+            "clinicalReason": "Metformin can accumulate in renal impairment; HbA1c monitors diabetes control",
+            "dangerSigns": [
+                "Severe fatigue",
+                "Shortness of breath",
+                "Muscle pain (lactic acidosis)",
+                "Nausea and vomiting",
+                "Dizziness"
+            ],
+            "baselineTesting": true,
+            "baselineTests": [
+                "Complete renal panel",
+                "HbA1c",
+                "Liver function tests",
+                "Fasting blood glucose"
+            ],
+            "contraindications": {
+                "eGFRBelow": 30,
+                "message": "Contraindicated if eGFR < 30 mL/min (severe renal impairment)"
+            },
+            "drugClass": "Antidiabetic",
+            "interactionMonitoring": [
+                "NSAIDs increase renal risk",
+                "ACE inhibitors enhance effect",
+                "Alcohol increases lactic acidosis risk"
+            ]
+        },
+        {
+            "medicineID": "med_statins",
+            "medicineName": "Statins (All types)",
+            "brands": [
+                "Atorvastatin",
+                "Simvastatin",
+                "Rosuvastatin",
+                "Pravastatin"
+            ],
+            "requiredTests": [
+                {
+                    "testName": "Liver Function Tests (LFT)",
+                    "testCode": "LFT",
+                    "normalRange": "AST < 40 IU/L, ALT < 40 IU/L",
+                    "reason": "Monitor for statin-induced hepatotoxicity"
+                },
+                {
+                    "testName": "Lipid Panel",
+                    "testCode": "LIPID",
+                    "normalRange": "LDL < 100 mg/dL (target-dependent)",
+                    "reason": "Assess effectiveness of statin therapy"
+                },
+                {
+                    "testName": "Creatine Kinase (CK)",
+                    "testCode": "CK",
+                    "normalRange": "30-200 IU/L",
+                    "reason": "Monitor for statin-induced myopathy/muscle toxicity"
+                }
+            ],
+            "frequency": "12-weekly",
+            "frequencyDescription": "Baseline, 4-12 weeks, then annually if stable",
+            "clinicalReason": "Statins can cause liver dysfunction and muscle myopathy",
+            "dangerSigns": [
+                "Severe muscle pain or weakness",
+                "Dark urine",
+                "Persistent fatigue",
+                "Jaundice",
+                "Unexplained muscle breakdown"
+            ],
+            "baselineTesting": true,
+            "baselineTests": [
+                "Complete LFT",
+                "Lipid panel",
+                "Baseline CK",
+                "Renal function"
+            ],
+            "higherRiskGroups": [
+                "Age > 70 years",
+                "Female gender",
+                "Renal impairment",
+                "Hypothyroidism",
+                "Concurrent medications (fibrates, macrolides, azoles)"
+            ],
+            "drugClass": "Lipid-lowering agent",
+            "interactionMonitoring": [
+                "Macrolide antibiotics increase statin levels",
+                "Azole antifungals increase statin levels",
+                "Fibrates increase myopathy risk"
+            ]
+        },
+        {
+            "medicineID": "med_warfarin",
+            "medicineName": "Warfarin",
+            "requiredTests": [
+                {
+                    "testName": "INR (International Normalized Ratio)",
+                    "testCode": "INR",
+                    "normalRange": "2.0-3.0 (target-dependent)",
+                    "reason": "Monitor anticoagulation effect - critical for safety"
+                },
+                {
+                    "testName": "Prothrombin Time (PT)",
+                    "testCode": "PT",
+                    "normalRange": "11-13.5 seconds",
+                    "reason": "Assess coagulation status"
+                },
+                {
+                    "testName": "Complete Blood Count (CBC)",
+                    "testCode": "CBC",
+                    "normalRange": "Hemoglobin > 10 g/dL",
+                    "reason": "Check for bleeding complications"
+                }
+            ],
+            "frequency": "weekly",
+            "frequencyDescription": "Weekly x 2-4 weeks, then INR checks at 2-4 week intervals based on stability",
+            "clinicalReason": "Warfarin has narrow therapeutic index; requires frequent monitoring to prevent bleeding/clotting",
+            "dangerSigns": [
+                "Unusual bleeding/bruising",
+                "Blood in urine or stool",
+                "Severe headache",
+                "Abdominal pain",
+                "Vomiting blood",
+                "Signs of bleeding into muscles/joints"
+            ],
+            "baselineTesting": true,
+            "baselineTests": [
+                "Complete coagulation profile",
+                "CBC",
+                "Liver function"
+            ],
+            "targetINRRanges": {
+                "DVT_PE_treatment": "2.0-3.0",
+                "mechanical_valve": "2.5-3.5",
+                "AF": "2.0-3.0"
+            },
+            "criticalInteractions": [
+                "NSAIDs (increase bleeding risk)",
+                "Aspirin",
+                "Antibiotics (disrupt vitamin K)",
+                "Antifungals",
+                "Alcohol (>2 drinks)",
+                "Vitamin K containing foods"
+            ],
+            "drugClass": "Anticoagulant",
+            "interactionMonitoring": [
+                "Food vitamin K content affects INR",
+                "NSAIDs significantly increase bleeding risk",
+                "Macrolides and azoles increase warfarin effect"
+            ]
+        },
+        {
+            "medicineID": "med_pantoprazole",
+            "medicineName": "Pantoprazole",
+            "requiredTests": [
+                {
+                    "testName": "Serum Magnesium",
+                    "testCode": "MAG",
+                    "normalRange": "1.7-2.2 mg/dL",
+                    "reason": "Monitor for hypomagnesemia - common with long-term PPI use"
+                },
+                {
+                    "testName": "Vitamin B12",
+                    "testCode": "B12",
+                    "normalRange": "> 200 pg/mL",
+                    "reason": "PPIs reduce B12 absorption"
+                },
+                {
+                    "testName": "Calcium and Vitamin D",
+                    "testCode": "CA_VIT_D",
+                    "normalRange": "Calcium 8.5-10.2 mg/dL, Vit D > 30 ng/mL",
+                    "reason": "Reduced absorption increases fracture risk"
+                }
+            ],
+            "frequency": "annually",
+            "frequencyDescription": "Annual checks for long-term users (> 1 year)",
+            "clinicalReason": "Long-term PPI use causes hypomagnesemia, B12 deficiency, and reduced mineral absorption",
+            "dangerSigns": [
+                "Muscle weakness or cramps",
+                "Irregular heartbeat",
+                "Persistent fatigue",
+                "Numbness/tingling in extremities",
+                "Bone pain or stress fractures"
+            ],
+            "baselineTesting": true,
+            "baselineTests": [
+                "Serum magnesium",
+                "Vitamin B12",
+                "Calcium",
+                "Vitamin D",
+                "Alkaline phosphatase"
+            ],
+            "longTermRisks": [
+                "Hypomagnesemia (25-30% of long-term users)",
+                "Vitamin B12 deficiency",
+                "Hypocalcemia and osteoporosis",
+                "Increased fracture risk",
+                "Hypomagnesemia-induced hypokalemia"
+            ],
+            "supplementationNeeded": {
+                "magnesium": "Monitor; supplement if < 1.7 mg/dL",
+                "vitaminB12": "Monitor; supplement if deficient",
+                "calcium": "1000-1200 mg daily",
+                "vitaminD": "800-2000 IU daily"
+            },
+            "drugClass": "Proton Pump Inhibitor",
+            "durationOfUse": "Particularly important to monitor if > 1 year"
+        },
+        {
+            "medicineID": "med_acei",
+            "medicineName": "ACE Inhibitors (Lisinopril, Enalapril, Ramipril)",
+            "requiredTests": [
+                {
+                    "testName": "Renal Function (Creatinine, eGFR, BUN)",
+                    "testCode": "RENAL_PANEL",
+                    "normalRange": "eGFR > 30, Creatinine < 1.2 mg/dL",
+                    "reason": "ACEi can reduce GFR; monitor for acute kidney injury"
+                },
+                {
+                    "testName": "Potassium (K+)",
+                    "testCode": "K_PLUS",
+                    "normalRange": "3.5-5.0 mEq/L",
+                    "reason": "ACEi increases potassium retention - hyperkalemia risk"
+                },
+                {
+                    "testName": "Liver Function Tests",
+                    "testCode": "LFT",
+                    "normalRange": "AST < 40, ALT < 40 IU/L",
+                    "reason": "Baseline and as needed"
+                }
+            ],
+            "frequency": "bi-weekly initially then monthly",
+            "frequencyDescription": "Check at 1-2 weeks, 1 month, then every 3-6 months if stable",
+            "clinicalReason": "ACEi can cause acute kidney injury and hyperkalemia, especially in patients with underlying renal disease",
+            "dangerSigns": [
+                "Muscle weakness",
+                "Cardiac arrhythmias",
+                "Fatigue",
+                "Shortness of breath",
+                "Dizziness",
+                "Persistent dry cough (ACEi side effect)"
+            ],
+            "contraindications": {
+                "eGFRBelow": 30,
+                "message": "Use with caution if eGFR < 30; adjust dose"
+            },
+            "baselineTesting": true,
+            "baselineTests": [
+                "Complete renal panel",
+                "Potassium",
+                "Baseline creatinine"
+            ],
+            "higherRiskGroups": [
+                "Diabetes",
+                "Renal disease (CKD stage 3-5)",
+                "Concurrent NSAIDs",
+                "Dehydration"
+            ],
+            "drugClass": "Antihypertensive",
+            "interactionMonitoring": [
+                "NSAIDs increase renal risk",
+                "Potassium-sparing diuretics increase hyperkalemia risk",
+                "Trimethoprim increases potassium levels"
+            ]
+        },
+        {
+            "medicineID": "med_digoxin",
+            "medicineName": "Digoxin",
+            "requiredTests": [
+                {
+                    "testName": "Serum Digoxin Level",
+                    "testCode": "DIG_LEVEL",
+                    "normalRange": "0.8-2.0 ng/mL (therapeutic)",
+                    "reason": "Digoxin has narrow therapeutic window - toxicity risk"
+                },
+                {
+                    "testName": "Potassium (K+)",
+                    "testCode": "K_PLUS",
+                    "normalRange": "3.5-5.0 mEq/L",
+                    "reason": "Hypokalemia increases digoxin toxicity risk"
+                },
+                {
+                    "testName": "Renal Function",
+                    "testCode": "RENAL_PANEL",
+                    "normalRange": "eGFR > 60",
+                    "reason": "Digoxin excreted by kidneys; renal disease increases toxicity"
+                },
+                {
+                    "testName": "ECG",
+                    "testCode": "ECG",
+                    "normalRange": "Normal rhythm",
+                    "reason": "Check for digoxin toxicity signs (arrhythmias)"
+                }
+            ],
+            "frequency": "weekly initially, then 2-4 weekly",
+            "frequencyDescription": "Baseline, then 5-7 days after initiation, then as needed for stability",
+            "clinicalReason": "Digoxin toxicity is common; narrow therapeutic index requires careful monitoring",
+            "dangerSigns": [
+                "Nausea and vomiting",
+                "Visual disturbances (yellow vision)",
+                "Cardiac arrhythmias",
+                "Dizziness",
+                "Loss of appetite",
+                "Fatigue"
+            ],
+            "toxicityRisk": [
+                "Hypokalemia (major risk factor)",
+                "Renal impairment",
+                "Hypomagnesemia",
+                "Hypercalcemia",
+                "Concurrent drug interactions",
+                "Dehydration"
+            ],
+            "baselineTesting": true,
+            "baselineTests": [
+                "Digoxin level",
+                "Potassium",
+                "Magnesium",
+                "Calcium",
+                "Renal function",
+                "ECG"
+            ],
+            "drugClass": "Cardiac glycoside",
+            "interactionMonitoring": [
+                "Diuretics cause hypokalemia",
+                "Quinidine increases digoxin levels",
+                "Verapamil increases digoxin levels",
+                "Amiodarone increases digoxin levels"
+            ]
+        },
+        {
+            "medicineID": "med_lithium",
+            "medicineName": "Lithium Carbonate",
+            "requiredTests": [
+                {
+                    "testName": "Serum Lithium Level",
+                    "testCode": "LITH_LEVEL",
+                    "normalRange": "0.6-1.2 mEq/L (therapeutic)",
+                    "reason": "Narrow therapeutic window - toxicity risk if > 1.5 mEq/L"
+                },
+                {
+                    "testName": "Renal Function (Creatinine, eGFR)",
+                    "testCode": "RENAL_PANEL",
+                    "normalRange": "eGFR > 60",
+                    "reason": "Lithium excreted by kidneys; can cause chronic kidney disease"
+                },
+                {
+                    "testName": "Thyroid Function (TSH, Free T4)",
+                    "testCode": "THYROID",
+                    "normalRange": "TSH 0.4-4.0 mIU/L",
+                    "reason": "Lithium causes hypothyroidism in 20-30% of users"
+                },
+                {
+                    "testName": "Electrolytes (Sodium)",
+                    "testCode": "ELECTROLYTES",
+                    "normalRange": "Sodium 136-145 mEq/L",
+                    "reason": "Hyponatremia increases lithium toxicity"
+                }
+            ],
+            "frequency": "weekly initially then bi-weekly",
+            "frequencyDescription": "Baseline, 5 days after start, then weekly x 4, then 2-4 weekly, then every 3-6 months when stable",
+            "clinicalReason": "Lithium has very narrow therapeutic index; toxicity is serious (tremor, ataxia, confusion, renal damage)",
+            "dangerSigns": [
+                "Coarse tremor",
+                "Confusion or slurred speech",
+                "Nausea and vomiting",
+                "Diarrhea",
+                "Ataxia (lack of coordination)",
+                "Lethargy",
+                "Renal failure signs (polyuria, polydipsia)"
+            ],
+            "toxicityLevels": {
+                "mild": "1.5-2.0 mEq/L - tremor, nausea",
+                "moderate": "2.0-3.0 mEq/L - confusion, vomiting",
+                "severe": "> 3.0 mEq/L - seizures, coma, death"
+            },
+            "baselineTesting": true,
+            "baselineTests": [
+                "Lithium level",
+                "Renal function",
+                "Thyroid function",
+                "Electrolytes (especially sodium)",
+                "Baseline weight"
+            ],
+            "longTermComplications": [
+                "Nephrogenic diabetes insipidus",
+                "Chronic kidney disease",
+                "Hypothyroidism",
+                "Cardiac complications (QT prolongation)"
+            ],
+            "drugClass": "Mood stabilizer",
+            "interactionMonitoring": [
+                "NSAIDs decrease lithium clearance",
+                "Thiazide diuretics decrease lithium clearance",
+                "ACE inhibitors decrease lithium clearance",
+                "Dehydration increases lithium toxicity"
+            ],
+            "patientEducation": [
+                "Maintain consistent sodium intake",
+                "Stay well hydrated",
+                "Avoid NSAIDs if possible",
+                "Report tremor, confusion, or excessive thirst"
+            ]
+        },
+        {
+            "medicineID": "med_nsaid",
+            "medicineName": "NSAIDs (Ibuprofen, Naproxen, Indomethacin, Meloxicam)",
+            "requiredTests": [
+                {
+                    "testName": "Renal Function (Creatinine, eGFR)",
+                    "testCode": "RENAL_PANEL",
+                    "normalRange": "eGFR > 60",
+                    "reason": "NSAIDs reduce renal blood flow; risk of AKI"
+                },
+                {
+                    "testName": "Liver Function Tests (LFT)",
+                    "testCode": "LFT",
+                    "normalRange": "AST < 40, ALT < 40 IU/L",
+                    "reason": "Monitor for hepatotoxicity"
+                },
+                {
+                    "testName": "Complete Blood Count (CBC)",
+                    "testCode": "CBC",
+                    "normalRange": "Hemoglobin > 10 g/dL",
+                    "reason": "Monitor for GI bleeding and anemia"
+                }
+            ],
+            "frequency": "baseline then periodically",
+            "frequencyDescription": "Baseline before use, then annually if chronic use; more frequently if risk factors present",
+            "clinicalReason": "NSAIDs cause GI ulceration, renal impairment, and hepatotoxicity especially with prolonged use",
+            "dangerSigns": [
+                "Abdominal pain or tenderness",
+                "Black/bloody stools",
+                "Nausea or vomiting",
+                "Decreased urination",
+                "Swelling in hands/feet",
+                "Shortness of breath"
+            ],
+            "contraindications": {
+                "CKD": "Avoid if possible in CKD stage 3b-5",
+                "GI_ulcers": "Contraindicated in active ulcers",
+                "Cardiovascular": "Increased CV risk, especially with celecoxib"
+            },
+            "baselineTesting": true,
+            "baselineTests": [
+                "Renal function",
+                "LFT",
+                "CBC",
+                "Blood pressure"
+            ],
+            "higherRiskGroups": [
+                "Age > 65",
+                "Renal impairment (CKD)",
+                "Dehydration",
+                "Concurrent ACE/ARB use",
+                "History of GI ulcers",
+                "Cardiovascular disease"
+            ],
+            "gastrointestinalRisk": true,
+            "drugClass": "Anti-inflammatory analgesic",
+            "interactionMonitoring": [
+                "ACE inhibitors increase renal risk",
+                "Lithium levels increase with NSAIDs",
+                "Methotrexate levels increase with NSAIDs",
+                "Warfarin bleeding risk increases"
+            ],
+            "gastroprotection": "Consider PPI if high GI risk"
+        },
+        {
+            "medicineID": "med_methotrexate",
+            "medicineName": "Methotrexate",
+            "requiredTests": [
+                {
+                    "testName": "Complete Blood Count (CBC)",
+                    "testCode": "CBC",
+                    "normalRange": "WBC > 3.5k, Platelets > 150k",
+                    "reason": "Methotrexate causes bone marrow suppression"
+                },
+                {
+                    "testName": "Liver Function Tests (LFT)",
+                    "testCode": "LFT",
+                    "normalRange": "AST < 40, ALT < 40 IU/L",
+                    "reason": "Hepatotoxicity and fibrosis risk"
+                },
+                {
+                    "testName": "Renal Function",
+                    "testCode": "RENAL_PANEL",
+                    "normalRange": "eGFR > 60",
+                    "reason": "Methotrexate nephrotoxicity"
+                },
+                {
+                    "testName": "Albumin",
+                    "testCode": "ALBUMIN",
+                    "normalRange": "> 3.5 g/dL",
+                    "reason": "Marker of nutritional status and liver function"
+                }
+            ],
+            "frequency": "weekly initially then monthly",
+            "frequencyDescription": "Baseline, then 1 week after each dose, then monthly when on stable dose",
+            "clinicalReason": "Methotrexate causes bone marrow suppression, hepatotoxicity, and nephrotoxicity",
+            "dangerSigns": [
+                "Severe infection or fever",
+                "Unusual bruising or bleeding",
+                "Extreme fatigue",
+                "Mouth sores",
+                "Black/bloody stools",
+                "Shortness of breath"
+            ],
+            "baselineTesting": true,
+            "baselineTests": [
+                "Complete CBC",
+                "Complete LFT",
+                "Renal function",
+                "Albumin",
+                "Hepatitis B and C screening"
+            ],
+            "contraindicatedIn": [
+                "Active infection",
+                "Severe renal impairment (eGFR < 30)",
+                "Severe liver disease",
+                "Bone marrow suppression",
+                "Pregnancy or lactation"
+            ],
+            "administrationTiming": "Give folic acid (1 mg) or folinic acid days after methotrexate to reduce toxicity",
+            "drugClass": "Immunosuppressant/Chemotherapy",
+            "interactionMonitoring": [
+                "NSAIDs increase methotrexate levels",
+                "Trimethoprim increases methotrexate toxicity",
+                "Sulfonamides increase toxicity",
+                "Penicillins may reduce clearance"
+            ]
+        },
+        {
+            "medicineID": "med_aminoglycosides",
+            "medicineName": "Aminoglycosides (Gentamicin, Tobramycin, Amikacin)",
+            "requiredTests": [
+                {
+                    "testName": "Serum Aminoglycoside Level",
+                    "testCode": "AMINO_LEVEL",
+                    "normalRange": "Peak: 5-10 mcg/mL (gentamicin), Trough: < 2 mcg/mL",
+                    "reason": "Narrow therapeutic window; toxicity risk"
+                },
+                {
+                    "testName": "Renal Function (Creatinine, eGFR)",
+                    "testCode": "RENAL_PANEL",
+                    "normalRange": "eGFR > 60",
+                    "reason": "Aminoglycosides are nephrotoxic"
+                },
+                {
+                    "testName": "Electrolytes (Calcium, Magnesium)",
+                    "testCode": "ELECTROLYTES",
+                    "normalRange": "Normal ranges",
+                    "reason": "Aminoglycosides cause electrolyte wasting"
+                },
+                {
+                    "testName": "Hearing Assessment (Audiometry)",
+                    "testCode": "AUDIOMETRY",
+                    "normalRange": "No hearing loss",
+                    "reason": "Aminoglycosides are ototoxic"
+                }
+            ],
+            "frequency": "1-3 times weekly",
+            "frequencyDescription": "Baseline, 24-48 hours after first dose, then 24 hours before next dose; audiometry baseline and end of therapy",
+            "clinicalReason": "Aminoglycosides cause concentration-dependent nephrotoxicity and ototoxicity",
+            "dangerSigns": [
+                "Ringing in ears (tinnitus)",
+                "Hearing loss",
+                "Vertigo or dizziness",
+                "Decreased urination",
+                "Rising creatinine",
+                "Nausea and vomiting"
+            ],
+            "nephrotoxicityRisk": [
+                "Occurs in 10-15% of patients",
+                "Usually reversible if caught early",
+                "Risk factors: dehydration, hypotension, NSAIDs"
+            ],
+            "ototoxicityRisk": [
+                "Occurs in 5-10% of patients",
+                "Irreversible - permanent hearing loss",
+                "Risk factors: high doses, prolonged therapy, loop diuretics"
+            ],
+            "baselineTesting": true,
+            "baselineTests": [
+                "Renal function",
+                "Baseline creatinine",
+                "Electrolytes",
+                "Audiometry baseline"
+            ],
+            "dosingConsiderations": "Extended interval dosing (once daily) has lower toxicity than conventional dosing",
+            "drugClass": "Antibiotic",
+            "interactionMonitoring": [
+                "Loop diuretics increase ototoxicity",
+                "NSAIDs increase nephrotoxicity",
+                "Cisplatin increases ototoxicity and nephrotoxicity"
+            ]
+        },
+        {
+            "medicineID": "med_diuretics_thiazide",
+            "medicineName": "Thiazide Diuretics (Hydrochlorothiazide, Chlorthalidone)",
+            "requiredTests": [
+                {
+                    "testName": "Electrolytes (Sodium, Potassium, Chloride)",
+                    "testCode": "ELECTROLYTES",
+                    "normalRange": "Na 136-145, K 3.5-5.0, Cl 98-107",
+                    "reason": "Thiazides cause hypokalemia and hyponatremia"
+                },
+                {
+                    "testName": "Glucose (Fasting)",
+                    "testCode": "FBS",
+                    "normalRange": "70-100 mg/dL",
+                    "reason": "Thiazides increase glucose; monitor for hyperglycemia"
+                },
+                {
+                    "testName": "Uric Acid",
+                    "testCode": "URIC_ACID",
+                    "normalRange": "< 7 mg/dL",
+                    "reason": "Thiazides increase uric acid; gout risk"
+                },
+                {
+                    "testName": "Lipid Panel",
+                    "testCode": "LIPID",
+                    "normalRange": "LDL < 100 mg/dL",
+                    "reason": "Thiazides may increase cholesterol"
+                }
+            ],
+            "frequency": "baseline then annually",
+            "frequencyDescription": "Baseline, 2-4 weeks after initiation, then annually if stable",
+            "clinicalReason": "Thiazides alter electrolyte balance and glucose metabolism",
+            "dangerSigns": [
+                "Muscle weakness or cramps",
+                "Cardiac arrhythmias",
+                "Excessive thirst",
+                "Increased urination",
+                "Gout attack",
+                "Dizziness"
+            ],
+            "metabolicEffects": [
+                "Hypokalemia (decrease potassium)",
+                "Hyponatremia (decrease sodium)",
+                "Hyperglycemia (increase glucose)",
+                "Hyperuricemia (increase uric acid)",
+                "Increased cholesterol"
+            ],
+            "baselineTesting": true,
+            "baselineTests": [
+                "Electrolytes (complete)",
+                "Glucose",
+                "Uric acid",
+                "Lipid panel",
+                "Blood pressure"
+            ],
+            "potassiumSupplementation": "Consider if K < 3.5 mEq/L",
+            "drugClass": "Diuretic/Antihypertensive",
+            "interactionMonitoring": [
+                "ACE inhibitors/ARBs increase potassium (protective)",
+                "NSAIDs reduce diuretic effect",
+                "Lithium clearance decreased"
+            ]
+        },
+        {
+            "medicineID": "med_antiepileptics",
+            "medicineName": "Antiepileptics (Phenytoin, Carbamazepine, Valproic Acid, Lamotrigine)",
+            "requiredTests": [
+                {
+                    "testName": "Drug Level (Therapeutic Drug Monitoring)",
+                    "testCode": "AED_LEVEL",
+                    "normalRange": "Variable by drug (e.g., Phenytoin 10-20 mcg/mL)",
+                    "reason": "Narrow therapeutic window; toxicity risk"
+                },
+                {
+                    "testName": "Complete Blood Count (CBC)",
+                    "testCode": "CBC",
+                    "normalRange": "WBC > 3.5k, Platelets > 150k",
+                    "reason": "Antiepileptics cause bone marrow suppression/aplastic anemia"
+                },
+                {
+                    "testName": "Liver Function Tests (LFT)",
+                    "testCode": "LFT",
+                    "normalRange": "AST < 40, ALT < 40 IU/L",
+                    "reason": "Hepatotoxicity risk, especially valproic acid"
+                },
+                {
+                    "testName": "Metabolic Panel",
+                    "testCode": "METABOLIC",
+                    "normalRange": "Normal ranges",
+                    "reason": "Check for metabolic complications"
+                }
+            ],
+            "frequency": "baseline then as needed",
+            "frequencyDescription": "Baseline, 1-2 weeks after initiation, then every 3-6 months when stable; more frequently if seizures or toxicity",
+            "clinicalReason": "Antiepileptics have serious adverse effects including blood dyscrasias and hepatotoxicity",
+            "dangerSigns": [
+                "Severe rash (Stevens-Johnson syndrome - esp. lamotrigine)",
+                "Unusual bruising or bleeding",
+                "Jaundice",
+                "Severe liver pain",
+                "Fever",
+                "Tremor or unsteadiness",
+                "Confusion"
+            ],
+            "severeAdverseEffects": [
+                "Stevens-Johnson Syndrome/Toxic Epidermal Necrolysis (TEN)",
+                "Aplastic anemia",
+                "Agranulocytosis",
+                "Hepatotoxicity",
+                "Pancreatitis"
+            ],
+            "baselineTesting": true,
+            "baselineTests": [
+                "Complete CBC",
+                "Complete LFT",
+                "Metabolic panel",
+                "Baseline drug level"
+            ],
+            "drugSpecificMonitoring": {
+                "phenytoin": "Monitor for gingival hyperplasia, ataxia",
+                "carbamazepine": "Monitor for hyponatremia (SIADH), aplastic anemia",
+                "valproicAcid": "Highest hepatotoxicity risk; monitor LFT closely",
+                "lamotrigine": "Stevens-Johnson syndrome risk highest in first 2-8 weeks"
+            },
+            "contraindications": "Family history of blood dyscrasias",
+            "drugClass": "Antiepileptic",
+            "interactionMonitoring": [
+                "Many drug-drug interactions due to CYP450 induction/inhibition",
+                "Carbamazepine and phenytoin induce oral contraceptive metabolism",
+                "Valproic acid inhibits metabolism of many drugs"
+            ]
+        }
+    ]
+}

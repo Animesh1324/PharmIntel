@@ -1,0 +1,120 @@
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+.headerCard {
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.title {
+    margin: 0 0 8px 0;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-primary, #112033);
+}
+
+.subtitle {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--text-secondary, #597088);
+}
+
+.checksContainer {
+    margin-top: 32px;
+}
+
+.checksTitle {
+    margin: 0 0 20px 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary, #112033);
+}
+
+.actionsCard {
+    margin-top: 32px;
+    padding: 24px;
+}
+
+.actionsContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.actionButton {
+    padding: 14px 24px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.approveButton {
+    background: var(--semantic-success, #16a34a);
+    color: #fff;
+}
+
+.rejectButton {
+    background: var(--semantic-danger, #dc2626);
+    color: #fff;
+}
+
+.editButton {
+    background: var(--brand-primary, #2563eb);
+    color: #fff;
+}
+
+.dietCard {
+    margin-top: 16px;
+    display: grid;
+    gap: 12px;
+    padding: 20px;
+}
+
+.dietTitle {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--text-primary, #112033);
+}
+
+.dietSummary {
+    margin: 0;
+    color: var(--text-secondary, #597088);
+    line-height: 1.6;
+}
+
+.dietGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+.dietListTitle {
+    color: var(--text-primary, #112033);
+}
+
+.dietList {
+    margin: 8px 0 0 0;
+    padding-left: 18px;
+    color: var(--text-secondary, #597088);
+}
+
+.disclaimer {
+    margin-top: 24px;
+    padding: 16px;
+    font-size: 0.8rem;
+    color: var(--text-secondary, #597088);
+    text-align: center;
+    font-style: italic;
+    background: var(--surface-secondary, rgba(120, 158, 196, 0.05));
+    border-radius: 8px;
+}

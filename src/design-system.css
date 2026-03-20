@@ -1,0 +1,426 @@
+/* ============================================
+   AushadhiAI Premium Design System v2.0
+   2026 Apple + Google Design Standards
+   Medical-Grade Healthcare UI
+   ============================================ */
+
+:root {
+  color-scheme: light;
+
+  /* Typography - Apple SF Pro family */
+  --font-sans: 'SF Pro Display', 'SF Pro Text', 'Inter', -apple-system, blinkmacsystemfont, 'Segoe UI', sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', consolas, monospace;
+  --letter-spacing-tight: -0.035em;
+  --letter-spacing-base: -0.012em;
+
+  /* 4pt grid (enhanced for precision) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-9: 36px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Premium Radii (refined for 2026 aesthetic) */
+  --radius-xs: 12px;
+  --radius-sm: 14px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* LIGHT MODE PALETTE - Premium Edition */
+  /* Background hierarchy */
+  --bg-canvas: #f5f8fb;
+  --bg-canvas-rgb: 245 248 251;
+  --bg-elevated: rgb(255 255 255 / 82%);
+  --bg-elevated-strong: rgb(255 255 255 / 94%);
+  --bg-muted: #ecf3f9;
+  --bg-subtle: #fafbfc;
+
+  /* Surfaces with premium depth */
+  --surface-primary: #ffffff;
+  --surface-secondary: #f8fbfe;
+  --surface-tertiary: #eef5fa;
+  --surface-glass: rgb(255 255 255 / 72%);
+  --surface-glass-strong: rgb(255 255 255 / 86%);
+
+  /* Text hierarchy - HIGH CONTRAST for accessibility */
+  --text-primary: #0f1419;
+  --text-secondary: #4a5a6a;
+  --text-tertiary: #7a8a9a;
+  --text-muted: #99a5b1;
+  --text-inverse: #ffffff;
+
+  /* Borders - refined transparency */
+  --border-soft: rgb(130 160 195 / 18%);
+  --border-strong: rgb(100 135 175 / 28%);
+  --border-accent: rgb(59 130 246 / 24%);
+
+  /* Brand colors - vibrant and medical */
+  --accent: #2563eb;
+  --accent-strong: #1d4ed8;
+  --accent-soft: #dbeafe;
+  --accent-rgb: 37 99 235;
+
+  /* Mint/secondary - premium healthcare */
+  --secondary: #06b6d4;
+  --secondary-strong: #0891b2;
+  --secondary-soft: #cffafe;
+
+  /* Medical semantic colors - refined */
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --info: #0284c7;
+
+  /* Legacy color variables (for backward compatibility) */
+  --color-primary: #2563eb;
+  --color-primary-soft: #dbeafe;
+  --color-secondary: #06b6d4;
+  --color-gradient-start: #60a5fa;
+  --color-gradient-end: #3b82f6;
+  --color-surface: #ffffff;
+  --color-surface-elevated: rgb(255 255 255 / 94%);
+  --color-background: #f5f8fb;
+  --color-background-muted: #ecf3f9;
+  --color-border: rgb(130 160 195 / 18%);
+  --color-border-strong: rgb(100 135 175 / 28%);
+  --color-shadow-soft: rgb(15 23 42 / 6%);
+  --color-shadow-strong: rgb(15 23 42 / 12%);
+  --color-success: #059669;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+  --color-info: #0284c7;
+
+  /* PREMIUM GLASS EFFECTS */
+  --glass-bg: linear-gradient(180deg, rgb(255 255 255 / 78%), rgb(255 255 255 / 62%));
+  --glass-stroke: 1px solid rgb(255 255 255 / 48%);
+  --glass-blur: 20px;
+
+  /* PREMIUM GRADIENT SYSTEM */
+  --gradient-hero:
+    radial-gradient(circle at 20% 50%, rgb(96 165 250 / 16%), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgb(6 182 212 / 12%), transparent 35%),
+    linear-gradient(180deg, #f8fafc 0%, #f0f7fc 100%);
+
+  --gradient-accent: linear-gradient(135deg, #3b82f6 0%, #0284c7 50%, #06b6d4 100%);
+  --gradient-soft: linear-gradient(180deg, rgb(255 255 255 / 97%), rgb(240 249 255 / 94%));
+  --gradient-button: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  --gradient-button-secondary: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+
+  /* PREMIUM SHADOW SYSTEM - depth and dimension */
+  --shadow-xs: 0 1px 2px rgb(15 23 42 / 5%);
+  --shadow-sm: 0 6px 16px rgb(15 23 42 / 8%);
+  --shadow-md: 0 12px 32px rgb(15 23 42 / 12%);
+  --shadow-lg: 0 20px 48px rgb(15 23 42 / 16%);
+  --shadow-xl: 0 32px 64px rgb(15 23 42 / 20%);
+  --shadow-inset: inset 1px 1px 0 rgb(255 255 255 / 78%), inset -1px -1px 0 rgb(200 220 240 / 16%);
+  --shadow-inset-strong: inset 0 1px 2px rgb(255 255 255 / 82%), inset 0 -1px 2px rgb(180 200 225 / 12%);
+  --shadow-neumorph: 8px 8px 20px rgb(200 220 240 / 32%), -8px -8px 20px rgb(255 255 255 / 92%);
+  --shadow-glass: 0 8px 32px rgb(31 41 55 / 10%), inset 1px 1px 0 rgb(255 255 255 / 50%);
+  --focus-ring: 0 0 0 4px rgb(37 99 235 / 16%);
+
+  /* Motion & Animation */
+  --duration-instant: 100ms;
+  --duration-fast: 140ms;
+  --duration-base: 220ms;
+  --duration-slow: 320ms;
+  --duration-slower: 420ms;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-emphasized: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-swift: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+  [data-theme='dark'] {
+    color-scheme: dark;
+
+    /* Dark mode backgrounds - REAL dark surfaces */
+    --bg-canvas: #0d0f14;
+    --bg-canvas-rgb: 13 15 20;
+    --bg-elevated: rgb(24 30 40 / 76%);
+    --bg-elevated-strong: rgb(28 36 48 / 90%);
+    --bg-muted: #10131a;
+    --bg-subtle: #0e1118;
+
+    /* Dark surfaces */
+    --surface-primary: #1a2332;
+    --surface-secondary: #161f2e;
+    --surface-tertiary: #1f2d3d;
+    --surface-glass: rgb(24 35 50 / 68%);
+    --surface-glass-strong: rgb(32 45 60 / 84%);
+
+    /* Dark text hierarchy - High contrast for accessibility */
+    --text-primary: #f5f7fa;
+    --text-secondary: #c5c7cc;
+    --text-tertiary: #a8aab0;
+    --text-muted: #7f8288;
+
+    /* Dark borders */
+    --border-soft: rgb(200 220 240 / 14%);
+    --border-strong: rgb(200 220 240 / 22%);
+    --border-accent: rgb(96 165 250 / 18%);
+
+    /* Brand colors - adjusted for dark mode */
+    --accent: #60a5fa;
+    --accent-strong: #93c5fd;
+    --accent-soft: rgb(59 130 246 / 16%);
+    --accent-rgb: 96 165 250;
+
+    /* Dark mode mint/secondary */
+    --secondary: #22d3ee;
+    --secondary-strong: #67e8f9;
+    --secondary-soft: rgb(6 182 212 / 14%);
+
+    /* Dark mode semantic colors */
+    --success: #10b981;
+    --warning: #fbbf24;
+    --danger: #f87171;
+    --info: #60a5fa;
+
+    /* Dark legacy variables */
+    --color-primary: #60a5fa;
+    --color-primary-soft: rgb(59 130 246 / 16%);
+    --color-secondary: #22d3ee;
+    --color-gradient-start: #3b82f6;
+    --color-gradient-end: #60a5fa;
+    --color-surface: #1a2332;
+    --color-surface-elevated: rgb(28 36 48 / 90%);
+    --color-background: #0d0f14;
+    --color-background-muted: #10131a;
+    --color-border: rgb(200 220 240 / 14%);
+    --color-border-strong: rgb(200 220 240 / 22%);
+    --color-shadow-soft: rgb(0 0 0 / 24%);
+    --color-shadow-strong: rgb(0 0 0 / 40%);
+    --color-success: #10b981;
+    --color-warning: #fbbf24;
+    --color-danger: #f87171;
+    --color-info: #60a5fa;
+
+    /* Dark glass effects */
+    --glass-bg: linear-gradient(180deg, rgb(28 40 56 / 76%), rgb(16 24 36 / 64%));
+    --glass-stroke: 1px solid rgb(255 255 255 / 6%);
+
+    /* Dark gradients */
+    --gradient-hero:
+      radial-gradient(circle at 20% 50%, rgb(59 130 246 / 14%), transparent 40%),
+      radial-gradient(circle at 80% 80%, rgb(34 211 238 / 10%), transparent 35%),
+      linear-gradient(180deg, #0f141a 0%, #10161e 100%);
+
+    --gradient-accent: linear-gradient(135deg, #3b82f6 0%, #0284c7 50%, #06b6d4 100%);
+    --gradient-soft: linear-gradient(180deg, rgb(28 40 56 / 96%), rgb(13 15 20 / 96%));
+    --gradient-button: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    --gradient-button-secondary: linear-gradient(135deg, #22d3ee 0%, #06b6d4 100%);
+
+    /* Dark shadows */
+    --shadow-xs: 0 1px 2px rgb(0 0 0 / 32%);
+    --shadow-sm: 0 6px 16px rgb(0 0 0 / 24%);
+    --shadow-md: 0 12px 32px rgb(0 0 0 / 32%);
+    --shadow-lg: 0 20px 48px rgb(0 0 0 / 40%);
+    --shadow-xl: 0 32px 64px rgb(0 0 0 / 48%);
+    --shadow-inset: inset 1px 1px 0 rgb(255 255 255 / 4%), inset -1px -1px 0 rgb(0 0 0 / 24%);
+    --shadow-inset-strong: inset 0 1px 2px rgb(255 255 255 / 6%), inset 0 -1px 2px rgb(0 0 0 / 20%);
+    --shadow-neumorph: 8px 8px 20px rgb(0 0 0 / 36%), -8px -8px 20px rgb(40 55 75 / 20%);
+    --shadow-glass: 0 8px 32px rgb(0 0 0 / 32%), inset 1px 1px 0 rgb(255 255 255 / 4%);
+    --focus-ring: 0 0 0 4px rgb(96 165 250 / 14%);
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    letter-spacing: var(--letter-spacing-base);
+    color: var(--text-primary);
+    background: radial-gradient(circle at top, rgb(255 255 255 / 62%), transparent 28%),
+    var(--gradient-hero);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizelegibility;
+  }
+
+  ::selection {
+    background: rgb(var(--accent-rgb) / 20%);
+  }
+
+  a {
+    color: var(--accent-strong);
+    text-decoration: none;
+    transition: color var(--duration-base) var(--ease-standard);
+  }
+
+  a:hover {
+    color: var(--accent);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin: 0 0 var(--space-4);
+    color: var(--text-primary);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: var(--letter-spacing-tight);
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 3.5vw, 3.75rem);
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 2.2vw, 2.6rem);
+  }
+
+  h3 {
+    font-size: clamp(1.3rem, 1.8vw, 1.7rem);
+  }
+
+  p {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button,
+  [role='button'] {
+    border: 0;
+    border-radius: var(--radius-sm);
+    transition: transform var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard),
+    background-color var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard);
+  }
+
+  input,
+  textarea,
+  select {
+    width: 100%;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-sm);
+    background: rgb(255 255 255 / 72%);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-inset);
+    transition: border-color var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard),
+    background-color var(--duration-base) var(--ease-standard);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--text-muted);
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    outline: none;
+    border-color: rgb(var(--accent-rgb) / 38%);
+    box-shadow: var(--focus-ring), var(--shadow-inset);
+    background: var(--bg-elevated-strong);
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+
+  .card,
+  [data-card] {
+    background: var(--glass-bg);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md), var(--shadow-inset);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+
+  .glass-panel {
+    background: var(--glass-bg);
+    border: 1px solid var(--border-soft);
+    box-shadow: var(--shadow-md), var(--shadow-inset);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+  }
+
+  .neumorph {
+    background: var(--gradient-soft);
+    box-shadow: var(--shadow-neumorph);
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fade-in var(--duration-slow) var(--ease-standard);
+  }
+
+  .animate-scale-in {
+    animation: scale-in var(--duration-slow) var(--ease-standard);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+    }
+  }
+
+  @media (width <=768px) {
+    body {
+      font-size: 15px;
+    }
+  }

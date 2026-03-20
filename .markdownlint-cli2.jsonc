@@ -1,0 +1,13 @@
+{
+    "config": {
+        "default": true
+    },
+    "globs": [
+        "**/*.md",
+        "!node_modules/**",
+        "!dist/**",
+        "!build/**",
+        "!coverage/**",
+        "!.vscode/**"
+    ]
+}

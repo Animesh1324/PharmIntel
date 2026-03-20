@@ -1,0 +1,945 @@
+{
+    "medicines": [
+        {
+            "id": "med_001_paracetamol",
+            "genericName": "Paracetamol (Acetaminophen)",
+            "brandNames": [
+                "Crocin",
+                "Dolo",
+                "Tylenol",
+                "Metacin",
+                "Febrex"
+            ],
+            "manufacturer": "Glaxo SmithKline",
+            "strengthOptions": [
+                {
+                    "value": 500,
+                    "unit": "mg"
+                },
+                {
+                    "value": 650,
+                    "unit": "mg"
+                },
+                {
+                    "value": 1000,
+                    "unit": "mg"
+                }
+            ],
+            "dosageForms": [
+                "tablet",
+                "capsule",
+                "syrup",
+                "suspension",
+                "injection"
+            ],
+            "drugClass": "Analgesic & Antipyretic",
+            "therapeuticUse": "Pain relief and fever management",
+            "uses": [
+                "Headache relief",
+                "Fever management",
+                "Mild to moderate pain",
+                "Muscle aches",
+                "Joint pain"
+            ],
+            "sideEffects": [
+                "Liver damage (at high doses)",
+                "Stomach upset",
+                "Allergic reactions (rare)",
+                "Skin rashes"
+            ],
+            "contraindications": [
+                "Liver disease",
+                "Kidney disease",
+                "Alcohol abuse",
+                "Hypersensitivity to paracetamol"
+            ],
+            "interactions": [
+                "Warfarin",
+                "Alcohol (increases liver toxicity)",
+                "NSAIDs",
+                "Barbiturates"
+            ],
+            "schedule": "OTC",
+            "pharmacopeia": {
+                "IP": true,
+                "USP": true,
+                "BP": true,
+                "EP": true
+            },
+            "pricing": {
+                "oneMG": {
+                    "price": 15,
+                    "lastUpdated": "2024-03-20"
+                },
+                "apollo": {
+                    "price": 18,
+                    "lastUpdated": "2024-03-20"
+                },
+                "nppaCeiling": {
+                    "price": 22,
+                    "lastUpdated": "2024-03-01"
+                },
+                "avgRetailPrice": 18.33
+            },
+            "scanningCodes": {
+                "barcode": "8901052207023",
+                "qrCode": "https://medicine.com/crocin500",
+                "packagingMarks": [
+                    "GSK logo",
+                    "Green and white box"
+                ],
+                "manufacturerCode": "GSK-IND-001"
+            },
+            "created": "2024-01-15T10:30:00Z",
+            "lastUpdated": "2024-03-20T08:00:00Z",
+            "isActive": true
+        },
+        {
+            "id": "med_002_amoxicillin",
+            "genericName": "Amoxicillin",
+            "brandNames": [
+                "Amoxyl",
+                "Moxil",
+                "Amoxyspray",
+                "Lamoxy"
+            ],
+            "manufacturer": "Cipla",
+            "strengthOptions": [
+                {
+                    "value": 250,
+                    "unit": "mg"
+                },
+                {
+                    "value": 500,
+                    "unit": "mg"
+                },
+                {
+                    "value": 1000,
+                    "unit": "mg"
+                }
+            ],
+            "dosageForms": [
+                "tablet",
+                "capsule",
+                "suspension",
+                "injection"
+            ],
+            "drugClass": "Antibiotic (Penicillin)",
+            "therapeuticUse": "Bacterial infections treatment",
+            "uses": [
+                "Respiratory tract infections",
+                "Urinary tract infections",
+                "Skin infections",
+                "Ear infections",
+                "Dental infections",
+                "Strep throat"
+            ],
+            "sideEffects": [
+                "Allergic reactions (rash, anaphylaxis)",
+                "Diarrhea",
+                "Nausea",
+                "Abdominal pain",
+                "Yeast infection"
+            ],
+            "contraindications": [
+                "Penicillin allergy",
+                "Mononucleosis",
+                "Liver disease",
+                "Kidney disease"
+            ],
+            "interactions": [
+                "Oral contraceptives (reduced efficacy)",
+                "Methotrexate",
+                "Probenecid",
+                "Warfarin"
+            ],
+            "schedule": "H",
+            "pharmacopeia": {
+                "IP": true,
+                "USP": true,
+                "BP": true,
+                "EP": true
+            },
+            "pricing": {
+                "oneMG": {
+                    "price": 45,
+                    "lastUpdated": "2024-03-20"
+                },
+                "apollo": {
+                    "price": 52,
+                    "lastUpdated": "2024-03-20"
+                },
+                "nppaCeiling": {
+                    "price": 60,
+                    "lastUpdated": "2024-03-01"
+                },
+                "avgRetailPrice": 52.33
+            },
+            "scanningCodes": {
+                "barcode": "8901052207030",
+                "qrCode": "https://medicine.com/amoxyl500",
+                "packagingMarks": [
+                    "Cipla logo",
+                    "Red and white box"
+                ],
+                "manufacturerCode": "CIP-AMX-001"
+            },
+            "created": "2024-01-15T10:30:00Z",
+            "lastUpdated": "2024-03-20T08:00:00Z",
+            "isActive": true
+        },
+        {
+            "id": "med_003_ibuprofen",
+            "genericName": "Ibuprofen",
+            "brandNames": [
+                "Brufen",
+                "Combiflam",
+                "Ibugesic",
+                "Ibumac"
+            ],
+            "manufacturer": "Abbott",
+            "strengthOptions": [
+                {
+                    "value": 200,
+                    "unit": "mg"
+                },
+                {
+                    "value": 400,
+                    "unit": "mg"
+                },
+                {
+                    "value": 600,
+                    "unit": "mg"
+                }
+            ],
+            "dosageForms": [
+                "tablet",
+                "capsule",
+                "suspension",
+                "gel"
+            ],
+            "drugClass": "NSAID (Non-Steroidal Anti-Inflammatory Drug)",
+            "therapeuticUse": "Pain, inflammation, and fever relief",
+            "uses": [
+                "Headache",
+                "Menstrual cramps",
+                "Arthritis pain",
+                "Muscle aches",
+                "Toothache",
+                "Fever"
+            ],
+            "sideEffects": [
+                "Stomach ulcers and bleeding",
+                "Gastric upset",
+                "Headache",
+                "Allergic reactions",
+                "Water retention",
+                "Increased blood pressure"
+            ],
+            "contraindications": [
+                "Asthma",
+                "Heart disease",
+                "Kidney disease",
+                "Liver disease",
+                "Pregnancy (3rd trimester)",
+                "Active GI ulcer"
+            ],
+            "interactions": [
+                "Aspirin",
+                "Other NSAIDs",
+                "Methotrexate",
+                "ACE inhibitors",
+                "Anticoagulants"
+            ],
+            "schedule": "OTC",
+            "pharmacopeia": {
+                "IP": true,
+                "USP": true,
+                "BP": true,
+                "EP": true
+            },
+            "pricing": {
+                "oneMG": {
+                    "price": 25,
+                    "lastUpdated": "2024-03-20"
+                },
+                "apollo": {
+                    "price": 30,
+                    "lastUpdated": "2024-03-20"
+                },
+                "nppaCeiling": {
+                    "price": 35,
+                    "lastUpdated": "2024-03-01"
+                },
+                "avgRetailPrice": 30
+            },
+            "scanningCodes": {
+                "barcode": "8901052207047",
+                "qrCode": "https://medicine.com/brufen400",
+                "packagingMarks": [
+                    "Abbott logo",
+                    "Orange strip"
+                ],
+                "manufacturerCode": "ABB-IBU-001"
+            },
+            "created": "2024-01-15T10:30:00Z",
+            "lastUpdated": "2024-03-20T08:00:00Z",
+            "isActive": true
+        },
+        {
+            "id": "med_004_omeprazole",
+            "genericName": "Omeprazole",
+            "brandNames": [
+                "Prilosec",
+                "Omez",
+                "Omepral",
+                "Risek"
+            ],
+            "manufacturer": "Dr. Reddy's",
+            "strengthOptions": [
+                {
+                    "value": 10,
+                    "unit": "mg"
+                },
+                {
+                    "value": 20,
+                    "unit": "mg"
+                },
+                {
+                    "value": 40,
+                    "unit": "mg"
+                }
+            ],
+            "dosageForms": [
+                "capsule",
+                "tablet",
+                "suspension",
+                "injection"
+            ],
+            "drugClass": "Proton Pump Inhibitor (PPI)",
+            "therapeuticUse": "Acid reflux and peptic ulcer treatment",
+            "uses": [
+                "GERD (Gastroesophageal reflux disease)",
+                "Peptic ulcers",
+                "Zollinger-Ellison syndrome",
+                "Heartburn",
+                "Acid indigestion"
+            ],
+            "sideEffects": [
+                "Headache",
+                "Nausea",
+                "Diarrhea",
+                "Stomach pain",
+                "Vitamin B12 deficiency (long-term)",
+                "Increased fracture risk"
+            ],
+            "contraindications": [
+                "Pregnancy (if not essential)",
+                "Liver disease",
+                "Severe kidney disease"
+            ],
+            "interactions": [
+                "Clopidogrel",
+                "Iron supplements",
+                "Calcium supplements",
+                "Ketoconazole",
+                "Methotrexate"
+            ],
+            "schedule": "H",
+            "pharmacopeia": {
+                "IP": true,
+                "USP": true,
+                "BP": false,
+                "EP": true
+            },
+            "pricing": {
+                "oneMG": {
+                    "price": 35,
+                    "lastUpdated": "2024-03-20"
+                },
+                "apollo": {
+                    "price": 42,
+                    "lastUpdated": "2024-03-20"
+                },
+                "nppaCeiling": {
+                    "price": 48,
+                    "lastUpdated": "2024-03-01"
+                },
+                "avgRetailPrice": 41.67
+            },
+            "scanningCodes": {
+                "barcode": "8901052207054",
+                "qrCode": "https://medicine.com/omez20",
+                "packagingMarks": [
+                    "Dr. Reddy's logo",
+                    "Blue and white"
+                ],
+                "manufacturerCode": "DRL-OME-001"
+            },
+            "created": "2024-01-15T10:30:00Z",
+            "lastUpdated": "2024-03-20T08:00:00Z",
+            "isActive": true
+        },
+        {
+            "id": "med_005_metformin",
+            "genericName": "Metformin",
+            "brandNames": [
+                "Glucophage",
+                "Diabetase",
+                "Metfogamma",
+                "Gluconorm"
+            ],
+            "manufacturer": "Merck",
+            "strengthOptions": [
+                {
+                    "value": 500,
+                    "unit": "mg"
+                },
+                {
+                    "value": 850,
+                    "unit": "mg"
+                },
+                {
+                    "value": 1000,
+                    "unit": "mg"
+                }
+            ],
+            "dosageForms": [
+                "tablet",
+                "extended-release tablet",
+                "suspension"
+            ],
+            "drugClass": "Antidiabetic (Biguanide)",
+            "therapeuticUse": "Type 2 diabetes management",
+            "uses": [
+                "Type 2 diabetes",
+                "Prediabetes prevention",
+                "PCOS (Polycystic Ovary Syndrome)",
+                "Weight management in diabetes"
+            ],
+            "sideEffects": [
+                "Lactic acidosis (rare but serious)",
+                "Diarrhea",
+                "Nausea",
+                "Stomach upset",
+                "Metallic taste",
+                "Vitamin B12 deficiency"
+            ],
+            "contraindications": [
+                "Kidney disease (severe)",
+                "Liver disease",
+                "Heart failure",
+                "Acute illness",
+                "Alcoholism"
+            ],
+            "interactions": [
+                "Alcohol (increases lactic acidosis risk)",
+                "ACE inhibitors",
+                "Contrast dyes",
+                "Diuretics",
+                "NSAIDs"
+            ],
+            "schedule": "H",
+            "pharmacopeia": {
+                "IP": true,
+                "USP": true,
+                "BP": true,
+                "EP": true
+            },
+            "pricing": {
+                "oneMG": {
+                    "price": 30,
+                    "lastUpdated": "2024-03-20"
+                },
+                "apollo": {
+                    "price": 38,
+                    "lastUpdated": "2024-03-20"
+                },
+                "nppaCeiling": {
+                    "price": 42,
+                    "lastUpdated": "2024-03-01"
+                },
+                "avgRetailPrice": 36.67
+            },
+            "scanningCodes": {
+                "barcode": "8901052207061",
+                "qrCode": "https://medicine.com/glucophage500",
+                "packagingMarks": [
+                    "Merck logo",
+                    "White bottle"
+                ],
+                "manufacturerCode": "MRK-MET-001"
+            },
+            "created": "2024-01-15T10:30:00Z",
+            "lastUpdated": "2024-03-20T08:00:00Z",
+            "isActive": true
+        },
+        {
+            "id": "med_006_atorvastatin",
+            "genericName": "Atorvastatin",
+            "brandNames": [
+                "Lipitor",
+                "Atorva",
+                "Stator",
+                "Atherostat"
+            ],
+            "manufacturer": "Pfizer",
+            "strengthOptions": [
+                {
+                    "value": 10,
+                    "unit": "mg"
+                },
+                {
+                    "value": 20,
+                    "unit": "mg"
+                },
+                {
+                    "value": 40,
+                    "unit": "mg"
+                },
+                {
+                    "value": 80,
+                    "unit": "mg"
+                }
+            ],
+            "dosageForms": [
+                "tablet"
+            ],
+            "drugClass": "Statin (HMG-CoA reductase inhibitor)",
+            "therapeuticUse": "Cholesterol management and heart protection",
+            "uses": [
+                "High cholesterol",
+                "Heart disease prevention",
+                "Post-MI (myocardial infarction)",
+                "Stroke prevention",
+                "Angina"
+            ],
+            "sideEffects": [
+                "Muscle pain (myalgia)",
+                "Muscle breakdown (rhabdomyolysis, rare)",
+                "Liver damage",
+                "Kidney damage",
+                "Memory problems",
+                "Type 2 diabetes (risk increase)"
+            ],
+            "contraindications": [
+                "Active liver disease",
+                "Pregnancy",
+                "Breastfeeding",
+                "Hypersensitivity to atorvastatin"
+            ],
+            "interactions": [
+                "Cyclosporine",
+                "Gemfibrozil",
+                "Clarithromycin",
+                "Erythromycin",
+                "HIV protease inhibitors"
+            ],
+            "schedule": "H",
+            "pharmacopeia": {
+                "IP": true,
+                "USP": true,
+                "BP": true,
+                "EP": true
+            },
+            "pricing": {
+                "oneMG": {
+                    "price": 55,
+                    "lastUpdated": "2024-03-20"
+                },
+                "apollo": {
+                    "price": 68,
+                    "lastUpdated": "2024-03-20"
+                },
+                "nppaCeiling": {
+                    "price": 75,
+                    "lastUpdated": "2024-03-01"
+                },
+                "avgRetailPrice": 66
+            },
+            "scanningCodes": {
+                "barcode": "8901052207078",
+                "qrCode": "https://medicine.com/lipitor40",
+                "packagingMarks": [
+                    "Pfizer logo",
+                    "Yellow box"
+                ],
+                "manufacturerCode": "PFZ-ATV-001"
+            },
+            "created": "2024-01-15T10:30:00Z",
+            "lastUpdated": "2024-03-20T08:00:00Z",
+            "isActive": true
+        },
+        {
+            "id": "med_007_cetirizine",
+            "genericName": "Cetirizine",
+            "brandNames": [
+                "Allerton",
+                "Cetrizine",
+                "Cetzine",
+                "Allercet"
+            ],
+            "manufacturer": "Sun Pharma",
+            "strengthOptions": [
+                {
+                    "value": 5,
+                    "unit": "mg"
+                },
+                {
+                    "value": 10,
+                    "unit": "mg"
+                }
+            ],
+            "dosageForms": [
+                "tablet",
+                "syrup",
+                "suspension"
+            ],
+            "drugClass": "Antihistamine (H1 antagonist)",
+            "therapeuticUse": "Allergy and itching relief",
+            "uses": [
+                "Allergic rhinitis",
+                "Urticaria (hives)",
+                "Itching",
+                "Hay fever",
+                "Allergic reactions"
+            ],
+            "sideEffects": [
+                "Drowsiness",
+                "Headache",
+                "Dizziness",
+                "Dry mouth",
+                "Fatigue",
+                "Pharyngitis"
+            ],
+            "contraindications": [
+                "Hypersensitivity to cetirizine or hydroxyzine",
+                "Severe kidney disease"
+            ],
+            "interactions": [
+                "Alcohol (increases drowsiness)",
+                "CNS depressants",
+                "Anticholinergics"
+            ],
+            "schedule": "OTC",
+            "pharmacopeia": {
+                "IP": true,
+                "USP": true,
+                "BP": false,
+                "EP": true
+            },
+            "pricing": {
+                "oneMG": {
+                    "price": 20,
+                    "lastUpdated": "2024-03-20"
+                },
+                "apollo": {
+                    "price": 25,
+                    "lastUpdated": "2024-03-20"
+                },
+                "nppaCeiling": {
+                    "price": 28,
+                    "lastUpdated": "2024-03-01"
+                },
+                "avgRetailPrice": 24.33
+            },
+            "scanningCodes": {
+                "barcode": "8901052207085",
+                "qrCode": "https://medicine.com/allerton10",
+                "packagingMarks": [
+                    "Sun Pharma logo",
+                    "Blue and white strip"
+                ],
+                "manufacturerCode": "SUN-CET-001"
+            },
+            "created": "2024-01-15T10:30:00Z",
+            "lastUpdated": "2024-03-20T08:00:00Z",
+            "isActive": true
+        },
+        {
+            "id": "med_008_aluminium_magnesium",
+            "genericName": "Aluminium Hydroxide + Magnesium Hydroxide",
+            "brandNames": [
+                "Digene",
+                "Gelusil",
+                "Mucaine",
+                "Aludox"
+            ],
+            "manufacturer": "Wyeth",
+            "strengthOptions": [
+                {
+                    "value": 200,
+                    "unit": "mg"
+                },
+                {
+                    "value": 400,
+                    "unit": "mg"
+                }
+            ],
+            "dosageForms": [
+                "tablet",
+                "suspension",
+                "gel"
+            ],
+            "drugClass": "Antacid",
+            "therapeuticUse": "Acid reflux and stomach upset relief",
+            "uses": [
+                "Acid indigestion",
+                "Heartburn",
+                "Stomach upset",
+                "GERD symptoms",
+                "Peptic ulcer relief"
+            ],
+            "sideEffects": [
+                "Constipation (from aluminium)",
+                "Diarrhea (from magnesium)",
+                "Nausea",
+                "Vomiting",
+                "Abdominal cramping"
+            ],
+            "contraindications": [
+                "Kidney disease",
+                "Appendicitis",
+                "Ulcerative colitis"
+            ],
+            "interactions": [
+                "Tetracyclines",
+                "Fluoroquinolones",
+                "Iron supplements",
+                "Bisphosphonates"
+            ],
+            "schedule": "OTC",
+            "pharmacopeia": {
+                "IP": true,
+                "USP": true,
+                "BP": true,
+                "EP": false
+            },
+            "pricing": {
+                "oneMG": {
+                    "price": 12,
+                    "lastUpdated": "2024-03-20"
+                },
+                "apollo": {
+                    "price": 15,
+                    "lastUpdated": "2024-03-20"
+                },
+                "nppaCeiling": {
+                    "price": 18,
+                    "lastUpdated": "2024-03-01"
+                },
+                "avgRetailPrice": 15
+            },
+            "scanningCodes": {
+                "barcode": "8901052207092",
+                "qrCode": "https://medicine.com/digene",
+                "packagingMarks": [
+                    "Wyeth logo",
+                    "Green tablet"
+                ],
+                "manufacturerCode": "WYE-AMA-001"
+            },
+            "created": "2024-01-15T10:30:00Z",
+            "lastUpdated": "2024-03-20T08:00:00Z",
+            "isActive": true
+        },
+        {
+            "id": "med_009_azithromycin",
+            "genericName": "Azithromycin",
+            "brandNames": [
+                "Zithromax",
+                "Azee",
+                "Zimax",
+                "Azi"
+            ],
+            "manufacturer": "Lupin",
+            "strengthOptions": [
+                {
+                    "value": 250,
+                    "unit": "mg"
+                },
+                {
+                    "value": 500,
+                    "unit": "mg"
+                },
+                {
+                    "value": 1000,
+                    "unit": "mg"
+                }
+            ],
+            "dosageForms": [
+                "tablet",
+                "capsule",
+                "suspension",
+                "injection"
+            ],
+            "drugClass": "Macrolide Antibiotic",
+            "therapeuticUse": "Bacterial infections treatment",
+            "uses": [
+                "Respiratory tract infections",
+                "Sexually transmitted infections",
+                "Skin and soft tissue infections",
+                "Ear infections",
+                "Chronic bronchitis",
+                "Community-acquired pneumonia"
+            ],
+            "sideEffects": [
+                "Nausea and vomiting",
+                "Diarrhea",
+                "Stomach pain",
+                "QT prolongation (cardiac)",
+                "Liver toxicity",
+                "Yeast infection"
+            ],
+            "contraindications": [
+                "QT prolongation",
+                "Myasthenia gravis",
+                "Liver disease",
+                "Hypersensitivity to macrolides"
+            ],
+            "interactions": [
+                "Warfarin",
+                "Digoxin",
+                "Statins",
+                "Antiarrhythmics",
+                "Ergot alkaloids"
+            ],
+            "schedule": "H",
+            "pharmacopeia": {
+                "IP": true,
+                "USP": true,
+                "BP": true,
+                "EP": true
+            },
+            "pricing": {
+                "oneMG": {
+                    "price": 65,
+                    "lastUpdated": "2024-03-20"
+                },
+                "apollo": {
+                    "price": 78,
+                    "lastUpdated": "2024-03-20"
+                },
+                "nppaCeiling": {
+                    "price": 85,
+                    "lastUpdated": "2024-03-01"
+                },
+                "avgRetailPrice": 76
+            },
+            "scanningCodes": {
+                "barcode": "8901052207108",
+                "qrCode": "https://medicine.com/zithromax500",
+                "packagingMarks": [
+                    "Lupin logo",
+                    "Pink and white"
+                ],
+                "manufacturerCode": "LUP-AZI-001"
+            },
+            "created": "2024-01-15T10:30:00Z",
+            "lastUpdated": "2024-03-20T08:00:00Z",
+            "isActive": true
+        },
+        {
+            "id": "med_010_lisinopril",
+            "genericName": "Lisinopril",
+            "brandNames": [
+                "Zestril",
+                "Lisopril",
+                "Lipril",
+                "Lispril"
+            ],
+            "manufacturer": "AstraZeneca",
+            "strengthOptions": [
+                {
+                    "value": 5,
+                    "unit": "mg"
+                },
+                {
+                    "value": 10,
+                    "unit": "mg"
+                },
+                {
+                    "value": 20,
+                    "unit": "mg"
+                },
+                {
+                    "value": 40,
+                    "unit": "mg"
+                }
+            ],
+            "dosageForms": [
+                "tablet"
+            ],
+            "drugClass": "ACE Inhibitor",
+            "therapeuticUse": "Blood pressure and heart failure management",
+            "uses": [
+                "Hypertension (high blood pressure)",
+                "Heart failure",
+                "Post-MI",
+                "Diabetic nephropathy",
+                "Stroke prevention"
+            ],
+            "sideEffects": [
+                "Persistent dry cough",
+                "Dizziness",
+                "Hypotension",
+                "Hyperkalemia (high potassium)",
+                "Angioedema (rare but serious)",
+                "Fatigue"
+            ],
+            "contraindications": [
+                "Pregnancy",
+                "Breastfeeding",
+                "Hypersensitivity to ACE inhibitors",
+                "History of angioedema"
+            ],
+            "interactions": [
+                "Potassium supplements",
+                "NSAIDs",
+                "Diuretics",
+                "Other antihypertensives",
+                "Lithium"
+            ],
+            "schedule": "H",
+            "pharmacopeia": {
+                "IP": true,
+                "USP": true,
+                "BP": true,
+                "EP": true
+            },
+            "pricing": {
+                "oneMG": {
+                    "price": 40,
+                    "lastUpdated": "2024-03-20"
+                },
+                "apollo": {
+                    "price": 50,
+                    "lastUpdated": "2024-03-20"
+                },
+                "nppaCeiling": {
+                    "price": 58,
+                    "lastUpdated": "2024-03-01"
+                },
+                "avgRetailPrice": 49.33
+            },
+            "scanningCodes": {
+                "barcode": "8901052207115",
+                "qrCode": "https://medicine.com/zestril10",
+                "packagingMarks": [
+                    "AstraZeneca logo",
+                    "Light blue"
+                ],
+                "manufacturerCode": "AZN-LIS-001"
+            },
+            "created": "2024-01-15T10:30:00Z",
+            "lastUpdated": "2024-03-20T08:00:00Z",
+            "isActive": true
+        }
+    ],
+    "metadata": {
+        "totalMedicines": 10,
+        "lastUpdated": "2024-03-20T12:00:00Z",
+        "dataSource": "AushadhiAI Medicine Database",
+        "notes": "Sample medicine database with 10 common Indian medicines. To expand: add new entries following the same schema, ensure all pricing fields are current, update pharmacopeia status based on official standards, and add scanning codes for accurate product identification."
+    }
+}

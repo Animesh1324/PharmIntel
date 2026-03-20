@@ -1,0 +1,329 @@
+{
+    "prices": [
+        {
+            "id": "price_001",
+            "genericName": "Paracetamol",
+            "brandNames": [
+                "Crocin",
+                "Dolo",
+                "Tylenol"
+            ],
+            "strength": "500mg",
+            "dosageForm": "tablet",
+            "manufacturer": "Glaxo SmithKline",
+            "packaging": "10 tablets",
+            "pricing": {
+                "oneMG": {
+                    "price": 15,
+                    "url": "https://1mg.com/crocin-500mg",
+                    "lastChecked": "2024-03-20"
+                },
+                "apollo": {
+                    "price": 18,
+                    "url": "https://apollo.com/crocin",
+                    "lastChecked": "2024-03-20"
+                },
+                "government": {
+                    "nppaCeilingPrice": 22,
+                    "mrp": 20,
+                    "lastUpdated": "2024-03-01"
+                }
+            },
+            "discountRange": {
+                "min": 10,
+                "max": 25
+            },
+            "packageSize": 10,
+            "unit": "tablet",
+            "priceHistory": [
+                {
+                    "date": "2024-02-01",
+                    "oneMGPrice": 14,
+                    "apolloPrice": 17,
+                    "govtPrice": 22
+                },
+                {
+                    "date": "2024-03-01",
+                    "oneMGPrice": 15,
+                    "apolloPrice": 18,
+                    "govtPrice": 22
+                }
+            ],
+            "created": "2024-01-15",
+            "lastUpdated": "2024-03-20"
+        },
+        {
+            "id": "price_002",
+            "genericName": "Amoxicillin",
+            "brandNames": [
+                "Amoxyl",
+                "Moxil"
+            ],
+            "strength": "500mg",
+            "dosageForm": "tablet",
+            "manufacturer": "Cipla",
+            "packaging": "10 tablets",
+            "pricing": {
+                "oneMG": {
+                    "price": 45,
+                    "url": "https://1mg.com/amoxyl-500mg",
+                    "lastChecked": "2024-03-20"
+                },
+                "apollo": {
+                    "price": 52,
+                    "url": "https://apollo.com/amoxyl",
+                    "lastChecked": "2024-03-20"
+                },
+                "government": {
+                    "nppaCeilingPrice": 60,
+                    "mrp": 58,
+                    "lastUpdated": "2024-03-01"
+                }
+            },
+            "discountRange": {
+                "min": 5,
+                "max": 20
+            },
+            "packageSize": 10,
+            "unit": "tablet",
+            "priceHistory": [],
+            "created": "2024-01-15",
+            "lastUpdated": "2024-03-20"
+        },
+        {
+            "id": "price_003",
+            "genericName": "Ibuprofen",
+            "brandNames": [
+                "Brufen",
+                "Combiflam"
+            ],
+            "strength": "400mg",
+            "dosageForm": "tablet",
+            "manufacturer": "Abbott",
+            "packaging": "10 tablets",
+            "pricing": {
+                "oneMG": {
+                    "price": 25,
+                    "url": "https://1mg.com/brufen-400mg",
+                    "lastChecked": "2024-03-20"
+                },
+                "apollo": {
+                    "price": 30,
+                    "url": "https://apollo.com/brufen",
+                    "lastChecked": "2024-03-20"
+                },
+                "government": {
+                    "nppaCeilingPrice": 35,
+                    "mrp": 33,
+                    "lastUpdated": "2024-03-01"
+                }
+            },
+            "discountRange": {
+                "min": 10,
+                "max": 30
+            },
+            "packageSize": 10,
+            "unit": "tablet",
+            "priceHistory": [],
+            "created": "2024-01-15",
+            "lastUpdated": "2024-03-20"
+        },
+        {
+            "id": "price_004",
+            "genericName": "Metformin",
+            "brandNames": [
+                "Glucophage",
+                "Diabetase"
+            ],
+            "strength": "500mg",
+            "dosageForm": "tablet",
+            "manufacturer": "Merck",
+            "packaging": "30 tablets",
+            "pricing": {
+                "oneMG": {
+                    "price": 30,
+                    "url": "https://1mg.com/glucophage-500mg",
+                    "lastChecked": "2024-03-20"
+                },
+                "apollo": {
+                    "price": 38,
+                    "url": "https://apollo.com/glucophage",
+                    "lastChecked": "2024-03-20"
+                },
+                "government": {
+                    "nppaCeilingPrice": 42,
+                    "mrp": 40,
+                    "lastUpdated": "2024-03-01"
+                }
+            },
+            "discountRange": {
+                "min": 8,
+                "max": 25
+            },
+            "packageSize": 30,
+            "unit": "tablet",
+            "priceHistory": [],
+            "created": "2024-01-15",
+            "lastUpdated": "2024-03-20"
+        },
+        {
+            "id": "price_005",
+            "genericName": "Atorvastatin",
+            "brandNames": [
+                "Lipitor",
+                "Atorva"
+            ],
+            "strength": "40mg",
+            "dosageForm": "tablet",
+            "manufacturer": "Pfizer",
+            "packaging": "30 tablets",
+            "pricing": {
+                "oneMG": {
+                    "price": 55,
+                    "url": "https://1mg.com/lipitor-40mg",
+                    "lastChecked": "2024-03-20"
+                },
+                "apollo": {
+                    "price": 68,
+                    "url": "https://apollo.com/lipitor",
+                    "lastChecked": "2024-03-20"
+                },
+                "government": {
+                    "nppaCeilingPrice": 75,
+                    "mrp": 72,
+                    "lastUpdated": "2024-03-01"
+                }
+            },
+            "discountRange": {
+                "min": 5,
+                "max": 20
+            },
+            "packageSize": 30,
+            "unit": "tablet",
+            "priceHistory": [],
+            "created": "2024-01-15",
+            "lastUpdated": "2024-03-20"
+        },
+        {
+            "id": "price_006",
+            "genericName": "Cetirizine",
+            "brandNames": [
+                "Allerton",
+                "Cetzine"
+            ],
+            "strength": "10mg",
+            "dosageForm": "tablet",
+            "manufacturer": "Sun Pharma",
+            "packaging": "10 tablets",
+            "pricing": {
+                "oneMG": {
+                    "price": 20,
+                    "url": "https://1mg.com/allerton-10mg",
+                    "lastChecked": "2024-03-20"
+                },
+                "apollo": {
+                    "price": 25,
+                    "url": "https://apollo.com/allerton",
+                    "lastChecked": "2024-03-20"
+                },
+                "government": {
+                    "nppaCeilingPrice": 28,
+                    "mrp": 26,
+                    "lastUpdated": "2024-03-01"
+                }
+            },
+            "discountRange": {
+                "min": 15,
+                "max": 35
+            },
+            "packageSize": 10,
+            "unit": "tablet",
+            "priceHistory": [],
+            "created": "2024-01-15",
+            "lastUpdated": "2024-03-20"
+        },
+        {
+            "id": "price_007",
+            "genericName": "Omeprazole",
+            "brandNames": [
+                "Omez",
+                "Prilosec"
+            ],
+            "strength": "20mg",
+            "dosageForm": "capsule",
+            "manufacturer": "Dr. Reddy's",
+            "packaging": "10 capsules",
+            "pricing": {
+                "oneMG": {
+                    "price": 35,
+                    "url": "https://1mg.com/omez-20mg",
+                    "lastChecked": "2024-03-20"
+                },
+                "apollo": {
+                    "price": 42,
+                    "url": "https://apollo.com/omez",
+                    "lastChecked": "2024-03-20"
+                },
+                "government": {
+                    "nppaCeilingPrice": 48,
+                    "mrp": 45,
+                    "lastUpdated": "2024-03-01"
+                }
+            },
+            "discountRange": {
+                "min": 10,
+                "max": 25
+            },
+            "packageSize": 10,
+            "unit": "capsule",
+            "priceHistory": [],
+            "created": "2024-01-15",
+            "lastUpdated": "2024-03-20"
+        }
+    ],
+    "comparisons": [
+        {
+            "medicine": "Paracetamol",
+            "strength": "500mg",
+            "forms": [
+                {
+                    "form": "tablet",
+                    "oneMG": 15,
+                    "apollo": 18,
+                    "govtPrice": 22,
+                    "savingsPercent": 31.82
+                },
+                {
+                    "form": "syrup (100ml)",
+                    "oneMG": 35,
+                    "apollo": 42,
+                    "govtPrice": 48,
+                    "savingsPercent": 27.08
+                }
+            ],
+            "bestPrice": 15,
+            "cheapestSource": "oneMG"
+        },
+        {
+            "medicine": "Amoxicillin",
+            "strength": "500mg",
+            "forms": [
+                {
+                    "form": "tablet",
+                    "oneMG": 45,
+                    "apollo": 52,
+                    "govtPrice": 60,
+                    "savingsPercent": 25
+                }
+            ],
+            "bestPrice": 45,
+            "cheapestSource": "oneMG"
+        }
+    ],
+    "metadata": {
+        "totalMedicines": 7,
+        "lastUpdated": "2024-03-20T12:00:00Z",
+        "dataSource": "1MG, Apollo Pharmacy, Government (NPPA)",
+        "notes": "Pricing data aggregated from multiple sources. To maintain accuracy: update 1MG and Apollo prices weekly via API integration, track NPPA ceiling prices monthly, calculate discount percentages automatically, alert when prices vary significantly, maintain historical pricing for trend analysis."
+    }
+}

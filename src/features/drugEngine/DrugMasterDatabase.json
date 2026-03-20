@@ -1,0 +1,292 @@
+[
+  {
+    "id": "drug-paracetamol",
+    "genericName": "Paracetamol",
+    "brandNames": ["Dolo 650", "Crocin Advance", "Calpol"],
+    "aliases": ["acetaminophen", "dolo", "crocin", "paracetamol 650"],
+    "dosageForms": ["tablet", "syrup"],
+    "strengths": ["500 mg", "650 mg"],
+    "therapyClass": "Analgesic / Antipyretic",
+    "pharmacologyClass": "Para-aminophenol derivative",
+    "uses": ["Fever", "Mild to moderate pain", "Body ache"],
+    "sideEffects": {
+      "common": ["Nausea", "Rash"],
+      "serious": ["Liver toxicity with overdose"]
+    },
+    "contraindications": ["Severe hepatic impairment", "Alcohol-related liver disease"],
+    "interactions": [
+      {
+        "drugId": "drug-sertraline",
+        "severity": "low",
+        "effect": "May increase risk of hepatic strain when used frequently with other metabolized agents."
+      }
+    ],
+    "registrations": { "IP": true, "USP": true, "BP": true, "EP": true },
+    "manufacturer": "Micro Labs",
+    "schedule": "OTC",
+    "pricing": { "nppaCeiling": 18, "oneMg": 22, "apollo": 21, "currency": "INR", "packSize": "10 tablets" },
+    "barcodePatterns": ["8901234567001"],
+    "visionKeywords": ["dolo", "paracetamol", "650", "calpol"],
+    "warnings": ["Do not exceed 4 grams per day.", "Use cautiously in chronic liver disease."],
+    "monitoring": ["LFT if prolonged use"]
+  },
+  {
+    "id": "drug-ibuprofen",
+    "genericName": "Ibuprofen",
+    "brandNames": ["Brufen", "Advil"],
+    "aliases": ["ibuprofen 400", "brufen"],
+    "dosageForms": ["tablet", "suspension"],
+    "strengths": ["200 mg", "400 mg"],
+    "therapyClass": "NSAID",
+    "pharmacologyClass": "Propionic acid derivative",
+    "uses": ["Inflammation", "Pain relief", "Dysmenorrhea"],
+    "sideEffects": {
+      "common": ["Acidity", "Stomach upset", "Headache"],
+      "serious": ["GI bleed", "Renal injury"]
+    },
+    "contraindications": ["Peptic ulcer disease", "Advanced kidney disease", "NSAID allergy"],
+    "interactions": [
+      {
+        "drugId": "drug-amlodipine",
+        "severity": "moderate",
+        "effect": "Frequent NSAID use can blunt blood pressure control."
+      },
+      {
+        "drugId": "drug-sertraline",
+        "severity": "moderate",
+        "effect": "May increase gastrointestinal bleeding risk."
+      }
+    ],
+    "registrations": { "IP": true, "USP": true, "BP": true, "EP": true },
+    "manufacturer": "Abbott",
+    "schedule": "OTC",
+    "pricing": { "nppaCeiling": 20, "oneMg": 26, "apollo": 24, "currency": "INR", "packSize": "10 tablets" },
+    "barcodePatterns": ["8901234567002"],
+    "visionKeywords": ["ibuprofen", "brufen", "advil"],
+    "warnings": ["Avoid on an empty stomach.", "Use cautiously in elderly patients."],
+    "monitoring": ["Renal function", "Blood pressure in chronic use"]
+  },
+  {
+    "id": "drug-amoxicillin",
+    "genericName": "Amoxicillin",
+    "brandNames": ["Amoxil", "Mox"],
+    "aliases": ["amox", "amoxicillin 500"],
+    "dosageForms": ["capsule", "tablet", "syrup"],
+    "strengths": ["250 mg", "500 mg"],
+    "therapyClass": "Antibiotic",
+    "pharmacologyClass": "Aminopenicillin",
+    "uses": ["Respiratory infection", "ENT infection", "Urinary tract infection"],
+    "sideEffects": {
+      "common": ["Loose stools", "Rash", "Nausea"],
+      "serious": ["Anaphylaxis", "Severe allergy"]
+    },
+    "contraindications": ["Penicillin allergy"],
+    "interactions": [],
+    "registrations": { "IP": true, "USP": true, "BP": true, "EP": true },
+    "manufacturer": "GSK",
+    "schedule": "Rx",
+    "pricing": { "nppaCeiling": 58, "oneMg": 66, "apollo": 64, "currency": "INR", "packSize": "15 capsules" },
+    "barcodePatterns": ["8901234567003"],
+    "visionKeywords": ["amoxicillin", "amoxil", "mox"],
+    "warnings": ["Check allergy history before prescribing."],
+    "monitoring": ["Allergic response", "GI tolerance"]
+  },
+  {
+    "id": "drug-azithromycin",
+    "genericName": "Azithromycin",
+    "brandNames": ["Azee", "Azee 500"],
+    "aliases": ["azithromycin 500", "azee"],
+    "dosageForms": ["tablet", "suspension"],
+    "strengths": ["250 mg", "500 mg"],
+    "therapyClass": "Antibiotic",
+    "pharmacologyClass": "Macrolide",
+    "uses": ["Respiratory infection", "Sinus infection", "Skin infection"],
+    "sideEffects": {
+      "common": ["Nausea", "Abdominal pain", "Loose stools"],
+      "serious": ["QT prolongation", "Arrhythmia"]
+    },
+    "contraindications": ["Severe arrhythmia history", "Macrolide allergy"],
+    "interactions": [
+      {
+        "drugId": "drug-sertraline",
+        "severity": "moderate",
+        "effect": "Combined use may increase QT-prolongation risk in susceptible patients."
+      }
+    ],
+    "registrations": { "IP": true, "USP": true, "BP": true, "EP": true },
+    "manufacturer": "Cipla",
+    "schedule": "Rx",
+    "pricing": { "nppaCeiling": 92, "oneMg": 108, "apollo": 104, "currency": "INR", "packSize": "5 tablets" },
+    "barcodePatterns": ["8901234567004"],
+    "visionKeywords": ["azee", "azithromycin", "500"],
+    "warnings": ["Review ECG risk in elderly or cardiac patients."],
+    "monitoring": ["QT risk", "GI tolerance"]
+  },
+  {
+    "id": "drug-metformin",
+    "genericName": "Metformin",
+    "brandNames": ["Glycomet", "Gluformin"],
+    "aliases": ["metformin 500", "glycomet"],
+    "dosageForms": ["tablet"],
+    "strengths": ["500 mg", "850 mg", "1000 mg"],
+    "therapyClass": "Antidiabetic",
+    "pharmacologyClass": "Biguanide",
+    "uses": ["Type 2 diabetes", "Insulin resistance"],
+    "sideEffects": {
+      "common": ["Bloating", "Loose stools", "Metallic taste"],
+      "serious": ["Lactic acidosis"]
+    },
+    "contraindications": ["Severe kidney disease", "Metabolic acidosis"],
+    "interactions": [],
+    "registrations": { "IP": true, "USP": true, "BP": true, "EP": true },
+    "manufacturer": "USV",
+    "schedule": "Rx",
+    "pricing": { "nppaCeiling": 36, "oneMg": 42, "apollo": 40, "currency": "INR", "packSize": "15 tablets" },
+    "barcodePatterns": ["8901234567005"],
+    "visionKeywords": ["metformin", "glycomet", "gluformin"],
+    "warnings": ["Take with meals to reduce GI upset."],
+    "monitoring": ["HbA1c", "Renal function", "Vitamin B12 on long-term use"]
+  },
+  {
+    "id": "drug-amlodipine",
+    "genericName": "Amlodipine",
+    "brandNames": ["Amlopres", "Amlong"],
+    "aliases": ["amlodipine 5", "amlodipine 10", "amlong"],
+    "dosageForms": ["tablet"],
+    "strengths": ["5 mg", "10 mg"],
+    "therapyClass": "Antihypertensive",
+    "pharmacologyClass": "Calcium channel blocker",
+    "uses": ["Hypertension", "Angina"],
+    "sideEffects": {
+      "common": ["Pedal edema", "Dizziness", "Flushing"],
+      "serious": ["Hypotension"]
+    },
+    "contraindications": ["Severe hypotension"],
+    "interactions": [
+      {
+        "drugId": "drug-ibuprofen",
+        "severity": "moderate",
+        "effect": "Frequent NSAID use may reduce blood pressure control."
+      }
+    ],
+    "registrations": { "IP": true, "USP": true, "BP": true, "EP": true },
+    "manufacturer": "Torrent",
+    "schedule": "Rx",
+    "pricing": { "nppaCeiling": 24, "oneMg": 28, "apollo": 27, "currency": "INR", "packSize": "15 tablets" },
+    "barcodePatterns": ["8901234567006"],
+    "visionKeywords": ["amlodipine", "amlong", "amlopres"],
+    "warnings": ["Monitor edema and blood pressure trends."],
+    "monitoring": ["Blood pressure", "Pedal edema"]
+  },
+  {
+    "id": "drug-atorvastatin",
+    "genericName": "Atorvastatin",
+    "brandNames": ["Atorlip", "Lipitor"],
+    "aliases": ["atorvastatin 10", "atorvastatin 20", "atorlip"],
+    "dosageForms": ["tablet"],
+    "strengths": ["10 mg", "20 mg", "40 mg"],
+    "therapyClass": "Lipid lowering agent",
+    "pharmacologyClass": "HMG-CoA reductase inhibitor",
+    "uses": ["Hyperlipidemia", "Cardiovascular risk reduction"],
+    "sideEffects": {
+      "common": ["Muscle ache", "Headache"],
+      "serious": ["Myopathy", "Elevated liver enzymes"]
+    },
+    "contraindications": ["Active liver disease", "Pregnancy"],
+    "interactions": [],
+    "registrations": { "IP": true, "USP": true, "BP": true, "EP": true },
+    "manufacturer": "Sun Pharma",
+    "schedule": "Rx",
+    "pricing": { "nppaCeiling": 52, "oneMg": 58, "apollo": 57, "currency": "INR", "packSize": "15 tablets" },
+    "barcodePatterns": ["8901234567007"],
+    "visionKeywords": ["atorvastatin", "atorlip", "lipitor"],
+    "warnings": ["Watch for unexplained muscle pain."],
+    "monitoring": ["LFT", "Lipid profile"]
+  },
+  {
+    "id": "drug-pantoprazole",
+    "genericName": "Pantoprazole",
+    "brandNames": ["Pantocid", "Pantop"],
+    "aliases": ["pantoprazole 40", "pantocid"],
+    "dosageForms": ["tablet", "injection"],
+    "strengths": ["20 mg", "40 mg"],
+    "therapyClass": "Acid suppression",
+    "pharmacologyClass": "Proton pump inhibitor",
+    "uses": ["GERD", "Acidity", "Gastritis"],
+    "sideEffects": {
+      "common": ["Headache", "Bloating"],
+      "serious": ["Hypomagnesemia on long-term use"]
+    },
+    "contraindications": [],
+    "interactions": [],
+    "registrations": { "IP": true, "USP": true, "BP": true, "EP": true },
+    "manufacturer": "Sun Pharma",
+    "schedule": "Rx",
+    "pricing": { "nppaCeiling": 34, "oneMg": 39, "apollo": 38, "currency": "INR", "packSize": "15 tablets" },
+    "barcodePatterns": ["8901234567008"],
+    "visionKeywords": ["pantoprazole", "pantocid", "pantop"],
+    "warnings": ["Reassess if long-term use exceeds 8-12 weeks."],
+    "monitoring": ["Magnesium if prolonged use"]
+  },
+  {
+    "id": "drug-levocetirizine",
+    "genericName": "Levocetirizine",
+    "brandNames": ["Xyzal", "Levocet"],
+    "aliases": ["levocetirizine 5", "xyzal"],
+    "dosageForms": ["tablet", "syrup"],
+    "strengths": ["5 mg"],
+    "therapyClass": "Antihistamine",
+    "pharmacologyClass": "H1 receptor blocker",
+    "uses": ["Allergic rhinitis", "Urticaria"],
+    "sideEffects": {
+      "common": ["Drowsiness", "Dry mouth"],
+      "serious": ["Marked sedation in sensitive patients"]
+    },
+    "contraindications": ["Severe renal impairment"],
+    "interactions": [],
+    "registrations": { "IP": true, "USP": true, "BP": true, "EP": true },
+    "manufacturer": "Dr. Reddy's",
+    "schedule": "OTC",
+    "pricing": { "nppaCeiling": 24, "oneMg": 28, "apollo": 26, "currency": "INR", "packSize": "10 tablets" },
+    "barcodePatterns": ["8901234567009"],
+    "visionKeywords": ["levocetirizine", "xyzal", "levocet"],
+    "warnings": ["Use caution when driving or operating machinery."],
+    "monitoring": ["Sedation", "Renal status"]
+  },
+  {
+    "id": "drug-sertraline",
+    "genericName": "Sertraline",
+    "brandNames": ["Zoloft", "Serlift"],
+    "aliases": ["sertraline 50", "serlift"],
+    "dosageForms": ["tablet"],
+    "strengths": ["25 mg", "50 mg", "100 mg"],
+    "therapyClass": "Antidepressant",
+    "pharmacologyClass": "SSRI",
+    "uses": ["Depression", "Anxiety disorder", "Panic disorder"],
+    "sideEffects": {
+      "common": ["Nausea", "Insomnia", "Sweating"],
+      "serious": ["Serotonin syndrome", "GI bleed risk with NSAIDs"]
+    },
+    "contraindications": ["Concurrent MAOI use"],
+    "interactions": [
+      {
+        "drugId": "drug-ibuprofen",
+        "severity": "moderate",
+        "effect": "Combined use may increase gastrointestinal bleeding risk."
+      },
+      {
+        "drugId": "drug-azithromycin",
+        "severity": "moderate",
+        "effect": "May raise QT-risk in predisposed patients."
+      }
+    ],
+    "registrations": { "IP": true, "USP": true, "BP": true, "EP": true },
+    "manufacturer": "Pfizer",
+    "schedule": "Rx",
+    "pricing": { "nppaCeiling": 92, "oneMg": 108, "apollo": 104, "currency": "INR", "packSize": "10 tablets" },
+    "barcodePatterns": ["8901234567010"],
+    "visionKeywords": ["sertraline", "serlift", "zoloft"],
+    "warnings": ["Monitor mood changes and adherence closely during initiation."],
+    "monitoring": ["PHQ score trend", "Sleep pattern", "Suicidality warning"]
+  }
+]

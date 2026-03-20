@@ -1,0 +1,25 @@
+.root {
+  display: grid;
+  gap: 12px;
+  min-height: 224px;
+}
+
+.icon {
+  width: 44px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: rgb(var(--accent-rgb) / 11%);
+  font-size: 1.35rem;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+}
+
+.description {
+  margin: 0;
+}
+

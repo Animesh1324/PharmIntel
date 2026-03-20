@@ -1,0 +1,104 @@
+{
+  "welcome_message": "AushadhiAIக்கு வரவேற்கிறோம்",
+  "button_login": "உள்நுழைக",
+  "button_logout": "வெளியேறு",
+  "header": {
+    "title": "AushadhiAI",
+    "languageLabel": "மொழி",
+    "languageEnglish": "English",
+    "languageHindi": "हिंदी",
+    "languageTamil": "தமிழ்",
+    "languageChanged": "மொழி {{language}} க்கு மாற்றப்பட்டது",
+    "openMenu": "மெனு திற",
+    "closeMenu": "மெனு மூடு"
+  },
+  "home": {
+    "title": "முகப்பு பக்கம்"
+  },
+  "medicines": {
+    "title": "மருந்துகள் பக்கம்"
+  },
+  "analytics": {
+    "title": "பகுப்பாய்வு"
+  },
+  "medicineSearch": {
+    "title": "மருந்து தேடல்",
+    "placeholder": "மருந்தின் பெயரை தேடுக (உதா: அசிட்டामினோபன், இபுப்রோபன்)...",
+    "button": "தேடு",
+    "sortBy": "வரிசையாக்கம்",
+    "sortByName": "பெயர்",
+    "sortById": "ID",
+    "sortAscending": "ஏறுவரிசையில்",
+    "sortDescending": "இறங்குவரிசையில்",
+    "sortOrderLabel": "வரிசையாக்க வரிசை",
+    "prevButton": "முந்தையது",
+    "nextButton": "அடுத்தது",
+    "ariaSearchLabel": "மருந்துகளைத் தேடுக",
+    "ariaRemoveFilter": "வடிப்பியை அகற்று",
+    "empty": {
+      "startTyping": "மருந்து தேடுவதற்கு மருந்தின் பெயரை தட்டியெழுத ஆரம்பிக்கவும்...",
+      "noResults": "\"{{query}}\" க்கு மருந்து கிடைக்கவில்லை. வேறு முக்கிய சொற்களைப் பயன்படுத்திப் பாருங்கள்."
+    },
+    "errors": {
+      "searchFailed": "தேடல் தவறியது. மீண்டும் முயற்சிக்க வேண்டுகிறது."
+    },
+    "pagination": "பக்கம் {{page}} இல் {{totalPages}} — {{total}} முடிவுகள்",
+    "searching": "மருந்துகளை தேடிக்கொண்டிருக்கிறது..."
+  },
+  "aiRecommendations": {
+    "title": "AI மருந்து பரிந்துரைகள்",
+    "symptomsLabel": "உங்கள் அறிகுறிகளை விவரிக்கவும்",
+    "symptomsPlaceholder": "உ.கா: தலைவலி, காய்ச்சல், சளி, மூட்டு வலி...",
+    "getRecommendations": "பரிந்துரைகளைப் பெராவும்",
+    "loading": "பரிந்துரைகளைப் பெறுகிறது...",
+    "recommendedMedicines": "பரிந்துரைக்கப்பட்ட மருந்துகள்",
+    "dosage": "அளவு",
+    "category": "வகை",
+    "uses": "பயன்கள்",
+    "sideEffects": "பக்க விளைவுகள்",
+    "disclaimer": "இந்த பரிந்துரைகள் தகவலுக்கு மட்டுமே. எப்போதும் மருத்துவ வல்லுநரை அணுকவும்.",
+    "error": "பரிந்துரை பெற தவறியது. மீண்டும் முயற்சிக்க வேண்டுகிறது।",
+    "noResults": "உங்கள் அறிகுறிகளுக்கு மருந்து கிடைக்கவில்லை। வேறு அறிகுறிகளுடன் மீண்டும் முயற்சிக்கவும்।"
+  },
+  "chatAssistant": {
+    "title": "கற்பனை சுகாதார உதவியாளர்",
+    "inputPlaceholder": "மருந்து மற்றும் சுகாதாரத்தைப் பற்றி என்னிடம் கேளுங்கள்...",
+    "sendButton": "அனுப்பு",
+    "initialGreeting": "வணக்கம்! நான் AushadhiAI உதவியாளர். நான் உங்களுக்கு எவ்வாறு உதவ முடியும்?",
+    "errorMessage": "வருத்தம், ஒரு பிழை ஏற்பட்டுள்ளது. மீண்டும் முயற்சிக்க வேண்டுகிறது।"
+  },
+  "comparison": {
+    "title": "மருந்துகளை ஒப்பிDo",
+    "medicinesSelected": "மருந்துகள் தேர்ந்தெடுக்கப்பட்டுள்ளன",
+    "noMedicines": "எந்த மருந்தும் தேர்ந்தெடுக்கப்படவில்லை",
+    "selectMedicines": "ஒப்பிட தேடலிலிருந்து மருந்துகளைத் தேர்ந்தெடுக்கவும்",
+    "medicine": "மருந்து",
+    "dosage": "அளவு",
+    "category": "வகை",
+    "segment": "பகுதி",
+    "manufacturer": "உற்பத்தியாளர்",
+    "uses": "பயன்கள்",
+    "sideEffects": "பக்க விளைவுகள்",
+    "share": "பகிரி",
+    "print": "அச்சிட",
+    "download": "பதிவிறக்கம் செய்க"
+  },
+  "emptyState": {
+    "errorLoadingData": "தரவு ஏற்றுவதில் பிழை",
+    "noData": "தரவு கிடைக்கவில்லை",
+    "somethingWentWrong": "ஏதாவது தவறானது. மீண்டும் முயற்சிக்க வேண்டுகிறது।"
+  },
+  "notFound": {
+    "title": "பக்கம் கிடைக்கவில்லை",
+    "description": "நீங்கள் அனுসரிக்கும் பக்கம் இல்லை."
+  },
+  "auth": {
+    "login": "உள்நுழைக",
+    "signup": "பதிவு செய்க",
+    "logout": "வெளியேறு",
+    "email": "மின்னஞ্சல்",
+    "password": "கடவுட்சொல்",
+    "forgotPassword": "கடவுட்சொல் மறந்துவிட்டீர்களா?",
+    "signupLink": "ஒரு கணக்கை உருவாக்குக"
+  }
+}

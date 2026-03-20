@@ -1,0 +1,16 @@
+{
+  "welcome_message": "AushadhiAI ಗೆ ಸ್ವಾಗತವಿದೆ",
+  "button_login": "ಲಾಗಿನ್ ಮಾಡಿ",
+  "button_logout": "ಲಾಗ್ ಔಟ್ ಮಾಡಿ",
+  "header": {"title": "AushadhiAI", "languageLabel": "ಭಾಷೆ", "languageChanged": "ಭಾಷೆ {{language}} ಗೆ ಬದಲಾಯಿಸಲಾಯಿತು", "openMenu": "ಮೆನು ತೆರೆಯಿರಿ", "closeMenu": "ಮೆನು ಸುಪ್ತವನ್ನು ಮಾಡಿ"},
+  "home": {"title": "ಮನೆ ಪುಟ"},
+  "medicines": {"title": "ಔಷಧಗಳು ಪುಟ"},
+  "analytics": {"title": "ವಿಶ್ಲೇಷಣೆ"},
+  "medicineSearch": {"title": "ಔಷಧ ಹುಡುಕು", "placeholder": "ಔಷಧದ ಹೆಸರು ಹುಡುಕಿ (ಉದಾ: ಪ್ಯಾರಾಸೆಟಮೋಲ್‌, ಇಬುಪ್ರೋಫೆನ್)...", "button": "ಹುಡುಕು", "sortBy": "ಮೂಲಕ ವರ್ಗೀಕರಿಸಿ", "sortByName": "ಹೆಸರು", "prevButton": "ಹಿಂದಿನ", "nextButton": "ಮುಂದಿನ", "empty": {"startTyping": "ಔಷಧ ಹುಡುಕಲು ಔಷಧದ ಹೆಸರು ಟೈಪ್ ಮಾಡಿ...", "noResults": "\"{{query}}\" ಗೆ ಔಷಧ ಸಿಕ್ಕಿಲ್ಲ।"}, "pagination": "ಪುಟ {{page}} ರ {{totalPages}} — {{total}} ಫಲಿತಾಂಶಗಳು"},
+  "aiRecommendations": {"title": "AI ಔಷಧ ಶಿಫಾರಸುಗಳು", "symptomsLabel": "ನಿಮ್ಮ ರೋಗಲಕ್ಷಣಗಳನ್ನು ವಿವರಿಸಿ", "recommendedMedicines": "ಶಿಫಾರಸುಮಾಡಿದ ಔಷಧಗಳು", "dosage": "ಡೋಸ್", "category": "ವರ್ಗ", "uses": "ಬಳಕೆಗಳು", "sideEffects": "ಪಾರ್ಶ್ವ ವರ್ಧನೆ"},
+  "chatAssistant": {"title": "ವರ್ಚುವಲ್ ಆರೋಗ್ಯ ಸಹಾಯಕ", "inputPlaceholder": "ಔಷಧ ಮತ್ತು ಆರೋಗ್ಯದ ಬಗ್ಗೆ ನನ್ನನ್ನು ಏನು ಲೂ ಮಾಡಿದಾರೆ...", "sendButton": "ಕಳುಹಿಸಿ", "initialGreeting": "ನಮಸ್ಕಾರ! ನಾನು AushadhiAI ಸಹಾಯಕ."},
+  "comparison": {"title": "ಔಷಧಿಗಳನ್ನು ಹೋಲಿಸಿ", "medicinesSelected": "ಔಷಧಿಗಳು ಆಯ್ದ್ಯಾಗಿವೆ", "share": "ಹಂಚಿಕೊಳ್ಳಿ", "print": "ಮುದ್ರಣ", "download": "ಡೌನ್ಲೋಡ್ ಮಾಡಿ"},
+  "emptyState": {"errorLoadingData": "ಡೇಟಿ ಲೋಡ್ ಮಾಡುವುದರಲ್ಲಿ ಪ್ರಮುಕ್ಕೆ", "noData": "ಡೇಟಾ ಲಭ್ಯವಿಲ್ಲ"},
+  "notFound": {"title": "ಪುಟ ಸಿಕ್ಕಿಯೆ ಹೋಗಿದೆ"},
+  "auth": {"login": "ಲಾಗಿನ್", "signup": "ಸೈನ್ ಅಪ್", "logout": "ಲಾಗ್ ಔಟ್", "email": "ಇಮೇಲ್", "password": "ಪಾಸ್‌ವರ್ಡ್"}
+}

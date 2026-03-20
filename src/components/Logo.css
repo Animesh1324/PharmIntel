@@ -1,0 +1,40 @@
+.pi-logo {
+    display: inline-flex;
+    align-items: center;
+    line-height: 0;
+}
+
+.pi-logo__image {
+    display: block;
+    height: auto;
+    width: 100%;
+    max-width: 220px;
+    transform-origin: center;
+    transition: transform var(--duration-base) var(--ease-standard), filter var(--duration-base) var(--ease-standard);
+}
+
+.pi-logo__image--icon-only {
+    max-width: 54px;
+}
+
+.pi-logo--sm {
+    width: 126px;
+}
+
+.pi-logo--md {
+    width: 168px;
+}
+
+.pi-logo--lg {
+    width: 216px;
+}
+
+@media (width <=768px) {
+    .pi-logo--md {
+        width: 148px;
+    }
+
+    .pi-logo--lg {
+        width: 184px;
+    }
+}
