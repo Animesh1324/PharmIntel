@@ -1,0 +1,107 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  position: relative;
+  isolation: isolate;
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgb(255 255 255 / 45%);
+}
+
+.btn--disabled,
+.btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgb(255 255 255 / 45%);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn--sm {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 0.86rem;
+}
+
+.btn--md {
+  min-height: 44px;
+  padding: 0 18px;
+}
+
+.btn--lg {
+  min-height: 52px;
+  padding: 0 22px;
+  font-size: 1rem;
+}
+
+.btn--primary {
+  color: #fff;
+  background: var(--gradient-accent);
+  box-shadow: 0 16px 28px rgb(var(--accent-rgb) / 22%);
+}
+
+.btn--secondary {
+  color: var(--text-primary);
+  background: var(--gradient-soft);
+  border-color: var(--border-soft);
+}
+
+.btn--success {
+  color: #fff;
+  background: linear-gradient(135deg, #4fc2a3 0%, var(--success) 100%);
+}
+
+.btn--danger {
+  color: #fff;
+  background: linear-gradient(135deg, #f08a95 0%, var(--danger) 100%);
+}
+
+.btn--outline {
+  color: var(--accent-strong);
+  background: rgb(var(--accent-rgb) / 6%);
+  border-color: rgb(var(--accent-rgb) / 18%);
+  box-shadow: var(--shadow-xs), inset 0 1px 0 rgb(255 255 255 / 55%);
+}
+
+.btn--outline:hover:not(:disabled) {
+  background: rgb(var(--accent-rgb) / 10%);
+}
+
+.btn--loading {
+  pointer-events: none;
+}
+
+.btn--full-width {
+  width: 100%;
+}
+
+.btn__icon,
+.btn__content {
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn__icon--left {
+  margin-right: 2px;
+}
+
+.btn__icon--right {
+  margin-left: 2px;
+}

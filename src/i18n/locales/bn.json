@@ -1,0 +1,108 @@
+{
+  "welcome_message": "AushadhiAI এ আপনাকে স্বাগতম",
+  "button_login": "লগইন করুন",
+  "button_logout": "লগআউট করুন",
+  "header": {
+    "title": "AushadhiAI",
+    "languageLabel": "ভাষা",
+    "languageEnglish": "English",
+    "languageHindi": "हिंदी",
+    "languageBengali": "বাংলা",
+    "languageTamil": "தமிழ்",
+    "languageLanguageChanged": "ভাষা {{language}} এ পরিবর্তিত হয়েছে",
+    "openMenu": "মেনু খুলুন",
+    "closeMenu": "মেনু বন্ধ করুন"
+  },
+  "home": {
+    "title": "হোম পেজ"
+  },
+  "medicines": {
+    "title": "ওষুধ পৃষ্ঠা"
+  },
+  "analytics": {
+    "title": "বিশ্লেষণ"
+  },
+  "medicineSearch": {
+    "title": "ওষুধ অনুসন্ধান",
+    "placeholder": "ওষুধের নাম অনুসন্ধান করুন (যেমন, প্যারাসিটামল, ইবুপ্রোফেন)...",
+    "button": "অনুসন্ধান করুন",
+    "sortBy": "দ্বারা সাজান",
+    "sortByName": "নাম",
+    "sortById": "ID",
+    "sortAscending": "ঊর্ধ্বমুখী",
+    "sortDescending": "নিম্নমুখী",
+    "sortOrderLabel": "সাজানোর ক্রম",
+    "prevButton": "পূর্ববর্তী",
+    "nextButton": "পরবর্তী",
+    "ariaSearchLabel": "ওষুধ অনুসন্ধান করুন",
+    "ariaRemoveFilter": "ফিল্টার সরান",
+    "empty": {
+      "startTyping": "ওষুধ অনুসন্ধান করতে ওষুধের নাম টাইপ করতে শুরু করুন...",
+      "noResults": "\"{{query}}\" এর জন্য কোন ওষুধ পাওয়া যায়নি। বিভিন্ন কীওয়ার্ড দিয়ে অনুসন্ধান চেষ্টা করুন।"
+    },
+    "errors": {
+      "searchFailed": "অনুসন্ধান ব্যর্থ হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।"
+    },
+    "pagination": "পৃষ্ঠা {{page}} এর {{totalPages}} — {{total}} ফলাফল",
+    "searching": "ওষুধ অনুসন্ধান করছি..."
+  },
+  "aiRecommendations": {
+    "title": "AI ওষুধ সুপারিশ",
+    "symptomsLabel": "আপনার লক্ষণ বর্ণনা করুন",
+    "symptomsPlaceholder": "যেমন, মাথা ব্যথা, জ্বর, সর্দি, জয়েন্টের ব্যথা...",
+    "getRecommendations": "সুপারিশ পান",
+    "loading": "সুপারিশ পাচ্ছি...",
+    "recommendedMedicines": "প্রস্তাবিত ওষুধ",
+    "dosage": "ডোজ",
+    "category": "বিভাগ",
+    "uses": "ব্যবহার",
+    "sideEffects": "পার্শ্ব প্রতিক্রিয়া",
+    "disclaimer": "এই সুপারিশগুলি শুধুমাত্র তথ্যের জন্য। কোনো ওষুধ নেওয়ার আগে সর্বদা স্বাস্থ্যসেবা প্রদানকারীর সাথে পরামর্শ করুন।",
+    "error": "সুপারিশ পেতে ব্যর্থ। অনুগ্রহ করে আবার চেষ্টা করুন।",
+    "noResults": "আপনার লক্ষণের জন্য কোনো ওষুধ পাওয়া যায়নি। বিভিন্ন লক্ষণ দিয়ে পুনরায় চেষ্টা করুন।"
+  },
+  "chatAssistant": {
+    "title": "ভার্চুয়াল স্বাস্থ্য সহায়ক",
+    "inputPlaceholder": "ওষুধ এবং স্বাস্থ্য সম্পর্কে আমাকে কিছু জিজ্ঞাসা করুন...",
+    "sendButton": "পাঠান",
+    "initialGreeting": "নমস্কার! আমি AushadhiAI সহায়ক। আমি আপনাকে কীভাবে সাহায্য করতে পারি?",
+    "errorMessage": "দুঃখিত, আমি একটি ত্রুটি সম্মুখীন হয়েছি। অনুগ্রহ করে আবার চেষ্টা করুন।"
+  },
+  "comparison": {
+    "title": "ওষুধ তুলনা করুন",
+    "medicinesSelected": "ওষুধ নির্বাচিত",
+    "noMedicines": "কোনো ওষুধ নির্বাচিত নয়",
+    "selectMedicines": "তুলনা করতে খোঁজা থেকে ওষুধ চয়ন করুন",
+    "medicine": "ওষুধ",
+    "dosage": "ডোজ",
+    "category": "বিভাগ",
+    "segment": "সেগমেন্ট",
+    "manufacturer": "নির্মাতা",
+    "uses": "ব্যবহার",
+    "sideEffects": "পার্শ্ব প্রতিক্রিয়া",
+    "share": "শেয়ার করুন",
+    "print": "প্রিন্ট করুন",
+    "download": "ডাউনলোড করুন"
+  },
+  "emptyState": {
+    "errorLoadingData": "ডেটা লোড করতে ত্রুটি",
+    "noData": "কোনো ডেটা উপলব্ধ নয়",
+    "somethingWentWrong": "কিছু ভুল হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।"
+  },
+  "notFound": {
+    "title": "পৃষ্ঠা পাওয়া যায়নি",
+    "description": "আপনি যে পৃষ্ঠাটি খুঁজছেন তা বিদ্যমান নয়।"
+  },
+  "analytics": {
+    "title": "বিশ্লেষণ ড্যাশবোর্ড"
+  },
+  "auth": {
+    "login": "লগইন",
+    "signup": "গান্না",
+    "logout": "লগআউট",
+    "email": "ইমেল",
+    "password": "পাসওয়ার্ড",
+    "forgotPassword": "পাসওয়ার্ড ভুলে গেছেন?",
+    "signupLink": "অ্যাকাউন্ট তৈরি করুন"
+  }
+}

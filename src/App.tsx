@@ -1,0 +1,134 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import AppLayout from './app/AppLayout';
+import routes from './app/routes';
+import Toast from './shared/Toast';
+import ErrorBoundary from './shared/ErrorBoundary';
+import InstallPrompt from './features/pwa/InstallPrompt';
+import OfflineIndicator from './features/pwa/OfflineIndicator';
+import FeedbackModal from './features/feedback/FeedbackModal';
+import UpdateNotificationBanner from './features/update-notification/UpdateNotificationBanner';
+import { healthCheckService } from './features/services/healthCheckService';
+import { errorLogger } from '@/features/services';
+
+const TOAST_DURATION = 2600;
+
+type AushadhiAIGlobal = {
+  openFeedback: () => void;
+  closeFeedback: () => void;
+  showToast: (message: string) => void;
+  getHealthStatus: () => ReturnType<typeof healthCheckService.getLastHealthCheck>;
+};
+
+/**
+ * Main App component
+ * Sets up routing structure with AppLayout wrapper
+ * AppLayout provides consistent header and layout for all routes
+ */
+const App: React.FC = () => {
+  const { i18n } = useTranslation();
+
+  const [toastMessage, setToastMessage] = useState('');
+  const [toastVisible, setToastVisible] = useState(false);
+  const [feedbackModalOpen, setFeedbackModalOpen] = useState(false);
+  const toastTimeoutRef = useRef<number | null>(null);
+
+  const clearToastTimeout = () => {
+    if (toastTimeoutRef.current) {
+      window.clearTimeout(toastTimeoutRef.current);
+      toastTimeoutRef.current = null;
+    }
+  };
+
+  const showToast = React.useCallback((message: string) => {
+    clearToastTimeout();
+    setToastMessage(message);
+    setToastVisible(true);
+
+    toastTimeoutRef.current = window.setTimeout(() => {
+      setToastVisible(false);
+      toastTimeoutRef.current = null;
+    }, TOAST_DURATION);
+  }, []);
+
+  const dismissToast = () => {
+    clearToastTimeout();
+    setToastVisible(false);
+  };
+
+  useEffect(() => {
+    const handleLanguageChanged = (lng: string) => {
+      const tForLang = i18n.getFixedT(lng);
+      const languageName = tForLang(
+        lng === 'en' ? 'header.languageEnglish' : 'header.languageHindi'
+      );
+      showToast(tForLang('header.languageChanged', { language: languageName }));
+    };
+
+    i18n.on('languageChanged', handleLanguageChanged);
+
+    // Initialize health check service
+    const unsubscribeHealthCheck = healthCheckService.onHealthCheckUpdate((result) => {
+      if (result.status !== 'healthy') {
+        errorLogger.logInfo(`Health check: ${result.status}`, {
+          metadata: {
+            status: result.status,
+            timestamp: result.timestamp,
+            details: result.details || {},
+          },
+        });
+      }
+    });
+
+    // Capture unhandled promise rejections
+    const handleUnhandledRejection = (event: PromiseRejectionEvent) => {
+      errorLogger.captureUnhandledRejection(event.reason);
+    };
+    window.addEventListener('unhandledrejection', handleUnhandledRejection);
+
+    // Allow feedback modal to be triggered from anywhere
+    const appWindow = window as Window & { __PHARMAINTEL__?: AushadhiAIGlobal };
+    appWindow.__PHARMAINTEL__ = {
+      openFeedback: () => setFeedbackModalOpen(true),
+      closeFeedback: () => setFeedbackModalOpen(false),
+      showToast,
+      getHealthStatus: () => healthCheckService.getLastHealthCheck(),
+    };
+
+    return () => {
+      i18n.off('languageChanged', handleLanguageChanged);
+      unsubscribeHealthCheck();
+      window.removeEventListener('unhandledrejection', handleUnhandledRejection);
+      clearToastTimeout();
+    };
+  }, [i18n, showToast]);
+
+  return (
+    <ErrorBoundary>
+      <>
+        <UpdateNotificationBanner />
+        <Router>
+          <Routes>
+            {/* All routes render within AppLayout for consistent header and layout */}
+            <Route element={<AppLayout />}>
+              {/* Map all routes from the centralized routes configuration */}
+              {routes.map((route) => (
+                <Route key={route.path} path={route.path} element={route.element} />
+              ))}
+            </Route>
+          </Routes>
+        </Router>
+        <Toast message={toastMessage} visible={toastVisible} onDismiss={dismissToast} />
+        <FeedbackModal
+          isOpen={feedbackModalOpen}
+          onClose={() => setFeedbackModalOpen(false)}
+        />
+        <InstallPrompt />
+        <OfflineIndicator />
+      </>
+    </ErrorBoundary>
+  );
+};
+
+export default App;

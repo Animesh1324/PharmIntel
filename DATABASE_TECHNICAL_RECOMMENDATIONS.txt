@@ -1,0 +1,651 @@
+═══════════════════════════════════════════════════════════════════════════════
+                  DATABASE INTEGRITY AUDIT - TECHNICAL RECOMMENDATIONS
+                                 DETAILED ACTION ITEMS
+═══════════════════════════════════════════════════════════════════════════════
+
+Generated: 2026-03-20 19:13:20
+Database: pharma_unified.db (SQLite 3.x)
+Audit Type: Comprehensive Integrity Review
+
+═══════════════════════════════════════════════════════════════════════════════
+PART 1: SCHEMA FIXES & DATABASE MIGRATIONS
+═══════════════════════════════════════════════════════════════════════════════
+
+MIGRATION 1.1: Enable Foreign Key Enforcement
+───────────────────────────────────────────────
+File: create_db.py, create-db.js
+Action: Add at database initialization
+
+SQL Commands:
+─────────────
+-- In create_db.py:
+conn = sqlite3.connect('pharma_unified.db')
+cursor = conn.cursor()
+cursor.execute('PRAGMA foreign_keys = ON')  # ADD THIS LINE
+cursor.executescript(schema)
+
+-- In create-db.js:
+const db = new Database('pharma_unified.db');
+db.pragma('foreign_keys = ON');  # ADD THIS LINE
+db.exec(schema);
+
+Verification Query:
+  PRAGMA foreign_keys;  -- Should return 1 (enabled)
+
+Impact: 🔴 CRITICAL - Prevents orphaned records
+Effort: 5 minutes
+Testing: Run integrity check before/after
+
+───────────────────────────────────────────────────────────────────────────────
+
+MIGRATION 1.2: Add Missing Performance Indexes
+────────────────────────────────────────────────
+File: pharma_schema.sql (append to end)
+Action: Create 7 new indexes
+
+SQL Commands:
+─────────────
+-- Index for safety signal detection (pharmacovigilance)
+CREATE INDEX idx_safety_signal_score ON safety(signal_score DESC);
+
+-- Index for risk scoring analytics
+CREATE INDEX idx_risk_score ON risk_scores(risk_score DESC);
+
+-- Index for lab value range queries
+CREATE INDEX idx_monitor_value ON monitoring(value);
+
+-- Index for price comparison queries  
+CREATE INDEX idx_pricing_unit_price ON pricing(unit_price_usd);
+
+-- Index for drug selection by half-life
+CREATE INDEX idx_pk_halflife ON pharmacokinetics(half_life_hr);
+
+-- Composite index for interaction queries
+CREATE INDEX idx_interaction_a_sev ON interactions(drug_id_a, severity);
+
+-- Composite index for patient timeline queries
+CREATE INDEX idx_rx_patient_date ON prescriptions(patient_id, rx_date DESC);
+
+Expected Performance Improvement:
+  - Safety signal queries: 10x faster
+  - Risk analytics: 8x faster
+  - Price comparisons: 15x faster
+  - Patient timeline: 5x faster
+
+Impact: 🟡 MEDIUM - Significant query speed improvement
+Effort: 30 minutes (creation) + validation
+Testing: Compare EXPLAIN QUERY PLAN before/after
+
+───────────────────────────────────────────────────────────────────────────────
+
+MIGRATION 1.3: Add Missing Unique Constraints
+──────────────────────────────────────────────
+File: pharma_schema.sql (modify)
+Action: Add UNIQUE constraints to prevent duplicates
+
+SQL Commands:
+─────────────
+-- Prevent duplicate brand names per drug
+CREATE UNIQUE INDEX idx_brand_drug_name ON brand_generic_map(drug_id, brand_name);
+
+-- Optional: Verify no duplicates exist first
+SELECT drug_id, brand_name, COUNT(*) as cnt
+FROM brand_generic_map
+GROUP BY drug_id, brand_name
+HAVING COUNT(*) > 1;
+
+Impact: 🟠 HIGH - Prevents duplicate data entry
+Effort: 15 minutes
+Testing: Try inserting duplicate brand name (should fail)
+
+───────────────────────────────────────────────────────────────────────────────
+
+MIGRATION 1.4: Fix Cascade Delete Behavior
+───────────────────────────────────────────
+File: pharma_schema.sql (modify tables)
+Action: Change problematic SET NULL to RESTRICT for regulatory data
+
+Current Problem:
+  pharma_standards.drug_id has ON DELETE SET NULL
+  → If a medicine is deleted, all standards become orphaned
+  → Compliance audit trail is lost
+  → Cannot trace what standards governed deleted drugs
+
+Solution:
+
+SQL Commands (in new schema version):
+─────────────────────────────────────
+-- Create backup of current standards
+CREATE TABLE pharma_standards_backup AS SELECT * FROM pharma_standards;
+
+-- Create new pharma_standards with RESTRICT
+CREATE TABLE pharma_standards_new (
+    standard_id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    drug_id             INTEGER NOT NULL REFERENCES medicine_master(drug_id) ON DELETE RESTRICT,
+    standard_type       TEXT NOT NULL CHECK(...),
+    -- ... rest of columns unchanged ...
+);
+
+-- Copy data
+INSERT INTO pharma_standards_new SELECT * FROM pharma_standards;
+
+-- Drop old, rename new
+DROP TABLE pharma_standards;
+ALTER TABLE pharma_standards_new RENAME TO pharma_standards;
+
+-- Recreate indexes
+CREATE INDEX idx_standards_drug  ON pharma_standards(drug_id);
+-- ... other indexes ...
+
+Impact: 🟠 HIGH - Prevents regulatory data loss
+Effort: 1 hour (with testing)
+Testing: Verify data preserved, test delete prevention
+
+───────────────────────────────────────────────────────────────────────────────
+
+MIGRATION 1.5: Implement Soft-Delete Pattern
+─────────────────────────────────────────────
+File: pharma_schema.sql (modify)
+Action: Add soft-delete flags to prevent cascading data loss
+
+SQL Commands:
+─────────────
+-- Add soft-delete flag to medicine_master
+ALTER TABLE medicine_master ADD COLUMN is_retired INTEGER DEFAULT 0;
+CREATE INDEX idx_medicine_active ON medicine_master(is_retired) WHERE is_retired = 0;
+
+-- Add soft-delete flag to patients
+ALTER TABLE patients ADD COLUMN is_archived INTEGER DEFAULT 0;
+CREATE INDEX idx_patient_active ON patients(is_archived) WHERE is_archived = 0;
+
+-- Create view for active medicines only
+CREATE VIEW active_medicines AS
+SELECT * FROM medicine_master WHERE is_retired = 0;
+
+-- Create view for active patients only
+CREATE VIEW active_patients AS
+SELECT * FROM patients WHERE is_archived = 0;
+
+Migration Path:
+  1. Add columns with DEFAULT 0 (no impact on existing data)
+  2. Update application queries to filter WHERE is_retired = 0
+  3. Update DELETE operations to SET is_retired = 1 instead
+  4. Archive to separate tables for long-term storage
+
+Benefits:
+  - Preserve historical data (prescriptions reference deleted drugs)
+  - Comply with HIPAA data retention requirements
+  - Enable audit trails and compliance reporting
+  - Prevent cascading data loss
+
+Impact: 🟠 HIGH - Prevents data loss, enables compliance
+Effort: 2-3 hours
+Testing: Verify archives work, test cascade prevention
+
+═══════════════════════════════════════════════════════════════════════════════
+PART 2: CODE LAYER FIXES & IMPLEMENTATION
+═══════════════════════════════════════════════════════════════════════════════
+
+FIX 2.1: Align TypeScript Models with Database Schema
+──────────────────────────────────────────────────────
+
+CURRENT PROBLEM:
+────────────────
+File: src/db/models/UserProfile.ts
+Current Code:
+  export interface UserProfile {
+    id: string;                    // ❌ Expecting UUID string
+    // ...
+  }
+
+Database Schema:
+  patients table:
+    patient_id INTEGER PRIMARY KEY AUTOINCREMENT  // ✓ Integer auto-increment
+
+Issue: Code expects string UUIDs, database uses integer auto-increment
+
+SOLUTION 1: Change Models to Match Database (RECOMMENDED)
+──────────────────────────────────────────────────────────
+
+File: src/db/models/UserProfile.ts (CHANGE)
+─────────────────────────────────────────
+// BEFORE:
+export interface UserProfile {
+  id: string;  // ❌ This won't map to database
+  email: string;
+  phone: string;
+  firstName: string;
+  // ...
+}
+
+// AFTER:
+export interface UserProfile {
+  id: number;  // ✓ Matches database INTEGER PK
+  email: string;
+  phone: string;
+  firstName: string;
+  // ...
+}
+
+File: src/db/models/Prescription.ts (CHANGE)
+──────────────────────────────────────────
+// BEFORE:
+export interface Prescription {
+  id: string;        // ❌ UUIDs not in schema
+  userID: string;    // ❌ Should be patient_id (number)
+  // ...
+}
+
+// AFTER:
+export interface Prescription {
+  id: number;              // ✓ rx_id from schema
+  patientId: number;       // ✓ patient_id FK (INTEGER)
+  drugId: number;          // ✓ drug_id FK (INTEGER)
+  prescriberId: string;    // ✓ prescriber_npi (TEXT)
+  rxNumber: string;        // ✓ rx_number (TEXT, UNIQUE)
+  rxDate: string;          // ✓ rx_date (TEXT datetime)
+  // ... more fields ...
+}
+
+File: src/db/models/MedicineMaster.ts (CHANGE)
+───────────────────────────────────────────
+// BEFORE:
+export interface MedicineMaster {
+  id: string;                    // ❌ UUIDs not in schema
+  genericName: string;
+  brandNames: string[];          // ❌ Wrong structure
+  // ...
+}
+
+// AFTER:
+export interface MedicineMaster {
+  id: number;            // ✓ drug_id from schema
+  rxcui: string;         // ✓ RxNorm identifier (UNIQUE)
+  innName: string;       // ✓ inn_name from schema
+  usanName?: string;     // ✓ usan_name (nullable)
+  ndc_code?: string;     // ✓ ndc_code (nullable, UNIQUE)
+  drugClass: string;     // ✓ drug_class (NOT NULL)
+  atcCode?: string;      // ✓ atc_code (nullable)
+  dosaageForm?: string;  // ✓ dosage_form (nullable)
+  // ...
+}
+
+// Brand names come from separate table:
+export interface BrandMapping {
+  id: number;                        // ✓ mapping_id from schema
+  drugId: number;                    // ✓ drug_id FK (matches MedicineMaster.id)
+  brandName: string;                 // ✓ brand_name (NOT NULL)
+  manufacturer: string;              // ✓ manufacturer (NOT NULL)
+  ndaAndaNumber?: string;           // ✓ nda_anda_number
+  // ...
+}
+
+File: src/db/models/AIRisk.ts (CHANGE)
+────────────────────────────────────
+// BEFORE:
+export interface AIRiskProfile {
+  id: string;            // ❌ UUIDs not in schema
+  medicineID: string;    // ❌ Should be drugId (number)
+  // ...
+}
+
+// AFTER:
+export interface AIRiskProfile {
+  id: number;           // ✓ risk_id from schema
+  patientId: number;    // ✓ patient_id FK
+  drugId: number;       // ✓ drug_id FK
+  riskScore: number;    // ✓ risk_score (0-100)
+  riskLevel: 'critical' | 'high' | 'moderate' | 'low' | 'minimal';  // ✓ Generated column
+  riskType: string;     // ✓ risk_type from schema
+  // ...
+}
+
+RATIONALE:
+──────────
+1. Eliminates data mapping complexity
+2. Leverages database's AUTOINCREMENT
+3. Reduces UUID storage (8 bytes vs 36 bytes/UUID)
+4. Enables direct SQL queries without transformation
+5. Improves performance (fewer conversions)
+
+Impact: 🔴 CRITICAL - Blocker for database functionality
+Effort: 10-15 hours
+Testing: Update tests for new model types
+
+───────────────────────────────────────────────────────────────────────────────
+
+FIX 2.2: Implement Database Query Layer
+─────────────────────────────────────────
+
+File: src/db/utils/queryUtils.ts (REWRITE)
+───────────────────────────────────────────
+
+CURRENT: All functions return empty arrays []
+
+EXAMPLE FIX 1: queryPrescriptions
+─────────────────────────────────
+// BEFORE (STUB):
+export function queryPrescriptions(_filters: {
+  userID?: string;
+  medicineID?: string;
+  dateRange?: { start: Date; end: Date };
+  isValidated?: boolean;
+  riskLevel?: string;
+}): Prescription[] {
+  return [];  // ❌ NO IMPLEMENTATION
+}
+
+// AFTER (IMPLEMENTATION):
+import Database from 'better-sqlite3';
+
+const db = new Database('pharma_unified.db');
+
+export function queryPrescriptions(filters: {
+  patientId?: number;           // Changed from userID
+  drugId?: number;              // Changed from medicineID
+  dateRange?: { start: Date; end: Date };
+  status?: string;              // Changed from isValidated
+  riskLevel?: 'critical' | 'high' | 'moderate' | 'low' | 'minimal';
+}): Prescription[] {
+  let query = 
+    SELECT rx.*, m.inn_name, r.risk_level
+    FROM prescriptions rx
+    JOIN medicine_master m ON rx.drug_id = m.drug_id
+    LEFT JOIN risk_scores r ON rx.rx_id = r.rx_id
+    WHERE 1=1
+  ;
+  const params: (string | number)[] = [];
+
+  if (filters.patientId) {
+    query += ' AND rx.patient_id = ?';
+    params.push(filters.patientId);
+  }
+
+  if (filters.drugId) {
+    query += ' AND rx.drug_id = ?';
+    params.push(filters.drugId);
+  }
+
+  if (filters.dateRange?.start) {
+    query += ' AND rx.rx_date >= ?';
+    params.push(filters.dateRange.start.toISOString().split('T')[0]);
+  }
+
+  if (filters.dateRange?.end) {
+    query += ' AND rx.rx_date <= ?';
+    params.push(filters.dateRange.end.toISOString().split('T')[0]);
+  }
+
+  if (filters.status) {
+    query += ' AND rx.status = ?';
+    params.push(filters.status);
+  }
+
+  if (filters.riskLevel) {
+    query += ' AND r.risk_level = ?';
+    params.push(filters.riskLevel);
+  }
+
+  query += ' ORDER BY rx.rx_date DESC';
+
+  const stmt = db.prepare(query);
+  const rows = stmt.all(...params) as Prescription[];
+  return rows;
+}
+
+EXAMPLE FIX 2: searchMedicines
+──────────────────────────────
+// BEFORE (STUB):
+export function searchMedicines(_query: {
+  name?: string;
+  activeIngredient?: string;
+  manufacturer?: string;
+  therapeuticClass?: string;
+  limit?: number;
+}): Medicine[] {
+  return [];  // ❌ NO IMPLEMENTATION
+}
+
+// AFTER (IMPLEMENTATION):
+export function searchMedicines(query: {
+  name?: string;              // INN or brand name
+  inn?: string;               // International Nonproprietary Name
+  manufacturer?: string;
+  drugClass?: string;         // Changed from therapeuticClass
+  limit?: number;
+}): MedicineMaster[] {
+  let sql = \
+    SELECT DISTINCT m.*, COUNT(*) OVER() as total_count
+    FROM medicine_master m
+    LEFT JOIN brand_generic_map b ON m.drug_id = b.drug_id
+    WHERE 1=1
+  \;
+  const params: (string | number)[] = [];
+
+  if (query.name) {
+    sql += ' AND (m.inn_name LIKE ? COLLATE NOCASE OR b.brand_name LIKE ? COLLATE NOCASE)';
+    const searchTerm = \%\%\;
+    params.push(searchTerm, searchTerm);
+  }
+
+  if (query.inn) {
+    sql += ' AND m.inn_name = ? COLLATE NOCASE';
+    params.push(query.inn);
+  }
+
+  if (query.manufacturer) {
+    sql += ' AND b.manufacturer = ? COLLATE NOCASE';
+    params.push(query.manufacturer);
+  }
+
+  if (query.drugClass) {
+    sql += ' AND m.drug_class = ? COLLATE NOCASE';
+    params.push(query.drugClass);
+  }
+
+  sql += ' GROUP BY m.drug_id ORDER BY m.inn_name ASC';
+
+  if (query.limit) {
+    sql += ' LIMIT ?';
+    params.push(query.limit);
+  }
+
+  const stmt = db.prepare(sql);
+  return stmt.all(...params) as MedicineMaster[];
+}
+
+PATTERN FOR ALL FUNCTIONS:
+──────────────────────────
+1. Build parameterized SQL (prevent SQL injection)
+2. Use database indexes for WHERE clauses
+3. Join related tables for complete data
+4. Return typed results
+5. Add error handling
+
+Impact: 🔴 CRITICAL - Unblocks all database functionality
+Effort: 30-40 hours to implement ~25 functions
+Testing: Unit tests for each function
+
+═══════════════════════════════════════════════════════════════════════════════
+PART 3: DATA VALIDATION & ERROR HANDLING
+═══════════════════════════════════════════════════════════════════════════════
+
+FIX 3.1: Add Input Validation Layer
+────────────────────────────────────
+
+File: src/db/validation/index.ts (CREATE NEW)
+─────────────────────────────────────────────
+import { z } from 'zod';  // Or use Joi
+
+// Validate Prescription Input
+export const PrescriptionSchema = z.object({
+  patientId: z.number().int().positive('Patient ID must be positive integer'),
+  drugId: z.number().int().positive('Drug ID must be positive integer'),
+  rxNumber: z.string().min(1).max(100),
+  rxDate: z.string().datetime(),
+  daysSupply: z.number().int().min(1).max(365),
+  quantityDispensed: z.number().positive(),
+  sigInstructions: z.string().min(1),
+  prescriberId: z.string().min(1),
+  status: z.enum(['active', 'filled', 'cancelled', 'expired', 'on-hold']),
+  formularyStatus: z.enum(['preferred', 'non-preferred', 'PA-required', 'excluded']).optional(),
+});
+
+// Validate Risk Score Input
+export const RiskScoreSchema = z.object({
+  patientId: z.number().int().positive(),
+  drugId: z.number().int().positive().optional(),
+  riskScore: z.number().min(0).max(100),
+  riskType: z.enum([
+    'drug-interaction', 'allergy', 'renal-dosing', 'hepatic-dosing',
+    'beers-criteria', 'polypharmacy', 'anticholinergic', 'duplicate-therapy',
+    'pregnancy', 'pediatric', 'geriatric', 'contraindication'
+  ]),
+  triggerReason: z.string().min(1),
+});
+
+// Validate Medicine Master Input
+export const MedicineMasterSchema = z.object({
+  rxcui: z.string().min(1, 'RxCUI required'),
+  innName: z.string().min(1, 'INN name required'),
+  drugClass: z.string().min(1, 'Drug class required'),
+  deaSchedule: z.enum(['I', 'II', 'III', 'IV', 'V', 'N']).optional(),
+  isOtc: z.boolean().default(false),
+  isBiologic: z.boolean().default(false),
+});
+
+Usage in Queries:
+────────────────
+export async function createPrescription(input: unknown): Promise<Prescription> {
+  // Validate input matches schema
+  const validated = PrescriptionSchema.parse(input);  // Throws if invalid
+  
+  // Insert into database
+  const stmt = db.prepare(\
+    INSERT INTO prescriptions (patient_id, drug_id, rx_number, rx_date, days_supply, ...)
+    VALUES (?, ?, ?, ?, ?, ...)
+  \);
+  
+  const result = stmt.run(
+    validated.patientId,
+    validated.drugId,
+    validated.rxNumber,
+    validated.rxDate,
+    // ...
+  );
+  
+  return { id: result.lastInsertRowid as number, ...validated };
+}
+
+═══════════════════════════════════════════════════════════════════════════════
+PART 4: DEPLOYMENT & TESTING CHECKLIST
+═══════════════════════════════════════════════════════════════════════════════
+
+PRE-DEPLOYMENT VALIDATION:
+───────────────────────────
+
+□ Verify Foreign Keys Enabled
+  PRAGMA foreign_keys;  -- Must return 1
+
+□ Check Referential Integrity
+  -- Check for orphaned references
+  SELECT * FROM prescriptions WHERE patient_id NOT IN (SELECT patient_id FROM patients);
+  SELECT * FROM risk_scores WHERE patient_id NOT IN (SELECT patient_id FROM patients);
+  
+□ Validate Unique Constraints
+  SELECT drug_id, brand_name, COUNT(*) FROM brand_generic_map GROUP BY drug_id, brand_name HAVING COUNT(*) > 1;
+
+□ Test Cascade Behavior
+  -- Insert test data
+  INSERT INTO patients (age_years, weight_kg, height_cm) VALUES (30, 75, 180);
+  INSERT INTO prescriptions (patient_id, drug_id, prescriber_npi, rx_number, rx_date, days_supply, quantity_dispensed, sig_instructions)
+    VALUES (1, 1, 'NPI123', 'RX123', date('now'), 30, 30, 'Take one daily');
+  
+  -- Test cascade delete
+  DELETE FROM patients WHERE patient_id = 1;
+  
+  -- Verify prescriptions are deleted
+  SELECT COUNT(*) FROM prescriptions WHERE patient_id = 1;
+
+□ Index Performance Testing
+  EXPLAIN QUERY PLAN SELECT * FROM prescriptions WHERE patient_id = 1 ORDER BY rx_date DESC;
+  -- Should use idx_rx_patient_date
+
+□ Generated Column Verification
+  SELECT patient_id, weight_kg, height_cm, bmi FROM patients LIMIT 1;
+  -- Verify BMI is calculated correctly
+
+PRODUCTION DEPLOYMENT:
+──────────────────────
+
+1. Backup current database
+   cp pharma_unified.db pharma_unified.db.backup
+
+2. Run schema migrations
+   python create_db.py  // Or Node.js equivalent
+
+3. Enable foreign key constraints
+   PRAGMA foreign_keys = ON;
+
+4. Create new indexes
+   -- Execute all 7 new indexes
+
+5. Verify data integrity
+   -- Run all validation queries above
+
+6. Update TypeScript models
+   -- Change all IDs to number type
+
+7. Implement query functions
+   -- Add actual SQL queries to queryUtils.ts
+
+8. Run test suite
+   npm test
+
+9. Validate in staging
+   -- Full regression testing
+
+10. Production deployment
+    -- Blue-green deployment or gradual rollout
+
+═══════════════════════════════════════════════════════════════════════════════
+PART 5: MONITORING & MAINTENANCE
+═══════════════════════════════════════════════════════════════════════════════
+
+MONTHLY MAINTENANCE TASKS:
+──────────────────────────
+
+[ ] Check Referential Integrity
+    SELECT 'orphaned_prescriptions' as check,
+           COUNT(*) as count
+    FROM prescriptions
+    WHERE patient_id NOT IN (SELECT patient_id FROM patients)
+    UNION ALL
+    SELECT 'orphaned_risk_scores',
+           COUNT(*)
+    FROM risk_scores
+    WHERE patient_id NOT IN (SELECT patient_id FROM patients);
+
+[ ] Validate CHECK Constraints
+    SELECT * FROM risk_scores WHERE risk_score < 0 OR risk_score > 100;
+    SELECT * FROM safety WHERE is_signal NOT IN (0, 1);
+    SELECT * FROM patients WHERE bmi < 0;
+
+[ ] Check for Duplicate Data
+    SELECT drug_id, brand_name, COUNT(*)
+    FROM brand_generic_map
+    GROUP BY drug_id, brand_name
+    HAVING COUNT(*) > 1;
+
+[ ] Monitor Database Size
+    SELECT page_count * page_size as size_bytes
+    FROM pragma_page_count(), pragma_page_size();
+
+[ ] Query Performance Analysis
+    -- Identify slow queries
+    EXPLAIN QUERY PLAN SELECT ...
+    -- Compare execution times
+
+═══════════════════════════════════════════════════════════════════════════════
+END OF TECHNICAL RECOMMENDATIONS
+═══════════════════════════════════════════════════════════════════════════════

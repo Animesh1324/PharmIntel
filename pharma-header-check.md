@@ -1,0 +1,26 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - banner [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e6]: PharmaIntel
+        - generic [ref=e7]:
+          - generic [ref=e8]: "Language:"
+          - combobox "Language:" [ref=e9]:
+            - option "English" [selected]
+            - option "Hindi"
+      - navigation "Primary" [ref=e10]:
+        - list [ref=e11]:
+          - listitem [ref=e12]:
+            - link "Home Page" [ref=e13] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e14]:
+            - link "Medicines Page" [ref=e15] [cursor=pointer]:
+              - /url: /medicines
+          - listitem [ref=e16]:
+            - link "analytics.title" [ref=e17] [cursor=pointer]:
+              - /url: /analytics
+    - main [ref=e18]:
+      - generic [ref=e20]:
+        - heading "Home Page" [level=2] [ref=e22]
+        - paragraph [ref=e23]: Welcome to PharmaIntel
+  - status

@@ -1,0 +1,16 @@
+{
+  "welcome_message": "AushadhiAI ত স্বাগতম",
+  "button_login": "লগইন কৰক",
+  "button_logout": "লগআউট কৰক",
+  "header": {"title": "AushadhiAI", "languageLabel": "ভাষা", "languageChanged": "ভাষা {{language}} লৈ সলনি কৰা হল", "openMenu": "মেনু খোলক", "closeMenu": "মেনু বন্ধ কৰক"},
+  "home": {"title": "হোম পৃষ্ঠা"},
+  "medicines": {"title": "ওষুধ পৃষ্ঠা"},
+  "analytics": {"title": "বিশ্লেষণ"},
+  "medicineSearch": {"title": "ওষুধ সন্ধান", "placeholder": "ওষুধৰ নাম সন্ধান কৰক (যথা: প্যারাসেটামল, ইবুপ্রোফেন)...", "button": "সন্ধান", "sortBy": "দ্বাৰা বাছি লওক", "sortByName": "নাম", "prevButton": "আগৰ", "nextButton": "পৰবৰ্তী", "empty": {"startTyping": "ওষুধ সন্ধান কৰিবলে ওষুধৰ নাম টাইপ কৰক...", "noResults": "\"{{query}}\" ৰ বাবে ওষুধ পোৱা নগল।"}, "pagination": "পৃষ্ঠা {{page}} {{totalPages}} — {{total}} ফলাফল"},
+  "aiRecommendations": {"title": "AI ওষুধ পৰামৰ্শ", "symptomsLabel": "আপোনাৰ লক্ষ্মণ বৰ্ণনা কৰক", "recommendedMedicines": "পৰামৰ্শকৃত ওষুধ", "dosage": "ডোজ", "category": "শ্রেণী", "uses": "ব্যবহাৰ", "sideEffects": "পার্শ্ব প্রতিক্রিয়া"},
+  "chatAssistant": {"title": "ভার্চুয়াল স্বাস্থ্য সহায়ক", "inputPlaceholder": "ওষুধ আৰু স্বাস্থ্য সম্পর্কে মোক প্ৰশ্ন কৰক...", "sendButton": "পঠাওক", "initialGreeting": "গুণমান! মই AushadhiAI সহায়ক।"},
+  "comparison": {"title": "ওষুধ সংস্কৃত কৰক", "medicinesSelected": "ওষুধ নির্বাচিত", "share": "ভাগ কৰক", "print": "প্রিন্ট করুন", "download": "ডাউনলোড করুন"},
+  "emptyState": {"errorLoadingData": "ডেটা লোড কৰত ত্রুটি", "noData": "ডেটা উপলব্ধ নহয়"},
+  "notFound": {"title": "পৃষ্ঠা পোৱা নগল"},
+  "auth": {"login": "লগইন", "signup": "साइन अप", "logout": "লগআউট", "email": "ইমেইল", "password": "পাসওয়ার্ড"}
+}

@@ -1,0 +1,16 @@
+{
+  "welcome_message": "AushadhiAI میں خوش آمدید",
+  "button_login": "داخل ہوں",
+  "button_logout": "باہر نکلیں",
+  "header": {"title": "AushadhiAI", "languageLabel": "زبان", "languageChanged": "زبان {{language}} میں تبدیل کر دی گئی", "openMenu": "مینو کھولیں", "closeMenu": "مینو بند کریں"},
+  "home": {"title": "ہوم پیج"},
+  "medicines": {"title": "ادویات صفحہ"},
+  "analytics": {"title": "تجزیہ"},
+  "medicineSearch": {"title": "ادویات کی تلاش", "placeholder": "دوا کا نام تلاش کریں (مثال: پergy rasetamol, ibuprofen)...", "button": "تلاش", "sortBy": "اعتبار سے ترتیب دیں", "sortByName": "نام", "prevButton": "پچھلا", "nextButton": "اگلا", "empty": {"startTyping": "دوا تلاش کرنے کے لیے دوا کا نام درج کریں...", "noResults": "\"{{query}}\" کے لیے دوا نہیں ملی۔"}, "pagination": "صفحہ {{page}} میں {{totalPages}} — {{total}} نتائج"},
+  "aiRecommendations": {"title": "AI دوا کی تجاویز", "symptomsLabel": "اپنی علامات کی تفصیل دیں", "recommendedMedicines": "سفارش کی گئی ادویات", "dosage": "خوراک", "category": "سائٹ", "uses": "استعمال", "sideEffects": "ضمنی اثرات"},
+  "chatAssistant": {"title": "ورچوئل صحت معاون", "inputPlaceholder": "ادویات اور صحت کے بارے میں مجھ سے کچھ بھی پوچھیں...", "sendButton": "بھیجیں", "initialGreeting": "السلام علیکم! میں AushadhiAI معاون ہوں۔"},
+  "comparison": {"title": "ادویات کا موازنہ کریں", "medicinesSelected": "ادویات منتخب کی گئی", "share": "شیئر کریں", "print": "پرنٹ کریں", "download": "ڈاؤن لوڈ کریں"},
+  "emptyState": {"errorLoadingData": "ڈیٹا لوڈ کرنے میں خرابی", "noData": "کوئی ڈیٹا دستیاب نہیں ہے"},
+  "notFound": {"title": "صفحہ نہیں ملا"},
+  "auth": {"login": "داخل ہوں", "signup": "رجسٹر کریں", "logout": "باہر نکلیں", "email": "ای میل", "password": "پاس ورڈ"}
+}

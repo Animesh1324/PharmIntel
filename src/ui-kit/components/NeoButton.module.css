@@ -1,0 +1,116 @@
+.root {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-space-3);
+  min-height: 48px;
+  padding: 0 var(--ui-space-6);
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius-pill);
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-text-body-md);
+  font-weight: var(--ui-font-weight-semibold);
+  letter-spacing: var(--ui-letter-spacing-base);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform var(--ui-duration-base) var(--ui-ease-swift),
+    box-shadow var(--ui-duration-base) var(--ui-ease-standard),
+    background-color var(--ui-duration-base) var(--ui-ease-standard),
+    border-color var(--ui-duration-base) var(--ui-ease-standard),
+    color var(--ui-duration-base) var(--ui-ease-standard),
+    opacity var(--ui-duration-fast) var(--ui-ease-standard);
+}
+
+.root:hover {
+  transform: translateY(-1px);
+}
+
+.root:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.root:focus-visible {
+  outline: none;
+  box-shadow: var(--ui-focus-ring), var(--ui-shadow-md);
+}
+
+.primary {
+  background: var(--ui-gradient-blue-mint);
+  color: var(--ui-color-white);
+  box-shadow: 0 18px 28px rgb(37 147 255 / 22%);
+}
+
+.primary:hover {
+  box-shadow: 0 22px 34px rgb(37 147 255 / 28%);
+}
+
+.secondary {
+  background: var(--ui-surface-frosted);
+  color: var(--ui-color-text-primary);
+  border-color: var(--ui-surface-border);
+  box-shadow: var(--ui-shadow-neo-sm);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--ui-color-blue-600);
+  border-color: var(--ui-surface-border);
+  box-shadow: none;
+}
+
+.danger {
+  background: var(--ui-gradient-danger);
+  color: var(--ui-color-white);
+  box-shadow: 0 18px 28px rgb(223 91 103 / 22%);
+}
+
+.sm {
+  min-height: 40px;
+  padding: 0 var(--ui-space-4);
+  font-size: var(--ui-text-body-sm);
+}
+
+.md {
+  min-height: 48px;
+}
+
+.lg {
+  min-height: 56px;
+  padding: 0 var(--ui-space-7);
+  font-size: var(--ui-text-body-lg);
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.disabled,
+.root:disabled {
+  opacity: 0.56;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.content {
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgb(255 255 255 / 28%);
+  border-top-color: currentcolor;
+  border-radius: 50%;
+  animation: neo-spin 800ms linear infinite;
+}
+
+@keyframes neo-spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}

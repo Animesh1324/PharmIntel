@@ -1,0 +1,327 @@
+/* ============================================
+   AushadhiAI Premium UI Kit
+   1. Color System
+   2. Typography System
+   3. Spacing Scale
+   4. Shadows and Elevation
+   5. Surfaces
+   6. Gradient Tokens
+   7. Animation Presets
+   9. Global Theme Structure
+   ============================================ */
+
+:root {
+  color-scheme: light;
+
+  /* 1. Color System */
+  --ui-color-blue-50: #f2f8ff;
+  --ui-color-blue-100: #dcecff;
+  --ui-color-blue-200: #b8dbff;
+  --ui-color-blue-300: #8ac6ff;
+  --ui-color-blue-400: #5eafff;
+  --ui-color-blue-500: #2f93ff;
+  --ui-color-blue-600: #0f79e6;
+  --ui-color-blue-700: #005fc0;
+  --ui-color-blue-800: #0a467f;
+  --ui-color-mint-100: #dbf6f0;
+  --ui-color-mint-200: #b8efe2;
+  --ui-color-mint-300: #8ce2d1;
+  --ui-color-mint-400: #59d0ba;
+  --ui-color-mint-500: #24b99f;
+  --ui-color-navy-900: #0e1b2a;
+  --ui-color-white: #fff;
+  --ui-color-black: #09131d;
+  --ui-color-text-primary: #112033;
+  --ui-color-text-secondary: #597088;
+  --ui-color-text-tertiary: #7a90a7;
+  --ui-color-text-inverse: #f2f8ff;
+  --ui-color-success: #1d9b72;
+  --ui-color-warning: #f0a640;
+  --ui-color-danger: #df5b67;
+  --ui-color-info: #4f8ff7;
+  --ui-color-indicator-trust: #0e78d6;
+  --ui-color-indicator-accent: #2bb7a5;
+  --ui-color-indicator-neutral: #7d95ad;
+  --ui-color-outline-strong: rgb(15 54 106 / 24%);
+
+  /* 2. Typography System */
+  --ui-font-sans: 'SF Pro Display', 'SF Pro Text', 'Inter', -apple-system, blinkmacsystemfont, 'Segoe UI', sans-serif;
+  --ui-font-mono: 'SF Mono', 'Fira Code', consolas, monospace;
+  --ui-font-weight-regular: 400;
+  --ui-font-weight-medium: 500;
+  --ui-font-weight-semibold: 600;
+  --ui-font-weight-bold: 700;
+  --ui-letter-spacing-tight: -0.035em;
+  --ui-letter-spacing-base: -0.012em;
+  --ui-line-height-tight: 1.04;
+  --ui-line-height-base: 1.6;
+  --ui-text-display-1: clamp(3rem, 6vw, 5.25rem);
+  --ui-text-display-2: clamp(2.6rem, 4.8vw, 4rem);
+  --ui-text-headline-1: clamp(2rem, 3vw, 3rem);
+  --ui-text-headline-2: clamp(1.6rem, 2.2vw, 2.2rem);
+  --ui-text-title-lg: 1.25rem;
+  --ui-text-title-md: 1.05rem;
+  --ui-text-body-lg: 1rem;
+  --ui-text-body-md: 0.9375rem;
+  --ui-text-body-sm: 0.8125rem;
+  --ui-text-caption: 0.75rem;
+
+  /* 3. Spacing Scale: 4pt rhythm */
+  --ui-space-1: 4px;
+  --ui-space-2: 8px;
+  --ui-space-3: 12px;
+  --ui-space-4: 16px;
+  --ui-space-5: 20px;
+  --ui-space-6: 24px;
+  --ui-space-7: 28px;
+  --ui-space-8: 32px;
+  --ui-space-9: 36px;
+  --ui-space-10: 40px;
+  --ui-space-11: 44px;
+  --ui-space-12: 48px;
+  --ui-space-14: 56px;
+  --ui-space-16: 64px;
+  --ui-space-18: 72px;
+  --ui-space-20: 80px;
+
+  /* Geometry */
+  --ui-radius-xs: 12px;
+  --ui-radius-sm: 16px;
+  --ui-radius-md: 20px;
+  --ui-radius-lg: 28px;
+  --ui-radius-xl: 36px;
+  --ui-radius-pill: 999px;
+
+  /* 4. Shadows and Elevation */
+  --ui-shadow-none: none;
+  --ui-shadow-xs: 0 2px 8px rgb(11 31 59 / 6%);
+  --ui-shadow-sm: 0 10px 26px rgb(20 54 98 / 9%);
+  --ui-shadow-md: 0 18px 40px rgb(18 52 95 / 12%);
+  --ui-shadow-lg: 0 28px 64px rgb(18 48 90 / 16%);
+  --ui-shadow-xl: 0 40px 84px rgb(14 39 76 / 20%);
+  --ui-shadow-neo-sm: 10px 10px 20px rgb(210 223 236 / 48%), -10px -10px 20px rgb(255 255 255 / 92%);
+  --ui-shadow-neo-md: 16px 16px 34px rgb(203 216 230 / 52%), -16px -16px 34px rgb(255 255 255 / 94%);
+  --ui-shadow-inset: inset 0 1px 0 rgb(255 255 255 / 76%), inset 0 -1px 0 rgb(152 180 208 / 12%);
+  --ui-shadow-surface: var(--ui-shadow-md), var(--ui-shadow-inset);
+  --ui-shadow-floating: var(--ui-shadow-xl), var(--ui-shadow-inset);
+
+  /* 5. Surfaces */
+  --ui-layer-background: radial-gradient(circle at top left, rgb(157 218 255 / 22%), transparent 30%),
+    radial-gradient(circle at bottom right, rgb(89 208 186 / 14%), transparent 28%),
+    linear-gradient(180deg, #f7fbff 0%, #eef5fb 100%);
+  --ui-surface-background: #f4f8fc;
+  --ui-surface-panel: rgb(255 255 255 / 74%);
+  --ui-surface-panel-strong: rgb(255 255 255 / 88%);
+  --ui-surface-floating: linear-gradient(180deg, rgb(255 255 255 / 90%), rgb(243 249 253 / 76%));
+  --ui-surface-frosted: linear-gradient(180deg, rgb(255 255 255 / 78%), rgb(255 255 255 / 60%));
+  --ui-surface-neomorphic: linear-gradient(180deg, rgb(255 255 255 / 96%), rgb(238 245 252 / 94%));
+  --ui-surface-border: rgb(126 162 198 / 18%);
+  --ui-surface-border-strong: rgb(95 138 184 / 26%);
+  --ui-surface-divider: rgb(126 162 198 / 12%);
+  --ui-surface-glow: rgb(117 199 255 / 18%);
+  --ui-blur-surface: 20px;
+  --ui-blur-floating: 28px;
+
+  /* 6. Gradient Tokens */
+  --ui-gradient-blue-mint: linear-gradient(135deg, #6cc8ff 0%, #40a7ff 46%, #5ad2bc 100%);
+  --ui-gradient-soft-glow: radial-gradient(circle at top, rgb(255 255 255 / 86%), transparent 36%),
+    linear-gradient(180deg, rgb(247 251 255 / 96%), rgb(236 245 252 / 92%));
+  --ui-gradient-dark-mode: linear-gradient(180deg, #0d1724 0%, #102133 48%, #0e2730 100%);
+  --ui-gradient-panel: linear-gradient(180deg, rgb(255 255 255 / 88%), rgb(242 248 253 / 78%));
+  --ui-gradient-accent-glow: radial-gradient(circle at center, rgb(93 177 255 / 26%), transparent 64%);
+  --ui-gradient-success: linear-gradient(135deg, #5fdab8 0%, #2bb7a5 100%);
+  --ui-gradient-danger: linear-gradient(135deg, #f59ba2 0%, #df5b67 100%);
+
+  /* 7. Animation Presets */
+  --ui-duration-instant: 120ms;
+  --ui-duration-fast: 180ms;
+  --ui-duration-base: 240ms;
+  --ui-duration-slow: 360ms;
+  --ui-duration-float: 520ms;
+  --ui-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ui-ease-emphasized: cubic-bezier(0.22, 1, 0.36, 1);
+  --ui-ease-swift: cubic-bezier(0.32, 0.72, 0, 1);
+  --ui-focus-ring: 0 0 0 4px rgb(47 147 255 / 18%);
+
+  /* 9. Global Theme Structure */
+  --ui-depth-background: 0;
+  --ui-depth-surface: 1;
+  --ui-depth-floating: 2;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --ui-color-text-primary: #eef7ff;
+  --ui-color-text-secondary: #bfd0e2;
+  --ui-color-text-tertiary: #8ea5bb;
+  --ui-color-text-inverse: #0d1724;
+  --ui-color-outline-strong: rgb(155 196 241 / 32%);
+  --ui-color-indicator-trust: #75c5ff;
+  --ui-color-indicator-accent: #61dbc3;
+  --ui-color-indicator-neutral: #8ba5c1;
+  --ui-layer-background: radial-gradient(circle at top left, rgb(83 145 255 / 18%), transparent 30%),
+    radial-gradient(circle at bottom right, rgb(69 201 184 / 12%), transparent 24%),
+    linear-gradient(180deg, #0a131d 0%, #0e1a28 100%);
+  --ui-surface-background: #09131d;
+  --ui-surface-panel: rgb(18 31 45 / 76%);
+  --ui-surface-panel-strong: rgb(19 34 49 / 90%);
+  --ui-surface-floating: linear-gradient(180deg, rgb(19 34 49 / 88%), rgb(13 24 36 / 80%));
+  --ui-surface-frosted: linear-gradient(180deg, rgb(17 31 46 / 82%), rgb(11 23 35 / 72%));
+  --ui-surface-neomorphic: linear-gradient(180deg, rgb(19 34 49 / 94%), rgb(12 23 34 / 92%));
+  --ui-surface-border: rgb(148 186 225 / 14%);
+  --ui-surface-border-strong: rgb(148 186 225 / 24%);
+  --ui-surface-divider: rgb(148 186 225 / 10%);
+  --ui-surface-glow: rgb(112 182 255 / 16%);
+  --ui-shadow-xs: 0 2px 8px rgb(0 0 0 / 20%);
+  --ui-shadow-sm: 0 12px 24px rgb(0 0 0 / 22%);
+  --ui-shadow-md: 0 22px 44px rgb(0 0 0 / 28%);
+  --ui-shadow-lg: 0 32px 68px rgb(0 0 0 / 34%);
+  --ui-shadow-xl: 0 46px 92px rgb(0 0 0 / 40%);
+  --ui-shadow-neo-sm: 10px 10px 22px rgb(3 10 16 / 42%), -10px -10px 22px rgb(25 42 59 / 32%);
+  --ui-shadow-neo-md: 16px 16px 34px rgb(2 8 14 / 48%), -16px -16px 34px rgb(24 42 59 / 36%);
+  --ui-shadow-inset: inset 0 1px 0 rgb(255 255 255 / 4%), inset 0 -1px 0 rgb(0 0 0 / 26%);
+  --ui-focus-ring: 0 0 0 4px rgb(117 197 255 / 18%);
+}
+
+[data-contrast='high'] {
+  --ui-surface-border: rgb(6 54 119 / 42%);
+  --ui-surface-border-strong: rgb(6 54 119 / 62%);
+  --ui-color-text-secondary: #29455f;
+  --ui-color-text-tertiary: #3d5f80;
+  --ui-color-outline-strong: rgb(0 43 92 / 36%);
+  --ui-focus-ring: 0 0 0 4px rgb(0 43 92 / 24%);
+}
+
+[data-theme='dark'][data-contrast='high'] {
+  --ui-surface-border: rgb(155 196 241 / 34%);
+  --ui-surface-border-strong: rgb(155 196 241 / 56%);
+  --ui-color-text-secondary: #d2e5f9;
+  --ui-color-text-tertiary: #bdd2e8;
+}
+
+[data-text-size='large'] {
+  --ui-text-display-1: clamp(3.4rem, 6vw, 5.7rem);
+  --ui-text-display-2: clamp(2.9rem, 4.8vw, 4.4rem);
+  --ui-text-headline-1: clamp(2.2rem, 3vw, 3.3rem);
+  --ui-text-headline-2: clamp(1.8rem, 2.2vw, 2.45rem);
+  --ui-text-title-lg: 1.375rem;
+  --ui-text-title-md: 1.125rem;
+  --ui-text-body-lg: 1.0625rem;
+  --ui-text-body-md: 1rem;
+  --ui-text-body-sm: 0.875rem;
+  --ui-text-caption: 0.8125rem;
+}
+
+.ui-theme-root {
+  color: var(--ui-color-text-primary);
+  background: var(--ui-layer-background);
+  font-family: var(--ui-font-sans);
+}
+
+.ui-surface-canvas {
+  background: var(--ui-layer-background);
+}
+
+.ui-surface-panel {
+  background: var(--ui-surface-frosted);
+  border: 1px solid var(--ui-surface-border);
+  box-shadow: var(--ui-shadow-surface);
+  backdrop-filter: blur(var(--ui-blur-surface));
+}
+
+.ui-surface-floating {
+  background: var(--ui-surface-floating);
+  border: 1px solid var(--ui-surface-border-strong);
+  box-shadow: var(--ui-shadow-floating);
+  backdrop-filter: blur(var(--ui-blur-floating));
+}
+
+.ui-type-display {
+  font-size: var(--ui-text-display-1);
+  line-height: var(--ui-line-height-tight);
+  letter-spacing: var(--ui-letter-spacing-tight);
+}
+
+.ui-type-headline {
+  font-size: var(--ui-text-headline-1);
+  line-height: var(--ui-line-height-tight);
+  letter-spacing: calc(var(--ui-letter-spacing-tight) + 0.01em);
+}
+
+.ui-type-body {
+  font-size: var(--ui-text-body-lg);
+  line-height: var(--ui-line-height-base);
+  letter-spacing: var(--ui-letter-spacing-base);
+}
+
+.ui-depth-surface {
+  box-shadow: var(--ui-shadow-surface);
+}
+
+.ui-depth-floating {
+  box-shadow: var(--ui-shadow-floating);
+}
+
+.ui-motion-float {
+  animation: ui-float var(--ui-duration-float) var(--ui-ease-emphasized) both;
+}
+
+.ui-motion-enter {
+  animation: ui-page-enter var(--ui-duration-slow) var(--ui-ease-emphasized) both;
+}
+
+.ui-motion-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.ui-motion-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 74%), transparent);
+  animation: ui-shimmer 1.35s infinite linear;
+}
+
+@keyframes ui-float {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.99);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ui-page-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(20px, 0, 0) scale(0.992);
+    filter: blur(8px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes ui-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-motion-float,
+  .ui-motion-enter,
+  .ui-motion-shimmer::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

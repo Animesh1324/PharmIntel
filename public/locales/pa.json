@@ -1,0 +1,16 @@
+{
+  "welcome_message": "AushadhiAI ਵਿੱਚ ਸਾਗਤ ਹੈ",
+  "button_login": "ਲਾਗ ਇਨ ਕਰੋ",
+  "button_logout": "ਲਾਗ ਆਉਟ ਕਰੋ",
+  "header": {"title": "AushadhiAI", "languageLabel": "ਭਾਸ਼ਾ", "languageChanged": "ਭਾਸ਼ਾ {{language}} ਵਿੱਚ ਬਦਲ ਦਿੱਤੀ ਗਈ", "openMenu": "ਮੇਨੂ ਖੋਲ੍ਹੋ", "closeMenu": "ਮੇਨੂ ਬੰਦ ਕਰੋ"},
+  "home": {"title": "ਘਰ ਪੰਨਾ"},
+  "medicines": {"title": "ਔਸ਼ਧੀ ਪੰਨਾ"},
+  "analytics": {"title": "ਵਿਸ਼ਲੇਸ਼ਣ"},
+  "medicineSearch": {"title": "ਦਵਾਈ ਖੋਜ", "placeholder": "ਦਵਾਈ ਦਾ ਨਾਮ ਖੋਜੋ (ਉਦਾ: ਪੈਰਾਸੇਟਾਮੋਲ, ਆਈਬੁਪ੍ਰੋਫੇਨ)...", "button": "ਖੋਜ", "sortBy": "ਦੁਆਰਾ ਗੰਢਿਆ", "sortByName": "ਨਾਮ", "prevButton": "ਪਿਛਲਾ", "nextButton": "ਅਗਲਾ", "empty": {"startTyping": "ਦਵਾਈ ਖੋਜਣ ਲਈ ਦਵਾਈ ਦਾ ਨਾਮ ਟਾਈਪ ਕਰੋ...", "noResults": "\"{{query}}\" ਲਈ ਕੋਈ ਦਵਾਈ ਨਹੀਂ ਮਿਲੀ।"}, "pagination": "ਪੰਨਾ {{page}} ਦਾ {{totalPages}} — {{total}} ਨਤੀਜੇ"},
+  "aiRecommendations": {"title": "AI ਦਵਾਈ ਸਿਫਾਰਸ਼ਾਂ", "symptomsLabel": "ਆਪਣੀ ਬਿਮਾਰੀ ਦਾ ਵਰਣਨ ਕਰੋ", "recommendedMedicines": "ਸਿਫਾਰਸ਼ ਕੀਤੀ ਦਵਾਈਆਂ", "dosage": "ਡੋਜ਼", "category": "ਸ਼੍ਰੇਣੀ", "uses": "ਵਰਤੋਂ", "sideEffects": "ਨਕਾਰਾਤਮਕ ਪ੍ਰਭਾਵ"},
+  "chatAssistant": {"title": "ਵਰਚੁਅਲ ਸਿਹਤ ਸਹਾਇਕ", "inputPlaceholder": "ਦਵਾਈ ਅਤੇ ਸਿਹਤ ਬਾਰੇ ਮੁਝੇ ਕੁਝ ਵੀ ਪੁੱਛੋ...", "sendButton": "ਭੇਜੋ", "initialGreeting": "ਨਮਸਤੇ! ਮੈਂ AushadhiAI ਸਹਾਇਕ ਹਾਂ।"},
+  "comparison": {"title": "ਦਵਾਈਆਂ ਦਾ ਅੰਦਾਜ਼ਾ ਕਰੋ", "medicinesSelected": "ਦਵਾਈਆਂ ਰਿੰਝ ਲਈਆ ਗਈਆਂ", "share": "ਸਾਂਝਾ ਕਰੋ", "print": "ਪ੍ਰਿੰਟ ਕਰੋ", "download": "ਡਾਊਨਲੋਡ ਕਰੋ"},
+  "emptyState": {"errorLoadingData": "ਡੇਟਾ ਲੋਡ ਕਰਨ ਵਿਚ ਗਲਤੀ", "noData": "ਕੋਈ ਡੇਟਾ ਪ੍ਰਦਾਤ ਨਹੀਂ ਹੈ"},
+  "notFound": {"title": "ਪੰਨਾ ਨਹੀਂ ਮਿਲਿਆ"},
+  "auth": {"login": "ਲਾਗ ਇਨ", "signup": "ਬਣਾਓ", "logout": "ਲਾਗ ਆਉਟ", "email": "ਈ-ਮੇਲ", "password": "ਪਾਸਵਰਡ"}
+}

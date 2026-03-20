@@ -1,0 +1,277 @@
+{
+    "scanRecords": [
+        {
+            "id": "scan_001",
+            "scanCode": "8901052207023",
+            "codeType": "barcode",
+            "linkedMedicineID": "med_001_paracetamol",
+            "linkedMedicineName": "Paracetamol 500mg (Crocin)",
+            "manufacturer": "Glaxo SmithKline",
+            "batchNumber": "GSK123456",
+            "expiryDate": "2025-12-31",
+            "packagingRecognitionHints": {
+                "color": "Green and white",
+                "shape": "Strip",
+                "imageHash": "hash_crocin_001",
+                "packageSize": "10 tablets",
+                "distinguishingFeatures": [
+                    "GSK logo",
+                    "Crocin branding",
+                    "500mg dosage marking"
+                ]
+            },
+            "alternates": [
+                {
+                    "medicineID": "med_001_paracetamol",
+                    "medicineName": "Paracetamol 500mg (Dolo)",
+                    "similarity": 95
+                },
+                {
+                    "medicineID": "med_001_paracetamol",
+                    "medicineName": "Paracetamol 500mg (Tylenol)",
+                    "similarity": 92
+                }
+            ],
+            "verifiedByUser": true,
+            "confidenceScore": 98,
+            "created": "2024-03-15",
+            "lastUpdated": "2024-03-20"
+        },
+        {
+            "id": "scan_002",
+            "scanCode": "8901052207030",
+            "codeType": "barcode",
+            "linkedMedicineID": "med_002_amoxicillin",
+            "linkedMedicineName": "Amoxicillin 500mg (Amoxyl)",
+            "manufacturer": "Cipla",
+            "batchNumber": "CIP654321",
+            "expiryDate": "2025-06-30",
+            "packagingRecognitionHints": {
+                "color": "Red and white",
+                "shape": "Strip",
+                "imageHash": "hash_amoxyl_001",
+                "packageSize": "10 tablets",
+                "distinguishingFeatures": [
+                    "Cipla logo",
+                    "Amoxyl branding",
+                    "Antibiotic marking"
+                ]
+            },
+            "alternates": [
+                {
+                    "medicineID": "med_002_amoxicillin",
+                    "medicineName": "Amoxicillin 500mg (Moxil)",
+                    "similarity": 94
+                }
+            ],
+            "verifiedByUser": true,
+            "confidenceScore": 97,
+            "created": "2024-03-10",
+            "lastUpdated": "2024-03-20"
+        },
+        {
+            "id": "scan_003",
+            "scanCode": "prod_qr_ibu001",
+            "codeType": "qrcode",
+            "linkedMedicineID": "med_003_ibuprofen",
+            "linkedMedicineName": "Ibuprofen 400mg (Brufen)",
+            "manufacturer": "Abbott",
+            "batchNumber": "ABB789012",
+            "expiryDate": "2025-09-15",
+            "packagingRecognitionHints": {
+                "color": "Orange and white",
+                "shape": "Blister",
+                "imageHash": "hash_brufen_001",
+                "packageSize": "10 tablets",
+                "distinguishingFeatures": [
+                    "Abbott logo",
+                    "Brufen branding",
+                    "NSAID marking"
+                ]
+            },
+            "alternates": [
+                {
+                    "medicineID": "med_003_ibuprofen",
+                    "medicineName": "Ibuprofen 400mg (Combiflam)",
+                    "similarity": 88
+                }
+            ],
+            "verifiedByUser": true,
+            "confidenceScore": 96,
+            "created": "2024-03-05",
+            "lastUpdated": "2024-03-20"
+        },
+        {
+            "id": "scan_004",
+            "scanCode": "pack_vision_met001",
+            "codeType": "packaging",
+            "linkedMedicineID": "med_005_metformin",
+            "linkedMedicineName": "Metformin 500mg (Glucophage)",
+            "manufacturer": "Merck",
+            "batchNumber": "MRK345678",
+            "expiryDate": "2025-11-30",
+            "packagingRecognitionHints": {
+                "color": "White",
+                "shape": "Bottle",
+                "imageHash": "hash_glucophage_001",
+                "packageSize": "30 tablets",
+                "distinguishingFeatures": [
+                    "Merck diamond logo",
+                    "Glucophage text",
+                    "Half-effect tablet marking"
+                ]
+            },
+            "alternates": [
+                {
+                    "medicineID": "med_005_metformin",
+                    "medicineName": "Metformin 500mg (Diabetase)",
+                    "similarity": 91
+                }
+            ],
+            "verifiedByUser": false,
+            "confidenceScore": 85,
+            "created": "2024-03-18",
+            "lastUpdated": "2024-03-20"
+        },
+        {
+            "id": "scan_005",
+            "scanCode": "8901052207047",
+            "codeType": "barcode",
+            "linkedMedicineID": "med_003_ibuprofen",
+            "linkedMedicineName": "Ibuprofen 200mg (Ibugesic)",
+            "manufacturer": "Abbott",
+            "batchNumber": "ABB111222",
+            "expiryDate": "2025-08-20",
+            "packagingRecognitionHints": {
+                "color": "Yellow and white",
+                "shape": "Strip",
+                "imageHash": "hash_ibugesic_001",
+                "packageSize": "10 tablets",
+                "distinguishingFeatures": [
+                    "Abbott logo (different shade)",
+                    "Ibugesic branding",
+                    "200mg marking"
+                ]
+            },
+            "alternates": [
+                {
+                    "medicineID": "med_003_ibuprofen",
+                    "medicineName": "Ibuprofen 200mg (Ibumac)",
+                    "similarity": 89
+                }
+            ],
+            "verifiedByUser": true,
+            "confidenceScore": 94,
+            "created": "2024-03-12",
+            "lastUpdated": "2024-03-20"
+        }
+    ],
+    "packagingMarkers": [
+        {
+            "medicineID": "med_001_paracetamol",
+            "medicineName": "Paracetamol (Crocin)",
+            "packagingFeatures": {
+                "primaryColor": "Green",
+                "secondaryColor": "White",
+                "shape": "Strip packet",
+                "size": "5cm x 10cm",
+                "logoMarks": [
+                    "GSK diamond logo",
+                    "Crocin font"
+                ]
+            },
+            "barcodeFormats": [
+                "EAN-13"
+            ],
+            "commonScams": [
+                "Fake GSK logo - real logo has precise font",
+                "Spelling errors in 'Crocin'",
+                "Light green color (real is darker)",
+                "Missing hologram on outer box",
+                "Wrong batch number format"
+            ]
+        },
+        {
+            "medicineID": "med_002_amoxicillin",
+            "medicineName": "Amoxicillin (Amoxyl)",
+            "packagingFeatures": {
+                "primaryColor": "Red",
+                "secondaryColor": "White",
+                "shape": "Strip packet",
+                "size": "5cm x 10cm",
+                "logoMarks": [
+                    "Cipla C logo",
+                    "Amoxyl designation"
+                ]
+            },
+            "barcodeFormats": [
+                "EAN-13"
+            ],
+            "commonScams": [
+                "Cipla C logo with wrong dimensions",
+                "Faded red color",
+                "Missing 'H' schedule marking",
+                "Incorrect tablet shape/color",
+                "Expired batch numbers reused"
+            ]
+        },
+        {
+            "medicineID": "med_003_ibuprofen",
+            "medicineName": "Ibuprofen (Brufen)",
+            "packagingFeatures": {
+                "primaryColor": "Orange",
+                "secondaryColor": "White",
+                "shape": "Blister pack",
+                "size": "10cm x 15cm",
+                "logoMarks": [
+                    "Abbott stylized A",
+                    "Brufen branding"
+                ]
+            },
+            "barcodeFormats": [
+                "EAN-13"
+            ],
+            "commonScams": [
+                "Abbott logo too small or large",
+                "Dull orange color (should be bright)",
+                "Missing lot number or date",
+                "Poorly printed expiry date",
+                "Packaging material feels cheap"
+            ]
+        }
+    ],
+    "fraudDetectionRules": [
+        {
+            "rule": "Barcode checksum validation",
+            "description": "Verify EAN-13 barcode checksum digit",
+            "implementation": "Use standard EAN-13 checksum algorithm"
+        },
+        {
+            "rule": "Batch number format validation",
+            "description": "Each manufacturer has specific batch format",
+            "implementation": "Maintain manufacturer-specific regex patterns"
+        },
+        {
+            "rule": "Expiry date logic",
+            "description": "Ensure expiry date is in future and reasonable",
+            "implementation": "Compare with current date, flag if > 5 years"
+        },
+        {
+            "rule": "Color shade recognition",
+            "description": "Use image processing to verify packaging color",
+            "implementation": "RGB value comparison with tolerance"
+        },
+        {
+            "rule": "Hologram detection",
+            "description": "Check for security hologram on box",
+            "implementation": "Computer vision model for hologram detection"
+        }
+    ],
+    "metadata": {
+        "totalScanRecords": 5,
+        "totalPackagingMarkers": 3,
+        "lastUpdated": "2024-03-20T12:00:00Z",
+        "dataSource": "AushadhiAI Product Scanner",
+        "notes": "Barcode and packaging database for counterfeit detection. To expand: integrate with manufacturer databases for real-time barcode verification, add computer vision models for packaging validation, collect user feedback on fraud detection accuracy, update common scams based on market findings, integrate with regulatory bodies for instant alerts on recalls."
+    }
+}

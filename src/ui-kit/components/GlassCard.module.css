@@ -1,0 +1,68 @@
+.root {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-4);
+  overflow: hidden;
+  border: 1px solid var(--ui-surface-border);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-surface-frosted);
+  box-shadow: var(--ui-shadow-surface);
+  backdrop-filter: blur(var(--ui-blur-surface));
+  color: var(--ui-color-text-primary);
+  isolation: isolate;
+  transition:
+    transform var(--ui-duration-base) var(--ui-ease-standard),
+    box-shadow var(--ui-duration-base) var(--ui-ease-standard),
+    border-color var(--ui-duration-base) var(--ui-ease-standard);
+}
+
+.root::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: var(--ui-gradient-accent-glow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--ui-duration-base) var(--ui-ease-standard);
+}
+
+.paddingSm {
+  padding: var(--ui-space-4);
+}
+
+.paddingMd {
+  padding: var(--ui-space-6);
+}
+
+.paddingLg {
+  padding: var(--ui-space-8);
+}
+
+.depthSurface {
+  box-shadow: var(--ui-shadow-surface);
+}
+
+.depthFloating {
+  box-shadow: var(--ui-shadow-floating);
+}
+
+.toneAccent {
+  border-color: rgb(47 147 255 / 22%);
+}
+
+.toneSuccess {
+  border-color: rgb(29 155 114 / 22%);
+}
+
+.interactive:hover {
+  transform: translateY(-4px);
+  border-color: var(--ui-surface-border-strong);
+  box-shadow: var(--ui-shadow-floating);
+}
+
+.interactive:hover::before,
+.glow::before {
+  opacity: 1;
+}

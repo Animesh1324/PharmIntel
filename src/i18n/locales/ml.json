@@ -1,0 +1,16 @@
+{
+  "welcome_message": "AushadhiAIലിലേയ്ക്കാൾ സ്വാഗതം",
+  "button_login": "ലോഗിൻ ചെയ്യുക",
+  "button_logout": "ലോഗൗട്ട് ചെയ്യുക",
+  "header": {"title": "AushadhiAI", "languageLabel": "ഭാഷ", "languageChanged": "ഭാഷ {{language}} ഷിലേയ്ക്ക് മാറ്റപ്പെട്ടു", "openMenu": "മെനു തുറക്കുക", "closeMenu": "മെനു അടയ്ക്കുക"},
+  "home": {"title": "വ홈ം പേജ്"},
+  "medicines": {"title": "മരുന്നുകൾ പേജ്"},
+  "analytics": {"title": "വിശകലനം"},
+  "medicineSearch": {"title": "മരുന്ന് തെരയൽ", "placeholder": "മരുന്നിന്റെ പേര് തെരയുക (ഉദാ: പരാസെറ്റാമോൾ, ഇബുപ്രോഫെൻ)...", "button": "തെരയൽ", "sortBy": "കൊണ്ട് തരംതിരിക്കുക", "sortByName": "പേര്", "prevButton": "മുൻ", "nextButton": "അടുത്ത", "empty": {"startTyping": "മരുന്ന് തെരയാൻ മരുന്നിന്റെ പേര് ടൈപ്പ് ചെയ്യുക...", "noResults": "\"{{query}}\" നുവേണ്ടി മരുന്ന് കണ്ടെത്തിയില്ല।"}, "pagination": "പേജ് {{page}} യുടെ {{totalPages}} — {{total}} ഫലങ്ങൾ"},
+  "aiRecommendations": {"title": "AI മരുന്ന് ശുപാർശകൾ", "symptomsLabel": "നിങ്ങളുടെ രോഗബാധ വിവരിക്കുക", "recommendedMedicines": "ശുപാർശ ചെയ്ത മരുന്നുകൾ", "dosage": "ഡോസ്", "category": "വർഗ്ഗം", "uses": "ഉപയോഗങ്ങൾ", "sideEffects": "പാർശ്വ ഫലങ്ങൾ"},
+  "chatAssistant": {"title": "വർച്ചുവൽ ആരോഗ്യ സഹായി", "inputPlaceholder": "മരുന്നുകളെയും ആരോഗ്യത്തെയും കുറിച്ച് എന്നെ എന്തെങ്കിലും ചോദിക്കുക...", "sendButton": "അയയ്ക്കുക", "initialGreeting": "നമസ്കാരം! ഞാൻ AushadhiAI സഹായി ആണ്."},
+  "comparison": {"title": "മരുന്നുകൾ താരതമ്യം ചെയ്യുക", "medicinesSelected": "മരുന്നുകൾ തിരഞ്ഞെടുത്തു", "share": "പങ്ക് വയ്ക്കുക", "print": "അച്ചടി", "download": "ഡൗൺലോഡ് ചെയ്യുക"},
+  "emptyState": {"errorLoadingData": "ഡേറ്റ ലോഡ് ചെയ്യുന്നതിൽ പിശക്", "noData": "ഡേറ്റ ലഭ്യമല്ല"},
+  "notFound": {"title": "പേജ് കണ്ടെത്തിയില്ല"},
+  "auth": {"login": "ലോഗിൻ", "signup": "സൈൻ അപ്", "logout": "ലോഗൗട്ട്", "email": "ഈ-മെയിൽ", "password": "പാസ്വേഡ്"}
+}

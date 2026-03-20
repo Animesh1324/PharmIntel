@@ -1,0 +1,264 @@
+{
+    "interactions": [
+        {
+            "id": "interaction_001",
+            "drugA": "Paracetamol",
+            "drugB": "Alcohol",
+            "severity": "high",
+            "interactionType": "pharmacokinetic",
+            "description": "Alcohol increases liver toxicity risk of paracetamol, especially with chronic use or overdose",
+            "clinicalNotes": "Avoid or limit alcohol consumption while taking paracetamol. Maximum daily paracetamol should not exceed 3000mg in moderate drinkers",
+            "mechanism": "Alcohol induces hepatic cytochrome P450 enzymes, increasing paracetamol metabolism to toxic metabolites",
+            "management": "Educate patient on avoiding alcohol, monitor liver function tests regularly",
+            "references": [
+                "Hepatotoxicity of Paracetamol - Arch Toxicol",
+                "Alcohol-drug interactions - Clinical Pharmacy Review"
+            ],
+            "created": "2024-01-15",
+            "lastUpdated": "2024-03-20",
+            "isActive": true
+        },
+        {
+            "id": "interaction_002",
+            "drugA": "Amoxicillin",
+            "drugB": "Oral Contraceptives",
+            "severity": "moderate",
+            "interactionType": "pharmacokinetic",
+            "description": "Antibiotics reduce oral contraceptive efficacy by disrupting gut flora and enterohepatic circulation",
+            "clinicalNotes": "Increased risk of unintended pregnancy. Recommend backup contraception during and after antibiotic course",
+            "mechanism": "Broad-spectrum antibiotics kill intestinal bacteria needed for estrogen recirculation",
+            "management": "Advise alternate contraception methods during antibiotic therapy",
+            "references": [
+                "Antibiotic-Contraceptive Interactions - J Clin Pharm",
+                "Medication Interactions - FDA Database"
+            ],
+            "created": "2024-01-15",
+            "lastUpdated": "2024-03-20",
+            "isActive": true
+        },
+        {
+            "id": "interaction_003",
+            "drugA": "Ibuprofen",
+            "drugB": "Lisinopril",
+            "severity": "moderate",
+            "interactionType": "pharmacodynamic",
+            "description": "NSAIDs reduce the antihypertensive effect of ACE inhibitors and increase risk of renal impairment",
+            "clinicalNotes": "Combined use increases acute kidney injury risk, especially in elderly or volume-depleted patients",
+            "mechanism": "NSAIDs inhibit prostaglandins needed for renal blood flow and BP control",
+            "management": "Monitor renal function, blood pressure. Consider alternative analgesics. Use lowest effective NSAID dose for shortest duration",
+            "references": [
+                "NSAID-ACE Inhibitor Interaction - Nephrol Dial Transplant",
+                "Renal Risk in NSAID Use - J Am Soc Nephrol"
+            ],
+            "created": "2024-01-15",
+            "lastUpdated": "2024-03-20",
+            "isActive": true
+        },
+        {
+            "id": "interaction_004",
+            "drugA": "Metformin",
+            "drugB": "Alcohol",
+            "severity": "high",
+            "interactionType": "pharmacodynamic",
+            "description": "Alcohol increases risk of lactic acidosis when combined with metformin",
+            "clinicalNotes": "Contraindicated in chronic heavy drinkers. Risk increases with excessive acute alcohol consumption",
+            "mechanism": "Alcohol inhibits lactate metabolism and enhances metformin accumulation",
+            "management": "Strongly advise against excessive alcohol. Patient education essential. Monitor for symptoms of lactic acidosis",
+            "references": [
+                "Metformin-Associated Lactic Acidosis - Diabetes Care",
+                "Alcohol and Antidiabetic Agents - Diabetes Obes Metab"
+            ],
+            "created": "2024-01-15",
+            "lastUpdated": "2024-03-20",
+            "isActive": true
+        },
+        {
+            "id": "interaction_005",
+            "drugA": "Atorvastatin",
+            "drugB": "Clarithromycin",
+            "severity": "high",
+            "interactionType": "pharmacokinetic",
+            "description": "Macrolide antibiotic inhibits CYP3A4, increasing atorvastatin levels and risk of myopathy",
+            "clinicalNotes": "Increased risk of muscle pain, weakness, breakdown. May need atorvastatin dose reduction",
+            "mechanism": "Clarithromycin inhibits cytochrome P450 3A4 enzyme that metabolizes atorvastatin",
+            "management": "Consider using different antibiotic. If necessary, reduce atorvastatin dose. Monitor muscle symptoms",
+            "references": [
+                "Statin-Macrolide Interactions - Clin Pharmacokinet",
+                "Drug Interaction Severity - Pharmacotherapy"
+            ],
+            "created": "2024-01-15",
+            "lastUpdated": "2024-03-20",
+            "isActive": true
+        },
+        {
+            "id": "interaction_006",
+            "drugA": "Cetirizine",
+            "drugB": "Alcohol",
+            "severity": "moderate",
+            "interactionType": "pharmacodynamic",
+            "description": "Alcohol increases CNS depression (drowsiness) with antihistamines",
+            "clinicalNotes": "Increased sedation, dizziness, impaired coordination. Avoid driving or operating machinery",
+            "mechanism": "Both substances are CNS depressants, additive effects on alertness",
+            "management": "Advise against alcohol consumption. Warn about driving risks",
+            "references": [
+                "Antihistamine-Alcohol Interaction - Psychopharmacology",
+                "CNS Depressant Combinations - Drug Alcohol Depend"
+            ],
+            "created": "2024-01-15",
+            "lastUpdated": "2024-03-20",
+            "isActive": true
+        },
+        {
+            "id": "interaction_007",
+            "drugA": "Azithromycin",
+            "drugB": "Warfarin",
+            "severity": "high",
+            "interactionType": "pharmacokinetic",
+            "description": "Macrolides inhibit CYP450 metabolism of warfarin, increasing anticoagulant effect",
+            "clinicalNotes": "Increased bleeding risk. INR must be monitored closely. May need warfarin dose reduction",
+            "mechanism": "Azithromycin competitively inhibits warfarin metabolism",
+            "management": "Monitor INR weekly during azithromycin use and 1-2 weeks after. Adjust warfarin as needed",
+            "references": [
+                "Anticoagulant-Antibiotic Interactions - Thromb Res",
+                "Warfarin Drug Interactions - Blood"
+            ],
+            "created": "2024-01-15",
+            "lastUpdated": "2024-03-20",
+            "isActive": true
+        },
+        {
+            "id": "interaction_008",
+            "drugA": "Omeprazole",
+            "drugB": "Clopidogrel",
+            "severity": "moderate",
+            "interactionType": "pharmacokinetic",
+            "description": "PPIs inhibit CYP2C19, reducing clopidogrel activation and antiplatelet effect",
+            "clinicalNotes": "Reduced cardioprotective benefit of clopidogrel. Increased risk of stent thrombosis",
+            "mechanism": "Omeprazole inhibits the enzyme needed to activate clopidogrel (prodrug)",
+            "management": "Use alternative PPI (pantoprazole) with lower interaction or H2-blocker instead",
+            "references": [
+                "PPI-Clopidogrel Interaction - Circulation",
+                "Antiplatelet Drug Interactions - J Am Coll Cardiol"
+            ],
+            "created": "2024-01-15",
+            "lastUpdated": "2024-03-20",
+            "isActive": true
+        },
+        {
+            "id": "interaction_009",
+            "drugA": "Metformin",
+            "drugB": "Contrast Dye (Iodinated)",
+            "severity": "high",
+            "interactionType": "pharmacodynamic",
+            "description": "Iodinated contrast media can cause acute kidney injury, increasing metformin accumulation and lactic acidosis risk",
+            "clinicalNotes": "Stop metformin before and temporarily after contrast procedures. Requires careful renal function monitoring",
+            "mechanism": "Contrast-induced nephropathy reduces metformin clearance",
+            "management": "Hold metformin 48 hours before contrast, resume 48 hours after if kidney function stable",
+            "references": [
+                "Contrast-Induced Nephropathy - Radiology",
+                "Metformin Safety in Procedures - Diabetes Res Clin Pract"
+            ],
+            "created": "2024-01-15",
+            "lastUpdated": "2024-03-20",
+            "isActive": true
+        },
+        {
+            "id": "interaction_010",
+            "drugA": "Paracetamol",
+            "drugB": "Warfarin",
+            "severity": "moderate",
+            "interactionType": "pharmacokinetic",
+            "description": "High-dose paracetamol may increase warfarin effect, increasing bleeding risk",
+            "clinicalNotes": "Risk mainly with doses > 2g daily for extended periods. Regular doses at therapeutic levels are generally safe",
+            "mechanism": "Paracetamol may inhibit warfarin metabolism or protein binding",
+            "management": "Use lowest effective paracetamol dose for shortest duration. Monitor INR if using > 2g daily regularly",
+            "references": [
+                "Paracetamol-Warfarin Interaction - Thromb Res",
+                "Anticoagulant Safety - Am J Health Syst Pharm"
+            ],
+            "created": "2024-01-15",
+            "lastUpdated": "2024-03-20",
+            "isActive": true
+        }
+    ],
+    "foodInteractions": [
+        {
+            "id": "food_001",
+            "drugName": "Atorvastatin",
+            "foodItem": "Grapefruit juice",
+            "severity": "moderate",
+            "description": "Grapefruit inhibits CYP3A4, increasing atorvastatin levels",
+            "advice": "Avoid grapefruit juice. Regular grapefruit consumption should be avoided",
+            "created": "2024-01-15"
+        },
+        {
+            "id": "food_002",
+            "drugName": "Metformin",
+            "foodItem": "High-fiber foods",
+            "severity": "low",
+            "description": "High-fiber foods may reduce metformin absorption",
+            "advice": "Take metformin with meals but separate from high-fiber supplements by 2 hours",
+            "created": "2024-01-15"
+        },
+        {
+            "id": "food_003",
+            "drugName": "Paracetamol",
+            "foodItem": "Alcohol",
+            "severity": "high",
+            "description": "Alcohol significantly increases hepatotoxicity risk",
+            "advice": "Avoid alcohol consumption while taking paracetamol",
+            "created": "2024-01-15"
+        }
+    ],
+    "alcoholInteractions": [
+        {
+            "id": "alcohol_001",
+            "drugName": "Paracetamol",
+            "severity": "high",
+            "description": "Chronic alcohol use increases risk of liver damage with paracetamol",
+            "effects": [
+                "Hepatotoxicity",
+                "Liver damage",
+                "Increased INR",
+                "Higher risk of lactic acidosis"
+            ],
+            "advice": "Avoid alcohol altogether. Do not exceed 3g paracetamol daily in moderate drinkers",
+            "created": "2024-01-15"
+        },
+        {
+            "id": "alcohol_002",
+            "drugName": "Metformin",
+            "severity": "high",
+            "description": "Alcohol increases lactic acidosis risk with metformin",
+            "effects": [
+                "Lactic acidosis",
+                "Hypoglycemia",
+                "Enhanced blood sugar lowering"
+            ],
+            "advice": "Avoid excessive alcohol. Limit to 1-2 drinks per day maximum",
+            "created": "2024-01-15"
+        },
+        {
+            "id": "alcohol_003",
+            "drugName": "Cetirizine",
+            "severity": "moderate",
+            "description": "Alcohol increases drowsiness and CNS depression",
+            "effects": [
+                "Increased drowsiness",
+                "Impaired coordination",
+                "Dizziness",
+                "Slowed reactions"
+            ],
+            "advice": "Avoid driving after consuming alcohol with this medication",
+            "created": "2024-01-15"
+        }
+    ],
+    "metadata": {
+        "totalInteractions": 10,
+        "totalFoodInteractions": 3,
+        "totalAlcoholInteractions": 3,
+        "lastUpdated": "2024-03-20T12:00:00Z",
+        "dataSource": "AushadhiAI Drug Interaction Engine",
+        "notes": "Sample interaction database covering common drug-drug, drug-food, and drug-alcohol interactions. To expand: continuously monitor medical literature, FDA updates, and clinical reports. Update severity levels based on clinical evidence. Add new interactions as new drugs and combinations are discovered."
+    }
+}

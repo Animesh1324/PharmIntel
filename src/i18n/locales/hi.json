@@ -1,0 +1,160 @@
+{
+  "welcome_message": "AushadhiAI में आपका स्वागत है",
+  "button_login": "लॉगिन करें",
+  "button_logout": "लॉगआउट करें",
+  "header": {
+    "title": "AushadhiAI",
+    "languageLabel": "भाषा",
+    "languageEnglish": "अंग्रेज़ी",
+    "languageHindi": "हिंदी",
+    "languageChanged": "भाषा {{language}} पर बदल दी गई",
+    "openMenu": "मेनू खोलें",
+    "closeMenu": "मेनू बंद करें"
+  },
+  "home": {
+    "title": "मुख्य पृष्ठ"
+  },
+  "medicines": {
+    "title": "दवाइयाँ पृष्ठ"
+  },
+  "analytics": {
+    "title": "विश्लेषण"
+  },
+  "medicineSearch": {
+    "title": "दवा खोज",
+    "placeholder": "दवा का नाम खोजें (जैसे, पैरासेटामोल, इबुप्रोफेन)...",
+    "button": "खोजें",
+    "sortBy": "इसके अनुसार क्रमांकित करें",
+    "sortByName": "नाम",
+    "sortById": "ID",
+    "sortAscending": "आरोही क्रम में",
+    "sortDescending": "अवरोही क्रम में",
+    "sortOrderLabel": "क्रमांकित करने का क्रम",
+    "prevButton": "पूर्व",
+    "nextButton": "अगला",
+    "ariaSearchLabel": "दवाओं की खोज करें",
+    "ariaRemoveFilter": "फ़िल्टर हटाएँ",
+    "empty": {
+      "startTyping": "दवा खोजने के लिए दवा का नाम टाइप करना शुरू करें...",
+      "noResults": "\"{{query}}\" के लिए कोई दवा नहीं मिली। विभिन्न कीवर्ड के साथ खोज करने का प्रयास करें।"
+    },
+    "errors": {
+      "searchFailed": "खोज विफल हुई। कृपया पुन: प्रयास करें।"
+    },
+    "pagination": "पेज {{page}} का {{totalPages}} — {{total}} परिणाम",
+    "searching": "दवाओं की खोज जारी है..."
+  },
+  "aiRecommendations": {
+    "title": "AI दवा सिफारिशें",
+    "symptomsLabel": "अपने लक्षणों का वर्णन करें",
+    "symptomsPlaceholder": "जैसे, सिरदर्द, बुखार, सर्दी, जोड़ों का दर्द...",
+    "getRecommendations": "सिफारिशें प्राप्त करें",
+    "loading": "सिफारिशें प्राप्त की जा रही हैं...",
+    "recommendedMedicines": "अनुशंसित दवाएं",
+    "dosage": "खुराक",
+    "category": "श्रेणी",
+    "uses": "उपयोग",
+    "sideEffects": "दुष्प्रभाव",
+    "disclaimer": "ये सिफारिशें केवल सूचना के लिए हैं। कोई भी दवा लेने से पहले हमेशा एक स्वास्थ्य सेवा प्रदाता से परामर्श लें।",
+    "error": "सिफारिशें प्राप्त करने में विफल। कृपया पुन: प्रयास करें।",
+    "noResults": "आपके लक्षणों के लिए कोई दवाएं नहीं मिलीं। कृपया विभिन्न लक्षणों के साथ पुन: प्रयास करें।"
+  },
+  "chatAssistant": {
+    "title": "वर्चुअल स्वास्थ्य सहायक",
+    "inputPlaceholder": "दवाओं और स्वास्थ्य के बारे में मुझसे कुछ भी पूछें...",
+    "sendButton": "भेजें",
+    "initialGreeting": "नमस्ते! मैं AushadhiAI सहायक हूँ। मैं आपकी कैसे मदद कर सकता हूँ?",
+    "errorMessage": "खेद है, मुझे एक त्रुटि का सामना करना पड़ा। कृपया पुन: प्रयास करें।"
+  },
+  "emptyState": {
+    "errorLoadingData": "डेटा लोड करते समय त्रुटि हुई",
+    "noData": "कोई डेटा उपलब्ध नहीं है",
+    "somethingWentWrong": "कुछ गलत हो गया। कृपया पुन: प्रयास करें।"
+  },
+  "notFound": {
+    "title": "पृष्ठ नहीं मिला",
+    "description": "आप जिस पृष्ठ की तलाश कर रहे हैं वह मौजूद नहीं है।"
+  },
+  "comparison": {
+    "title": "दवाओं की तुलना करें",
+    "medicinesSelected": "दवाएँ चयनित",
+    "noMedicines": "कोई दवा चयनित नहीं",
+    "selectMedicines": "दवाओं की तुलना साथ-साथ करने के लिए खोज से दवाएँ चुनें",
+    "medicine": "दवा",
+    "dosage": "खुराक",
+    "category": "श्रेणी",
+    "segment": "सेगमेंट",
+    "manufacturer": "निर्माता",
+    "uses": "उपयोग",
+    "sideEffects": "दुष्प्रभाव",
+    "sortBy": "इसके अनुसार क्रमांकित करें:",
+    "sortByName": "नाम",
+    "sortByCategory": "श्रेणी",
+    "share": "साझा करें",
+    "print": "प्रिंट करें",
+    "download": "डाउनलोड करें",
+    "shareComparison": "तुलना लिंक साझा करें",
+    "exportCSV": "तुलना को CSV के रूप में निर्यात करें",
+    "downloadCSV": "तुलना डेटा डाउनलोड करें",
+    "removeMedicine": "तुलना से हटाएँ",
+    "export": "तुलना",
+    "exportedAsCSV": "तुलना CSV के रूप में निर्यात की गई!",
+    "linkCopied": "तुलना लिंक क्लिपबोर्ड में कॉपी किया गया!",
+    "copyFailed": "लिंक कॉपी करने में विफल"
+  },
+  "common": {
+    "actions": "कार्य",
+    "addFavorite": "पसंदीदा में जोड़ें",
+    "removeFavorite": "पसंदीदा से हटाएँ",
+    "error": "त्रुटि",
+    "compare": "तुलना करें",
+    "loading": "लोड हो रहा है..."
+  },
+  "auth": {
+    "email": "ईमेल",
+    "emailPlaceholder": "अपना ईमेल पता दर्ज करें",
+    "password": "पासवर्ड",
+    "passwordPlaceholder": "अपना पासवर्ड दर्ज करें",
+    "showPassword": "पासवर्ड दिखाएँ",
+    "hidePassword": "पासवर्ड छिपाएँ",
+    "login": {
+      "title": "लॉगिन",
+      "signIn": "साइन इन करें",
+      "signingIn": "साइन इन हो रहे हैं...",
+      "noAccount": "खाता नहीं है?",
+      "signUp": "साइन अप करें"
+    },
+    "signup": {
+      "title": "साइन अप",
+      "createAccount": "खाता बनाएँ",
+      "creatingAccount": "खाता बनाया जा रहा है...",
+      "haveAccount": "पहले से खाता है?",
+      "signIn": "साइन इन करें"
+    },
+    "displayName": "पूरा नाम",
+    "displayNamePlaceholder": "अपना पूरा नाम दर्ज करें",
+    "confirmPassword": "पासवर्ड की पुष्टि करें",
+    "confirmPasswordPlaceholder": "अपने पासवर्ड की पुष्टि करें",
+    "errors": {
+      "emailRequired": "ईमेल आवश्यक है",
+      "passwordRequired": "पासवर्ड आवश्यक है",
+      "displayNameRequired": "पूरा नाम आवश्यक है",
+      "confirmPasswordRequired": "कृपया अपने पासवर्ड की पुष्टि करें",
+      "passwordMismatch": "पासवर्ड मेल नहीं खाते",
+      "loginFailed": "लॉगिन विफल। कृपया अपनी साख की जांच करें।",
+      "signupFailed": "साइन अप विफल। कृपया पुन: प्रयास करें।",
+      "emailInUse": "यह ईमेल पहले से पंजीकृत है",
+      "weakPassword": "पासवर्ड कम से कम 6 वर्ण होना चाहिए",
+      "invalidEmail": "कृपया एक वैध ईमेल पता दर्ज करें",
+      "userNotFound": "उपयोगकर्ता नहीं मिला",
+      "wrongPassword": "गलत पासवर्ड",
+      "tooManyRequests": "बहुत सारे लॉगिन प्रयास। कृपया बाद में पुन: प्रयास करें।"
+    },
+    "profile": {
+      "title": "प्रोफ़ाइल",
+      "welcome": "स्वागत है, {{name}}!",
+      "logout": "लॉगआउट करें",
+      "preferences": "प्राथमिकताएँ"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "welcome_message": "AushadhiAI କୁ ସ୍ୱାଗତ",
+  "button_login": "ଲଗ ଇନ ଦ୍ଦେ",
+  "button_logout": "ଲଗ ଆଉଟ ଚはନ୍ନି",
+  "header": {"title": "AushadhiAI", "languageLabel": "ଭାଷା", "languageChanged": "ଭାଷା {{language}} କୁ ବିନିମୟ ପ୍ରାପ୍ତ", "openMenu": "ମେନୁ ଖୋଲନ୍ତୁ", "closeMenu": "ମେନୁ ବନ୍ଦ ଚାଲି"},
+  "home": {"title": "ଗୃହ ପୃଷ୍ଠ"},
+  "medicines": {"title": "ଔଷଧ ପୃଷ୍ଠ"},
+  "analytics": {"title": "ବିଶ୍ଳେଷଣ"},
+  "medicineSearch": {"title": "ଔଷଧ ଅନୁସନ୍ଧାନ", "placeholder": "ଔଷଧର ନାମ ଅନୁସନ୍ଧାନ କରନ୍ତୁ (ଯଥା: ପାରାସେଟାମୋଲ, ଆଇବୁପ୍ରୋଫେନ)...", "button": "ଅନୁସନ୍ଧାନ", "sortBy": "ସଜାଅ", "sortByName": "ନାମ", "prevButton": "ପୂର୍ବ", "nextButton": "ପରବର୍ତ୍ତୀ", "empty": {"startTyping": "ଔଷଧ ଅନୁସନ୍ଧାନ ଲାଗି ଔଷଧର ନାମ ଲେଖନ୍ତୁ...", "noResults": "\"{{query}}\" ଲାଗି ଔଷଧ ମିଲେ ନାହିଁ।"}, "pagination": "ପୃଷ୍ଠ {{page}} ର {{totalPages}} — {{total}} ଫଳ"},
+  "aiRecommendations": {"title": "AI ଔଷଧ ପରାମର୍ଶକ", "symptomsLabel": "ଆପଣଙ୍କ ରୋଗ ବର୍ଣ୍ଣନ ଦ୍ଦେ", "recommendedMedicines": "ପରାମର୍ଶକୃତ ଔଷଧ", "dosage": "ମାତ୍ରା", "category": "ବର୍ଗ", "uses": "ବ୍ୟବହାର", "sideEffects": "ବିପର୍ଯ୍ୟୟ ପ୍ରଭାବ"},
+  "chatAssistant": {"title": "ଭର୍ଚ୍ଚୁଆଲ ସ୍ୱାସ୍ଥ୍ୟ ସହାୟକ", "inputPlaceholder": "ଔଷଧ ଏବଂ ସ୍ୱାସ୍ଥ୍ୟ ବିଷଯ ମ୍ମାକୁ ଏଁ ପୁଛିବନ୍ତୁ...", "sendButton": "ପଠାଇ ଦ୍ଦେ", "initialGreeting": "ନମସ୍ତେ! ମୁଁ AushadhiAI ସହାୟକ।"},
+  "comparison": {"title": "ଔଷଧ ତୁଳନା କରନ୍ତୁ", "medicinesSelected": "ଔଷଧ ମନୱାଞ୍ଚିତ", "share": "ଭାଗ କରି ଦ୍ଦେ", "print": "ଛାପନ୍ତୁ", "download": "ଡାଉନ୍ଲୋଡ ଚାଲି"},
+  "emptyState": {"errorLoadingData": "ତଥ୍ୟ ଲୋଡ ରେ ତ୍ରୁଟି", "noData": "ତଥ୍ୟ ଆଭୁଲବ୍ଦ ନାହିଁ"},
+  "notFound": {"title": "ପୃଷ୍ଠ ମିଲେ ନାହିଁ"},
+  "auth": {"login": "ଅନୁପ୍ରବେଶ", "signup": "ନିବିଷ୍ଟି ଚାଲି", "logout": "ଲଗ ଆଉଟ", "email": "ଇଲେକ୍ଟ୍ରଣିକ ବାତାବରଣ", "password": "ପ୍ରବେଶାଙ୍କ"}
+}

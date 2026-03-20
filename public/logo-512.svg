@@ -1,0 +1,25 @@
+<svg width="512" height="512" xmlns="http://www.w3.org/2000/svg">
+    <!-- Gradient background -->
+    <defs>
+      <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#1e88e5;stop-opacity:1" />
+        <stop offset="100%" style="stop-color:#1565c0;stop-opacity:1" />
+      </linearGradient>
+    </defs>
+    
+    <!-- Background -->
+    <rect width="512" height="512" fill="url(#gradient)"/>
+    
+    <!-- Medicine cross/plus icon -->
+    <g transform="translate(256, 256)">
+      <!-- Horizontal line -->
+      <line x1="-102.4" y1="0" x2="102.4" y2="0" 
+            stroke="white" stroke-width="40.96" stroke-linecap="round"/>
+      <!-- Vertical line -->
+      <line x1="0" y1="-102.4" x2="0" y2="102.4" 
+            stroke="white" stroke-width="40.96" stroke-linecap="round"/>
+      <!-- Rx text -->
+      <text x="0" y="179.2" font-size="61.44" font-weight="bold" 
+            fill="white" text-anchor="middle" font-family="Arial">Rx</text>
+    </g>
+  </svg>

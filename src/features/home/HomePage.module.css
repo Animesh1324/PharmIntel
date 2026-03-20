@@ -1,0 +1,532 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-9);
+  border: 1px solid rgb(var(--accent-rgb) / 10%);
+  border-radius: 40px;
+  background:
+    radial-gradient(circle at top left, rgb(123 211 255 / 28%), transparent 32%),
+    radial-gradient(circle at bottom right, rgb(90 127 255 / 18%), transparent 28%),
+    linear-gradient(145deg, rgb(255 255 255 / 92%), rgb(235 244 251 / 84%));
+  box-shadow:
+    0 32px 70px rgb(19 53 92 / 14%),
+    inset 0 1px 0 rgb(255 255 255 / 82%);
+  backdrop-filter: blur(24px);
+}
+
+.hero::before,
+.hero::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+.hero::before {
+  top: -120px;
+  right: -40px;
+  width: 260px;
+  height: 260px;
+  background: rgb(123 211 255 / 18%);
+}
+
+.hero::after {
+  bottom: -100px;
+  left: -40px;
+  width: 220px;
+  height: 220px;
+  background: rgb(90 127 255 / 14%);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.85fr);
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.eyebrow,
+.sectionEyebrow {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  background: rgb(var(--accent-rgb) / 8%);
+  color: var(--accent-strong);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title {
+  max-width: 12ch;
+  margin: 0;
+  color: var(--text-primary);
+  font-size: clamp(2.6rem, 5vw, 4.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.description {
+  max-width: 58ch;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 1.04rem;
+  line-height: 1.75;
+}
+
+.heroActions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-top: var(--space-2);
+}
+
+.primaryAction,
+.secondaryAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  font-size: 0.94rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard),
+    background-color var(--duration-base) var(--ease-standard),
+    color var(--duration-base) var(--ease-standard);
+}
+
+.primaryAction {
+  background: var(--gradient-accent);
+  color: #fff;
+  box-shadow: 0 18px 28px rgb(var(--accent-rgb) / 20%);
+}
+
+.secondaryAction {
+  border: 1px solid rgb(var(--accent-rgb) / 12%);
+  background: rgb(255 255 255 / 72%);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgb(255 255 255 / 72%);
+}
+
+.primaryAction:hover,
+.secondaryAction:hover {
+  color: inherit;
+  transform: translateY(-1px);
+}
+
+.primaryAction:hover {
+  color: #fff;
+  box-shadow: 0 22px 32px rgb(var(--accent-rgb) / 24%);
+}
+
+.secondaryAction:hover {
+  border-color: rgb(var(--accent-rgb) / 18%);
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgb(255 255 255 / 78%);
+}
+
+.heroPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.heroPanelCard,
+.signalCard,
+.metricCard,
+.marketCard,
+.trendingCardGroup,
+.trendingCard {
+  border: 1px solid rgb(var(--accent-rgb) / 10%);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 88%), rgb(243 249 253 / 74%)),
+    rgb(255 255 255 / 72%);
+  box-shadow:
+    0 24px 48px rgb(17 43 76 / 12%),
+    inset 0 1px 0 rgb(255 255 255 / 78%);
+  backdrop-filter: blur(20px);
+}
+
+.heroPanelCard {
+  padding: var(--space-6);
+  border-radius: 28px;
+}
+
+.panelLabel,
+.signalLabel,
+.metricLabel {
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.panelValue {
+  margin-top: 12px;
+  color: var(--text-primary);
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.panelText {
+  margin: 12px 0 0;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.heroPanelGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.signalCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: var(--space-5);
+  border-radius: 24px;
+}
+
+.signalCard strong {
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.metricCard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: var(--space-6);
+  border-radius: 28px;
+  animation: rise-in 520ms var(--ease-standard) both;
+}
+
+.metricValue {
+  color: var(--text-primary);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.metricDetail {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.contentGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+.marketCard,
+.trendingCardGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-7);
+  border-radius: 32px;
+}
+
+.sectionHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sectionTitle {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: clamp(1.45rem, 2vw, 2rem);
+  letter-spacing: -0.03em;
+}
+
+.sectionCopy {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.marketBody {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.pieShell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pieChart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 260px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow:
+    0 24px 44px rgb(17 43 76 / 14%),
+    inset 0 1px 0 rgb(255 255 255 / 72%);
+}
+
+.pieCenter {
+  display: flex;
+  width: 48%;
+  aspect-ratio: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 88%);
+  box-shadow: 0 10px 18px rgb(17 43 76 / 10%);
+}
+
+.pieCenterLabel {
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pieCenterValue {
+  margin-top: 6px;
+  color: var(--text-primary);
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.legendItem {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space-3);
+  align-items: center;
+  padding: 14px 16px;
+  border: 1px solid rgb(var(--accent-rgb) / 10%);
+  border-radius: 22px;
+  background: rgb(255 255 255 / 66%);
+}
+
+.legendSwatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgb(255 255 255 / 88%);
+}
+
+.legendCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.legendLabel {
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.legendMeta {
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+}
+
+.legendValue {
+  color: var(--accent-strong);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.trendingGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.trendingCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: 26px;
+  animation: rise-in 560ms var(--ease-standard) both;
+  transition:
+    transform var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard);
+}
+
+.trendingCard:hover {
+  transform: translateY(-3px);
+  border-color: rgb(var(--accent-rgb) / 18%);
+  box-shadow:
+    0 30px 54px rgb(17 43 76 / 16%),
+    inset 0 1px 0 rgb(255 255 255 / 82%);
+}
+
+.trendingTop,
+.trendingFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.trendingBadge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  background: rgb(29 155 114 / 10%);
+  color: var(--success);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.trendingRating {
+  color: var(--accent-strong);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.trendingBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trendingName {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+}
+
+.trendingMeta {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.trendingFooter span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  background: rgb(var(--accent-rgb) / 8%);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+@keyframes rise-in {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (width <= 1100px) {
+  .heroContent,
+  .contentGrid,
+  .marketBody {
+    grid-template-columns: 1fr;
+  }
+
+  .title {
+    max-width: 14ch;
+  }
+}
+
+@media (width <= 900px) {
+  .hero,
+  .marketCard,
+  .trendingCardGroup {
+    padding: var(--space-7);
+  }
+
+  .metricsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width <= 680px) {
+  .hero {
+    padding: var(--space-6);
+    border-radius: 32px;
+  }
+
+  .metricsGrid,
+  .trendingGrid,
+  .heroPanelGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .heroActions {
+    flex-direction: column;
+  }
+
+  .primaryAction,
+  .secondaryAction {
+    width: 100%;
+  }
+
+  .marketCard,
+  .trendingCardGroup,
+  .metricCard {
+    padding: var(--space-5);
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "extends": "./eslint.config.js",
+  "rules": {
+    "react/style-prop-object": "off",
+    "react/no-inline-styles": "off"
+  },
+  "overrides": [
+    {
+      "files": [
+        "src/features/medicine-search/MedicineSearchPage.tsx",
+        "src/features/ai-recommendations/AIRecommendationsPage.tsx"
+      ],
+      "rules": {
+        "react/no-inline-styles": "off",
+        "react/style-prop-object": "off"
+      }
+    }
+  ]
+}
