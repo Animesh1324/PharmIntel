@@ -3,8 +3,7 @@
  * Reusable component for displaying each of the 6 safety checks
  */
 
-/* eslint-disable jsx-a11y/aria-proptypes */
-import React, { useState } from 'react';
+import { useState } from 'react';
 // @ts-expect-error - JS module
 import { GlassCard } from '../../../ui/index.js';
 import FindingCard from './FindingCard';
@@ -38,39 +37,39 @@ export default function CheckPanel({
   const [isExpanded, setIsExpanded] = useState(defaultExpanded);
   const statusConfig = getStatusConfig(status);
   const statusClass = {
-    critical: styles.statusCritical,
-    warning: styles.statusWarning,
-    clear: styles.statusClear,
-  }[status] || styles.statusClear;
+    critical: styles['statusCritical'],
+    warning: styles['statusWarning'],
+    clear: styles['statusClear'],
+  }[status] || styles['statusClear'];
 
   return (
     <GlassCard
       glow={status !== 'clear'}
-      className={`${styles.card} ${statusClass}`}
+        className={`${styles['card']} ${statusClass}`}
       style={{ border: `2px solid ${statusConfig.color}` }}
     >
-      <div className={styles.header} onClick={() => setIsExpanded(!isExpanded)}>
-        <div className={styles.checkNumber}>{checkNumber}</div>
-        <span className={styles.icon}>{icon}</span>
-        <div className={styles.titleWrap}>
-          <h3 className={styles.title}>{title}</h3>
-          <span className={styles.badge}>{statusConfig.label}</span>
+      <div className={styles['header']} onClick={() => setIsExpanded(!isExpanded)}>
+        <div className={styles['checkNumber']}>{checkNumber}</div>
+        <span className={styles['icon']}>{icon}</span>
+        <div className={styles['titleWrap']}>
+          <h3 className={styles['title']}>{title}</h3>
+          <span className={styles['badge']}>{statusConfig.label}</span>
         </div>
         <button
-          className={styles.expand}
-          {/* eslint-disable-next-line jsx-a11y/aria-proptypes */}
+          className={styles['expand']}
           aria-expanded={isExpanded}
+          type="button"
         >
           {isExpanded ? '▼' : '▶'}
         </button>
       </div>
 
-      <p className={styles.summary}>{summary}</p>
+      <p className={styles['summary']}>{summary}</p>
 
       {isExpanded && findings.length > 0 && (
-        <div className={styles.findings}>
-          <div className={styles.findingsDivider} />
-          <h4 className={styles.findingsTitle}>
+        <div className={styles['findings']}>
+          <div className={styles['findingsDivider']} />
+          <h4 className={styles['findingsTitle']}>
             {findings.length} Finding{findings.length !== 1 ? 's' : ''}
           </h4>
           {findings.map((finding, index) => (
@@ -87,9 +86,9 @@ export default function CheckPanel({
       )}
 
       {isExpanded && findings.length === 0 && (
-        <div className={styles.noFindings}>
-          <span className={styles.noFindingsIcon}>✅</span>
-          <p className={styles.noFindingsText}>No issues found in this check</p>
+        <div className={styles['noFindings']}>
+          <span className={styles['noFindingsIcon']}>✅</span>
+          <p className={styles['noFindingsText']}>No issues found in this check</p>
         </div>
       )}
     </GlassCard>

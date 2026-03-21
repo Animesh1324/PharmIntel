@@ -38,7 +38,7 @@
   padding: calc(var(--space-5) + env(safe-area-inset-top, 0px)) calc(var(--space-6) + env(safe-area-inset-right, 0px)) var(--space-5) calc(var(--space-6) + env(safe-area-inset-left, 0px));
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, rgb(255 255 255 / 88%), rgb(241 246 255 / 74%));
+  background: var(--glass-bg);
   box-shadow: var(--shadow-lg), var(--shadow-inset);
   -webkit-backdrop-filter: blur(var(--glass-blur, 22px));
   backdrop-filter: blur(var(--glass-blur, 22px));
@@ -146,7 +146,7 @@
   padding: 0 16px;
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-pill);
-  background: rgb(255 255 255 / 68%);
+  background: var(--bg-elevated);
   color: var(--text-primary);
   box-shadow: var(--shadow-xs), var(--shadow-inset);
   text-decoration: none;

@@ -117,20 +117,6 @@ class OpenAIProxyClient {
   }
 
   /**
-   * Vision API for image analysis (OCR alternative)
-   */
-  async analyzeImage(params: {
-    model: string;
-    messages: Array<{
-      role: string;
-      content: string | Array<{ type: string; text?: string; image_url?: { url: string } }>;
-    }>;
-    max_tokens?: number;
-  }) {
-    return this.makeRequest('chat/completions', params);
-  }
-
-  /**
    * Helper: Convert file to base64 for JSON transport
    */
   private async fileToBase64(file: Blob): Promise<string> {

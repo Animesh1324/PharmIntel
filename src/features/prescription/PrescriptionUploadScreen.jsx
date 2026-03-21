@@ -18,8 +18,8 @@ import typographySystem from '../../constants/typographySystem.js';
 // @ts-ignore - TS hook in JS file
 import { useOCRExtraction } from './hooks/useOCRExtraction.ts';
 import { createAnalysisService } from './aiAnalysisService.ts';
-import { gatherAnalysisContext } from './contextDataService.ts';
-import { saveAnalysisResults, approvePrescription, rejectPrescription } from './writeBackService.ts';
+import { gatherAnalysisContext } from './browserContextDataService.ts';
+import { saveAnalysisResults } from './browserWriteBackService.ts';
 // @ts-ignore - TS module
 import { enhanceAnalysisWithExternalAPIs } from './analysisEnhancer.ts';
 // @ts-ignore - TS import in JS file
@@ -141,7 +141,8 @@ export default function PrescriptionUploadScreen() {
     logger.info('Step 2: Gathering analysis context...');
     const context = await gatherAnalysisContext(
       DEMO_PATIENT_DB_ID,
-      ocrResult.extracted_drugs
+      ocrResult.extracted_drugs,
+      historyBundle?.patientProfile
     );
 
     logger.info('✅ Context gathered: patient data, medications, history, interactions, risks');

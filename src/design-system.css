@@ -136,10 +136,16 @@
   --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-emphasized: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-swift: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Global Effects */
+  --spotlight: radial-gradient(circle at top, rgb(255 255 255 / 62%), transparent 28%);
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
+
+  /* Reduced glare for comfortable dark mode */
+  --spotlight: radial-gradient(circle at top, rgb(255 255 255 / 4%), transparent 28%);
 
   /* Dark mode backgrounds - REAL dark surfaces */
   --bg-canvas: #0d0f14;
@@ -250,8 +256,7 @@ body {
   line-height: 1.55;
   letter-spacing: var(--letter-spacing-base);
   color: var(--text-primary);
-  background: radial-gradient(circle at top, rgb(255 255 255 / 62%), transparent 28%),
-    var(--gradient-hero);
+  background: var(--spotlight), var(--gradient-hero);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizelegibility;

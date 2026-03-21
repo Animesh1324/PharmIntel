@@ -59,7 +59,7 @@ export async function testFullAnalysisFlow(): Promise<void> {
 
   } catch (error) {
     logger.error('\n❌ ANALYSIS FAILED:');
-    logger.error(error);
+    logger.error(error instanceof Error ? error.message : String(error));
   }
 }
 

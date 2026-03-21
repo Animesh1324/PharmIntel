@@ -1,11 +1,5 @@
 import { describe, it, expect, vi, beforeAll, afterEach } from 'vitest';
 
-vi.mock('./ocrService', async (orig) => {
-  // Defer to actual implementation; we only mock deep dependency
-  const actual = await orig();
-  return actual;
-});
-
 vi.mock('../../services/openaiProxy', () => {
   return {
     openaiProxy: {

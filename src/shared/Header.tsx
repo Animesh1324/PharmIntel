@@ -174,7 +174,6 @@ function Header() {
           className="app-header__menu-toggle"
           type="button"
           aria-label={menuOpen ? t('header.closeMenu') : t('header.openMenu')}
-          {/* eslint-disable-next-line jsx-a11y/aria-proptypes */}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((open) => !open)}
         >

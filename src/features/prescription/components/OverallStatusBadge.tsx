@@ -3,7 +3,6 @@
  * Displays the overall analysis status with visual feedback
  */
 
-import React from 'react';
 import styles from './OverallStatusBadge.module.css';
 
 interface OverallStatusBadgeProps {
@@ -21,24 +20,24 @@ export default function OverallStatusBadge({
 }: OverallStatusBadgeProps) {
   const config = getStatusConfig(status);
   const statusClass = {
-    SAFE_TO_DISPENSE: styles.statusSafe,
-    REQUIRES_REVIEW: styles.statusReview,
-    DO_NOT_DISPENSE: styles.statusStop,
-  }[status] || styles.statusReview;
+    SAFE_TO_DISPENSE: styles['statusSafe'],
+    REQUIRES_REVIEW: styles['statusReview'],
+    DO_NOT_DISPENSE: styles['statusStop'],
+  }[status] || styles['statusReview'];
 
   return (
-    <div className={styles.container}>
-      <div className={`${styles.badge} ${statusClass}`}>
-        <div className={styles.iconContainer}>
-          <span className={styles.icon}>{config.icon}</span>
+    <div className={styles['container']}>
+      <div className={`${styles['badge']} ${statusClass}`}>
+        <div className={styles['iconContainer']}>
+          <span className={styles['icon']}>{config.icon}</span>
         </div>
-        <div className={styles.content}>
-          <span className={styles.label}>Overall Status</span>
-          <h2 className={styles.statusText}>{config.text}</h2>
+        <div className={styles['content']}>
+          <span className={styles['label']}>Overall Status</span>
+          <h2 className={styles['statusText']}>{config.text}</h2>
         </div>
       </div>
 
-      <div className={styles.statsGrid}>
+      <div className={styles['statsGrid']}>
         <StatCard
           label="Total Flags"
           value={totalFlags}
@@ -74,17 +73,17 @@ function StatCard({
   icon: string;
 }) {
   const valueClass = {
-    total: styles.statValueNeutral,
-    critical: styles.statValueCritical,
-    warning: styles.statValueWarning,
-  }[variant] || styles.statValueNeutral;
+    total: styles['statValueNeutral'],
+    critical: styles['statValueCritical'],
+    warning: styles['statValueWarning'],
+  }[variant] || styles['statValueNeutral'];
 
   return (
-    <div className={styles.statCard}>
-      <span className={styles.statIcon}>{icon}</span>
-      <div className={styles.statContent}>
-        <span className={styles.statLabel}>{label}</span>
-        <strong className={`${styles.statValue} ${valueClass}`}>{value}</strong>
+    <div className={styles['statCard']}>
+      <span className={styles['statIcon']}>{icon}</span>
+      <div className={styles['statContent']}>
+        <span className={styles['statLabel']}>{label}</span>
+        <strong className={`${styles['statValue']} ${valueClass}`}>{value}</strong>
       </div>
     </div>
   );

@@ -48,11 +48,10 @@ export class PrescriptionOCRService {
       const base64Image = await this.fileToBase64(file);
 
       // Call OpenAI Vision API with lightweight retries for flaky networks
-      const extractionResult = await this.retry(async (attempt) => {
-        return this.callVisionAPI(base64Image, file.type, attempt);
+      const extractionResult = await this.retry(async () => {
+        return this.callVisionAPI(base64Image, file.type);
       }, 2);
 
-    /* eslint-disable @typescript-eslint/no-explicit-any */
       // Post-process and validate results
       return this.postProcessResults(extractionResult);
 
@@ -87,25 +86,22 @@ export class PrescriptionOCRService {
    * Convert File to base64 string
    */
   private async fileToBase64(file: File): Promise<string> {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.readAsDataURL(file);
-      reader.onload = () => {
-        const result = reader.result as string;
-        if (!result) {
-          reject(new Error('Failed to read file'));
-          return;
-        }
-        // Remove data URL prefix (data:image/jpeg;base64,)
-        const base64 = result.split(',')[1];
-        if (!base64) {
-          reject(new Error('Invalid file data'));
-          return;
-        }
-        resolve(base64);
-      };
-      reader.onerror = (error) => reject(error);
-    });
+    const buffer = await file.arrayBuffer();
+    const bytes = new Uint8Array(buffer);
+
+    // Convert bytes to binary string in chunks to avoid call stack pressure.
+    let binary = '';
+    const chunkSize = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+      const chunk = bytes.subarray(i, i + chunkSize);
+      binary += String.fromCharCode(...chunk);
+    }
+
+    if (typeof btoa === 'function') {
+      return btoa(binary);
+    }
+
+    return Buffer.from(binary, 'binary').toString('base64');
   }
 
   /**
@@ -113,8 +109,7 @@ export class PrescriptionOCRService {
    */
   private async callVisionAPI(
     base64Image: string,
-    mimeType: string,
-    attempt: number
+    mimeType: string
   ): Promise<PrescriptionExtractionResult> {
     const systemPrompt = `You are Gemini 3 Pro Medical Vision, an expert clinical AI for Indian Healthcare. 
 Your task is to extract prescription details with 100% accuracy and provide clinical reasoning.
@@ -172,8 +167,7 @@ CRITICAL RULES:
 }`;
 
     try {
-      const response = await this.withTimeout(
-        // @ts-ignore
+      const response = (await this.withTimeout(
         openaiProxy.analyzeImage({
           model: this.config.model!,
           messages: [
@@ -194,9 +188,9 @@ CRITICAL RULES:
           max_tokens: this.config.maxTokens,
         }),
         REQUEST_TIMEOUT_MS
-      );
+      )) as { choices?: Array<{ message?: { content?: string } }> };
 
-      const content = response.choices[0]?.message?.content;
+      const content = response.choices?.[0]?.message?.content;
       if (!content) {
         throw {
           code: 'API_ERROR',
@@ -232,12 +226,13 @@ CRITICAL RULES:
     } catch (error) {
       // Handle API errors
       const err = error as Error;
+      const isTimeoutError = (err.message || '').toLowerCase().includes('timed out');
       // Let retry wrapper decide if we should attempt again
       throw {
         code: 'API_ERROR',
         message: `OpenAI API error: ${err.message || 'Unknown error'}`,
         details: error,
-        retryable: true,
+        retryable: !isTimeoutError,
       } as OCRError;
     }
   }
@@ -352,6 +347,9 @@ CRITICAL RULES:
     const trimmed = content.trim();
     const fenceMatch = trimmed.match(/```json\s*([\s\S]*?)\s*```/i);
     const payload = fenceMatch ? fenceMatch[1] : trimmed;
+    if (!payload) {
+      throw new Error('Empty JSON payload');
+    }
     return JSON.parse(payload);
   }
 

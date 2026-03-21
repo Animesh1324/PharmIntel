@@ -372,68 +372,6 @@ function getFoodInteractionsData(extractedDrugs: ExtractedDrug[]): FoodInteracti
   }
   return results;
 }
-      });
-    }
-  }
-  return results;
-}
-
-/**
- * Get dosage guidelines from JSON
- */
-function getDosageGuidelinesData(extractedDrugs: ExtractedDrug[]): DosageGuidelineData[] {
-  const results: DosageGuidelineData[] = [];
-  /* eslint-disable @typescript-eslint/no-explicit-any */
-  const guidelines = (dosageGuidelinesDB as any).dosageGuidelines || [];
-
-  for (const drug of extractedDrugs) {
-    const drugName = drug.drug_name_as_written.toLowerCase();
-    
-    const match = guidelines.find((m: any) => 
-      drugName.includes(m.medicineName.toLowerCase()) || 
-      (m.brands && m.brands.some((b: string) => drugName.includes(b.toLowerCase())))
-    );
-
-    if (match) {
-      results.push({
-        medicine_name: match.medicineName,
-        standard_dosing: match.standardDosing || 'Per prescriber',
-        renal_adjustment: match.renalAdjustment || 'See manufacturer label',
-        hepatic_adjustment: match.hepaticAdjustment || 'See manufacturer label',
-        geriatric_adjustment: match.geriatricAdjustment || 'Start low and go slow',
-        pediatric_adjustment: match.pediatricAdjustment || 'Weight-based dosing required'
-      });
-    }
-  }
-  return results;
-}
-
-/**
- * Get food interactions from JSON
- */
-function getFoodInteractionsData(extractedDrugs: ExtractedDrug[]): FoodInteractionData[] {
-  const results: FoodInteractionData[] = [];
-  /* eslint-disable @typescript-eslint/no-explicit-any */
-  const interactions = (foodInteractionDB as any).foodInteractions || [];
-
-  for (const drug of extractedDrugs) {
-    const drugName = drug.drug_name_as_written.toLowerCase();
-    
-    const match = interactions.find((m: any) => 
-      drugName.includes(m.medicineName.toLowerCase()) || 
-      (m.brands && m.brands.some((b: string) => drugName.includes(b.toLowerCase())))
-    );
-
-    if (match) {
-      results.push({
-        medicine_name: match.medicineName,
-        interactions: match.interactions || [],
-        recommendations: match.recommendations || []
-      });
-    }
-  }
-  return results;
-}
 
 /**
  * Get medication history events (last 12 months)
@@ -879,6 +817,10 @@ export function generateMockAnalysisContext(
     active_risk_flags: PATIENT_1_BASE_CONTEXT.active_risk_flags,
     active_recalls: PATIENT_1_BASE_CONTEXT.active_recalls,
     pricing_data: PATIENT_1_BASE_CONTEXT.pricing_data,
+    disease_mapping_data: getDiseaseMappingData(extractedDrugs),
+    lab_monitoring_data: getLabMonitoringData(extractedDrugs),
+    dosage_guidelines_data: getDosageGuidelinesData(extractedDrugs),
+    food_interactions_data: getFoodInteractionsData(extractedDrugs),
     extracted_drugs: extractedDrugs,
   };
 }

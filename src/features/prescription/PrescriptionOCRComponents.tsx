@@ -18,8 +18,9 @@ export const PrescriptionOCRProcessor: React.FC<PrescriptionOCRProcessorProps> =
   onComplete,
   onError,
 }) => {
-  const [, setIsProcessing] = useState(false);
-  const [, setProgress] = useState(0);
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [result, setResult] = useState<PrescriptionExtractionResult | null>(null);
 
   const processFile = React.useCallback(async () => {
     setIsProcessing(true);
@@ -36,6 +37,7 @@ export const PrescriptionOCRProcessor: React.FC<PrescriptionOCRProcessorProps> =
 
       clearInterval(progressInterval);
       setProgress(100);
+      setResult(result);
 
       // Call completion callback
       setTimeout(() => {
@@ -53,10 +55,21 @@ export const PrescriptionOCRProcessor: React.FC<PrescriptionOCRProcessorProps> =
     processFile();
   }, [processFile]);
 
+  if (isProcessing || !result) {
+    return (
+      <div className="extraction-results">
+        <div className="results-header">
+          <h3>Processing Prescription</h3>
+        </div>
+        <p>{progress}% complete</p>
+      </div>
+    );
+  }
+
   const getStatusBadge = () => {
     const badges = {
-      completed: { label: 'Completed', className: 'badge-success' },
-      processing: { label: 'Processing', className: 'badge-warning' },
+      success: { label: 'Completed', className: 'badge-success' },
+      partial: { label: 'Partial', className: 'badge-warning' },
       failed: { label: 'Failed', className: 'badge-error' },
     };
     return badges[result.status];
@@ -179,23 +192,6 @@ export const PrescriptionOCRProcessor: React.FC<PrescriptionOCRProcessorProps> =
         </div>
       )}
 
-      <div className="actions">
-        {onApprove && (
-          <button className="btn btn-primary" onClick={onApprove}>
-            Approve & Continue
-          </button>
-        )}
-        {onEdit && (
-          <button className="btn btn-secondary" onClick={onEdit}>
-            Edit Details
-          </button>
-        )}
-        {onCancel && (
-          <button className="btn btn-tertiary" onClick={onCancel}>
-            Cancel
-          </button>
-        )}
-      </div>
     </div>
   );
 };

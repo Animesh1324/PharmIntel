@@ -68,7 +68,6 @@ export function SearchBar({
           aria-controls={showSuggestions ? listId : undefined}
           role="combobox"
           aria-autocomplete="list"
-          {/* eslint-disable-next-line jsx-a11y/aria-proptypes */}
           aria-expanded={showSuggestions}
           aria-activedescendant={
             showSuggestions && activeIndex >= 0 ? `${listId}-${suggestions[activeIndex]?.id}` : undefined
@@ -90,9 +89,11 @@ export function SearchBar({
               if (activeIndex >= 0) {
                 event.preventDefault();
                 const selected = suggestions[activeIndex];
-                onSuggestionSelect?.(selected);
-                onValueChange(selected.label);
-                setActiveIndex(-1);
+                if (selected) {
+                  onSuggestionSelect?.(selected);
+                  onValueChange(selected.label);
+                  setActiveIndex(-1);
+                }
               }
             } else if (event.key === 'Escape') {
               setActiveIndex(-1);
@@ -130,7 +131,6 @@ export function SearchBar({
               className={[styles['suggestion'], activeIndex === index ? styles['suggestionActive'] : ''].filter(Boolean).join(' ')}
               onClick={() => onSuggestionSelect?.(suggestion)}
               role="option"
-              {/* eslint-disable-next-line jsx-a11y/aria-proptypes */}
               aria-selected={activeIndex === index}
               type="button"
             >

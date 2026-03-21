@@ -9,6 +9,7 @@
     "dev:full": "concurrently \"npm run dev:passkey-server\" \"npm run dev\"",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
+    "verify": "npm run lint && npm run test:run && npm run build",
     "lint:md": "npx markdownlint-cli2",
     "lint:md:fix": "npx markdownlint-cli2 --fix",
     "test": "vitest",

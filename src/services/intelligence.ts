@@ -26,6 +26,8 @@ export interface RiskAnalysis {
   lifestyleAdvice: string[];
 }
 
+type InteractionEntry = RiskAnalysis['interactions'][number];
+
 export class ClinicalIntelligenceEngine {
   
   /**
@@ -42,7 +44,12 @@ export class ClinicalIntelligenceEngine {
     // 1. Check Drug-Drug Interactions
     for (let i = 0; i < medicines.length; i++) {
         for (let j = i + 1; j < medicines.length; j++) {
-            const interaction = this.checkInteraction(medicines[i], medicines[j]);
+            const medA = medicines[i];
+            const medB = medicines[j];
+            if (!medA || !medB) {
+              continue;
+            }
+            const interaction = this.checkInteraction(medA, medB);
             if (interaction) {
                 risks.interactions.push(interaction);
                 if (interaction.severity === 'severe') risks.riskLevel = 'CRITICAL';
@@ -68,7 +75,7 @@ export class ClinicalIntelligenceEngine {
     return risks;
   }
 
-  private checkInteraction(med1: Medicine, med2: Medicine): any | null {
+  private checkInteraction(med1: Medicine, med2: Medicine): InteractionEntry | null {
     // Database lookup logic would go here
     // Hardcoded demo logic for common Indian combos
     

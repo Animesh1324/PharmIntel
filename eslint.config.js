@@ -37,6 +37,34 @@ export default defineConfig([
       'react/no-inline-styles': 'off',
     },
   },
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: [
+      'src/db/**',
+      'src/features/prescription/contextDataService.ts',
+      'src/features/prescription/writeBackService.ts',
+    ],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: 'better-sqlite3',
+              message: 'Node-only module. Do not import in browser source; use server-side adapters.',
+            },
+          ],
+          patterns: [
+            {
+              group: ['**/db/database', '**/db/database.ts', '**/db/database.js'],
+              message:
+                'Node-backed DB helper is server-only. Use browser-safe service modules in frontend code.',
+            },
+          ],
+        },
+      ],
+    },
+  },
   // Override: suppress style inline warnings for specific components
   {
     files: ['src/features/medicine-search/MedicineSearchPage.tsx', 'src/features/ai-recommendations/AIRecommendationsPage.tsx'],

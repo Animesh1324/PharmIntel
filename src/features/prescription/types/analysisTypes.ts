@@ -138,6 +138,17 @@ export interface MonitoringRecommendations {
   lifestyleTips?: string[];
 }
 
+export interface DietPrecautionEngine {
+  per_medicine: unknown[];
+  aggregated: {
+    summary: string;
+    avoidFoods: string[];
+    recommendedFoods: string[];
+    hydrationAdvice?: string[];
+    lifestylePrecautions?: string[];
+  };
+}
+
 /**
  * Overall Summary
  */
@@ -241,6 +252,8 @@ export interface PrescriptionAnalysisReport {
   // NEW: Advanced Deep Checks
   check_7_lifestyle_optimization: Check7LifestylePlan;
   check_8_clinical_monitoring: Check8ClinicalMonitoring;
+  monitoring_recommendations?: MonitoringRecommendations;
+  diet_precaution_engine?: DietPrecautionEngine;
 
   overall_summary: OverallSummary;
 }

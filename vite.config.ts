@@ -19,6 +19,7 @@ export default defineConfig({
       '@types': path.resolve(__dirname, 'src/types'),
       '@auth': path.resolve(__dirname, 'src/features/auth'),
       '@api': path.resolve(__dirname, 'src/features/api.ts'),
+      'better-sqlite3': path.resolve(__dirname, 'src/shims/better-sqlite3.browser.ts'),
     },
   },
   server: {
@@ -204,6 +205,7 @@ export default defineConfig({
   build: {
     target: 'esnext',
     minify: 'terser',
+    cssMinify: 'esbuild',
     rollupOptions: {
       input: {
         main: path.resolve(__dirname, 'index.html'),
