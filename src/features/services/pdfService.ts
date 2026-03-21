@@ -3,9 +3,27 @@
  * Utilities for generating PDF documents from prescriptions, comparisons, and reports
  */
 
-import jsPDF from 'jspdf';
-import html2canvas from 'html2canvas';
 import { logger } from '../../utils/logger';
+
+type JsPDFModule = typeof import('jspdf');
+type Html2CanvasModule = typeof import('html2canvas');
+
+let pdfDepsPromise:
+  | Promise<{ jsPDF: JsPDFModule['default']; html2canvas: Html2CanvasModule['default'] }>
+  | null = null;
+
+async function loadPdfDeps() {
+  if (!pdfDepsPromise) {
+    pdfDepsPromise = Promise.all([import('jspdf'), import('html2canvas')]).then(
+      ([jsPDFMod, html2canvasMod]) => ({
+        jsPDF: jsPDFMod.default,
+        html2canvas: html2canvasMod.default,
+      })
+    );
+  }
+
+  return pdfDepsPromise;
+}
 
 export interface PDFOptions {
   filename: string;
@@ -51,6 +69,8 @@ export class PDFService {
     element: HTMLElement,
     options: PDFOptions
   ): Promise<void> {
+    const { jsPDF, html2canvas } = await loadPdfDeps();
+
     try {
       const canvas = await html2canvas(element, {
         scale: 2,
@@ -100,7 +120,9 @@ export class PDFService {
   /**
    * Generate prescription PDF with professional formatting
    */
-  static generatePrescriptionPDF(data: PrescriptionData): void {
+  static async generatePrescriptionPDF(data: PrescriptionData): Promise<void> {
+    const { jsPDF } = await loadPdfDeps();
+
     const pdf = new jsPDF();
     const pageWidth = pdf.internal.pageSize.getWidth();
     let yPosition = 20;
@@ -246,7 +268,9 @@ export class PDFService {
   /**
    * Generate medicine comparison PDF
    */
-  static generateComparisonPDF(medicines: Medicine[]): void {
+  static async generateComparisonPDF(medicines: Medicine[]): Promise<void> {
+    const { jsPDF } = await loadPdfDeps();
+
     const pdf = new jsPDF('l', 'mm', 'a4'); // Landscape orientation
     const pageWidth = pdf.internal.pageSize.getWidth();
     let yPosition = 20;
@@ -330,12 +354,14 @@ export class PDFService {
   /**
    * Generate analytics report PDF
    */
-  static generateAnalyticsReportPDF(data: {
+  static async generateAnalyticsReportPDF(data: {
     title: string;
     period: string;
     metrics: Array<{ label: string; value: string | number }>;
     charts?: string[]; // Base64 encoded chart images
-  }): void {
+  }): Promise<void> {
+    const { jsPDF } = await loadPdfDeps();
+
     const pdf = new jsPDF();
     const pageWidth = pdf.internal.pageSize.getWidth();
     let yPosition = 20;

@@ -1,4 +1,4 @@
-import { useId, type FormEvent, type InputHTMLAttributes } from 'react';
+import { useId, useState, type FormEvent, type InputHTMLAttributes } from 'react';
 import styles from './SearchBar.module.css';
 
 export interface SearchSuggestion {
@@ -39,6 +39,7 @@ export function SearchBar({
   const inputId = id || generatedId;
   const listId = `${inputId}-suggestions`;
   const showSuggestions = value.trim().length > 0 && suggestions.length > 0;
+  const [activeIndex, setActiveIndex] = useState(-1);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -66,7 +67,32 @@ export function SearchBar({
           placeholder={placeholder}
           aria-controls={showSuggestions ? listId : undefined}
           aria-expanded={showSuggestions}
-          onChange={(event) => onValueChange(event.target.value)}
+          aria-activedescendant={showSuggestions && activeIndex >= 0 ? `${listId}-${suggestions[activeIndex]?.id}` : undefined}
+          onChange={(event) => {
+            setActiveIndex(-1);
+            onValueChange(event.target.value);
+          }}
+          onKeyDown={(event) => {
+            if (!showSuggestions || suggestions.length === 0) return;
+
+            if (event.key === 'ArrowDown') {
+              event.preventDefault();
+              setActiveIndex((prev) => (prev + 1) % suggestions.length);
+            } else if (event.key === 'ArrowUp') {
+              event.preventDefault();
+              setActiveIndex((prev) => (prev <= 0 ? suggestions.length - 1 : prev - 1));
+            } else if (event.key === 'Enter') {
+              if (activeIndex >= 0) {
+                event.preventDefault();
+                const selected = suggestions[activeIndex];
+                onSuggestionSelect?.(selected);
+                onValueChange(selected.label);
+                setActiveIndex(-1);
+              }
+            } else if (event.key === 'Escape') {
+              setActiveIndex(-1);
+            }
+          }}
         />
         <div className={styles['trailing']}>
           {loading ? <span className={styles['loading']} aria-hidden="true" /> : null}
@@ -87,12 +113,14 @@ export function SearchBar({
 
       {showSuggestions ? (
         <div className={styles['suggestions']} id={listId} role="listbox">
-          {suggestions.map((suggestion) => (
+          {suggestions.map((suggestion, index) => (
             <button
               key={suggestion.id}
-              className={styles['suggestion']}
+              id={`${listId}-${suggestion.id}`}
+              className={[styles['suggestion'], activeIndex === index ? styles['suggestionActive'] : ''].filter(Boolean).join(' ')}
               onClick={() => onSuggestionSelect?.(suggestion)}
               role="option"
+              aria-selected={activeIndex === index}
               type="button"
             >
               <span className={styles['suggestionIcon']} aria-hidden="true">

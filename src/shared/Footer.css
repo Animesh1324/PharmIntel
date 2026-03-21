@@ -13,6 +13,7 @@
     max-width: 1400px;
     margin: 0 auto;
     padding: 40px 20px;
+    padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
 }
 
 .footer-content {
@@ -123,6 +124,7 @@
 @media (max-width: 768px) {
     .footer-container {
         padding: 24px 16px;
+        padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
     }
 
     .footer-content {
@@ -150,6 +152,7 @@
 @media (max-width: 480px) {
     .footer-container {
         padding: 16px 12px;
+        padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
     }
 
     .footer-content {

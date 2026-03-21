@@ -17,9 +17,21 @@ import type {
   KnownInteraction,
   RiskFlag,
   ActiveRecall,
-  DrugPricing
+  DrugPricing,
+  DiseaseMapData,
+  LabMonitorData,
+  DosageGuidelineData,
+  FoodInteractionData
 } from './aiPromptBuilder';
 import type { ExtractedDrug } from './types/ocrTypes';
+
+// Import JSON data for enhancement
+import diseaseMappingDB from '../../db/data/diseaseMappingDB.json';
+import labMonitoringDB from '../../db/data/labMonitoringDB.json';
+import dosageGuidelinesDB from '../../db/data/dosageGuidelinesDB.json';
+import foodInteractionDB from '../../db/data/foodInteractionDB.json';
+
+const normalize = (value: string | null | undefined) => (value || '').trim().toLowerCase();
 
 interface PatientRow {
   patient_id: number;
@@ -118,6 +130,12 @@ export async function gatherAnalysisContext(
     getDrugPricing(extractedDrugs),
   ]);
 
+  // Enhance with JSON data
+  const diseaseMapping = getDiseaseMappingData(extractedDrugs);
+  const labMonitoring = getLabMonitoringData(extractedDrugs);
+  const dosageGuidelines = getDosageGuidelinesData(extractedDrugs);
+  const foodInteractions = getFoodInteractionsData(extractedDrugs);
+
   return {
     patient,
     current_medications: currentMeds,
@@ -126,6 +144,10 @@ export async function gatherAnalysisContext(
     active_risk_flags: riskFlags,
     active_recalls: recalls,
     pricing_data: pricing,
+    disease_mapping_data: diseaseMapping,
+    lab_monitoring_data: labMonitoring,
+    dosage_guidelines_data: dosageGuidelines,
+    food_interactions_data: foodInteractions,
     extracted_drugs: extractedDrugs,
   };
 }
@@ -224,6 +246,193 @@ async function getCurrentMedications(patientId: number | string): Promise<Active
       status,
     };
   });
+}
+
+/**
+ * Get disease mapping data from JSON
+ */
+function getDiseaseMappingData(extractedDrugs: ExtractedDrug[]): DiseaseMapData[] {
+  const results: DiseaseMapData[] = [];
+  /* eslint-disable @typescript-eslint/no-explicit-any */
+  const mappings = (diseaseMappingDB as any).diseaseMappings || [];
+
+  for (const drug of extractedDrugs) {
+    const drugName = normalize(drug.drug_name_as_written);
+    
+    // Simple fuzzy match
+    const match = mappings.find((m: any) => 
+      drugName.includes(m.medicineName.toLowerCase()) || 
+      (m.brands && m.brands.some((b: string) => drugName.includes(b.toLowerCase())))
+    );
+
+    if (match) {
+      results.push({
+        medicine_name: match.medicineName,
+        drug_class: match.drugClass,
+        common_indications: match.commonIndications,
+        contraindications: match.contraindications || [],
+        pregnancy_risk: match.pregnancyRisk
+      });
+    }
+  }
+  return results;
+}
+
+/**
+ * Get lab monitoring data from JSON
+ */
+function getLabMonitoringData(extractedDrugs: ExtractedDrug[]): LabMonitorData[] {
+  const results: LabMonitorData[] = [];
+  /* eslint-disable @typescript-eslint/no-explicit-any */
+  const monitoring = (labMonitoringDB as any).labMonitoring || [];
+
+  for (const drug of extractedDrugs) {
+    const drugName = normalize(drug.drug_name_as_written);
+    
+    const match = monitoring.find((m: any) => 
+      drugName.includes(m.medicineName.toLowerCase()) || 
+      (m.brands && m.brands.some((b: string) => drugName.includes(b.toLowerCase())))
+    );
+
+    if (match) {
+      results.push({
+        medicine_name: match.medicineName,
+        required_tests: match.requiredTests || [],
+        frequency: match.frequencyDescription || match.frequency,
+        danger_signs: match.dangerSigns || []
+      });
+    }
+  }
+  return results;
+}
+
+function getDosageGuidelinesData(extractedDrugs: ExtractedDrug[]): DosageGuidelineData[] {
+  const results: DosageGuidelineData[] = [];
+  /* eslint-disable @typescript-eslint/no-explicit-any */
+  const guidelines = (dosageGuidelinesDB as any).dosageGuidelines || [];
+
+  for (const drug of extractedDrugs) {
+    const drugName = normalize(drug.drug_name_as_written);
+    
+    const match = guidelines.find((m: any) => 
+      drugName.includes(m.medicineName.toLowerCase()) || 
+      m.medicineID.includes(drugName)
+    );
+
+    if (match) {
+      results.push({
+        medicine_name: match.medicineName,
+        standard_dosing: `${match.adultRange.typical} ${match.adultRange.unit}`,
+        renal_adjustment: Array.isArray(match.doseWarnings) 
+          ? match.doseWarnings.find((w: string) => w.includes('renal') || w.includes('eGFR')) || 'Use caution' 
+          : 'Check guidelines',
+        hepatic_adjustment: 'Check guidelines',
+        geriatric_adjustment: match.elderlyRange ? `${match.elderlyRange.typical} ${match.elderlyRange.unit} (${match.elderlyRange.warning})` : 'Use caution'  ,
+        pediatric_adjustment: match.childRange ? `${match.childRange.typical} ${match.childRange.unit}` : 'Not recommended'
+      });
+    }
+  }
+  return results;
+}
+
+function getFoodInteractionsData(extractedDrugs: ExtractedDrug[]): FoodInteractionData[] {
+  const results: FoodInteractionData[] = [];
+  /* eslint-disable @typescript-eslint/no-explicit-any */
+  const interactions = (foodInteractionDB as any) || [];
+
+  for (const drug of extractedDrugs) {
+    const drugName = normalize(drug.drug_name_as_written);
+    
+    // Arrays might be flat or nested depending on JSON structure, handling simple array for now
+    const match = interactions.find((m: any) => 
+      drugName.includes(normalize((m.drugId || '').replace('drug-', '')))
+    );
+
+    if (match) {
+      results.push({
+        medicine_name: drug.drug_name_as_written,
+        interactions: [
+            match.alcoholWarning,
+            match.milkInteraction,
+            match.citrusInteraction,
+            match.spicyFoodWarning,
+            match.caffeineWarning,
+            match.fastingWarning
+        ].filter(Boolean),
+        recommendations: [
+            match.foodAdvisory,
+            match.hydrationAdvice,
+            match.mealTiming ? `Meal timing: ${match.mealTiming}` : null,
+            ...(match.recommendedFoods || []).map((f: string) => `Eat: ${f}`),
+            ...(match.avoidFoods || []).map((f: string) => `Avoid: ${f}`),
+            ...(match.lifestylePrecautions || [])
+        ].filter(Boolean)
+      });
+    }
+  }
+  return results;
+}
+      });
+    }
+  }
+  return results;
+}
+
+/**
+ * Get dosage guidelines from JSON
+ */
+function getDosageGuidelinesData(extractedDrugs: ExtractedDrug[]): DosageGuidelineData[] {
+  const results: DosageGuidelineData[] = [];
+  /* eslint-disable @typescript-eslint/no-explicit-any */
+  const guidelines = (dosageGuidelinesDB as any).dosageGuidelines || [];
+
+  for (const drug of extractedDrugs) {
+    const drugName = drug.drug_name_as_written.toLowerCase();
+    
+    const match = guidelines.find((m: any) => 
+      drugName.includes(m.medicineName.toLowerCase()) || 
+      (m.brands && m.brands.some((b: string) => drugName.includes(b.toLowerCase())))
+    );
+
+    if (match) {
+      results.push({
+        medicine_name: match.medicineName,
+        standard_dosing: match.standardDosing || 'Per prescriber',
+        renal_adjustment: match.renalAdjustment || 'See manufacturer label',
+        hepatic_adjustment: match.hepaticAdjustment || 'See manufacturer label',
+        geriatric_adjustment: match.geriatricAdjustment || 'Start low and go slow',
+        pediatric_adjustment: match.pediatricAdjustment || 'Weight-based dosing required'
+      });
+    }
+  }
+  return results;
+}
+
+/**
+ * Get food interactions from JSON
+ */
+function getFoodInteractionsData(extractedDrugs: ExtractedDrug[]): FoodInteractionData[] {
+  const results: FoodInteractionData[] = [];
+  /* eslint-disable @typescript-eslint/no-explicit-any */
+  const interactions = (foodInteractionDB as any).foodInteractions || [];
+
+  for (const drug of extractedDrugs) {
+    const drugName = drug.drug_name_as_written.toLowerCase();
+    
+    const match = interactions.find((m: any) => 
+      drugName.includes(m.medicineName.toLowerCase()) || 
+      (m.brands && m.brands.some((b: string) => drugName.includes(b.toLowerCase())))
+    );
+
+    if (match) {
+      results.push({
+        medicine_name: match.medicineName,
+        interactions: match.interactions || [],
+        recommendations: match.recommendations || []
+      });
+    }
+  }
+  return results;
 }
 
 /**

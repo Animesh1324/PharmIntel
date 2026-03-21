@@ -36,6 +36,8 @@ const aiAnalysisService = createAnalysisService(import.meta.env.VITE_OPENAI_API_
 export default function PrescriptionUploadScreen() {
   const [asset, setAsset] = useState(null);
   const [analysisResult, setAnalysisResult] = useState(null);
+  const [ocrStatus, setOcrStatus] = useState(null);
+  const [pendingOcrResult, setPendingOcrResult] = useState(null);
   const [historyBundle, setHistoryBundle] = useState({ history: [], analytics: null, patientProfile: null });
   const [statusMessage, setStatusMessage] = useState('');
   const [loadingState, setLoadingState] = useState({
@@ -71,6 +73,8 @@ export default function PrescriptionUploadScreen() {
       const uploadedAsset = await uploadPrescription({ file, sourceType: 'file' });
       setAsset(uploadedAsset);
       setAnalysisResult(null);
+      setOcrStatus(null);
+      setPendingOcrResult(null);
     } catch (error) {
       setStatusMessage(error.message);
     }
@@ -84,6 +88,8 @@ export default function PrescriptionUploadScreen() {
       });
       setAsset(uploadedAsset);
       setAnalysisResult(null);
+      setOcrStatus(null);
+      setPendingOcrResult(null);
     } catch (error) {
       setStatusMessage(error.message);
     }
@@ -98,80 +104,106 @@ export default function PrescriptionUploadScreen() {
     try {
       setLoadingState({ analyzing: true, step: 'ocr', message: '🔍 Extracting drugs from prescription...' });
       setStatusMessage('');
+      setPendingOcrResult(null);
+      setAnalysisResult(null);
 
       // Step 1: OCR Extraction
       logger.info('Step 1: Starting OCR extraction...');
       const ocrResult = await extractPrescription(asset.file);
+      setOcrStatus(ocrResult);
 
-      if (ocrResult.status !== 'success') {
-        throw new Error(`OCR extraction failed: ${ocrResult.warnings?.join(', ') || 'Unknown error'}`);
+      if (ocrResult.status === 'failed') {
+        setLoadingState({ analyzing: false, step: 'error', message: '' });
+        setStatusMessage(`❌ OCR failed: ${ocrResult.warnings?.join(', ') || 'Unknown error'}`);
+        return;
       }
 
-      logger.info(`✅ OCR complete: ${ocrResult.extracted_drugs.length} drugs extracted`);
-      setLoadingState({ analyzing: true, step: 'context', message: '📊 Gathering patient data and medical history...' });
-
-      // Step 2: Gather Patient Context
-      logger.info('Step 2: Gathering analysis context...');
-      const context = await gatherAnalysisContext(
-        DEMO_PATIENT_DB_ID,
-        ocrResult.extracted_drugs
-      );
-
-      logger.info('✅ Context gathered: patient data, medications, history, interactions, risks');
-      setLoadingState({ analyzing: true, step: 'analysis', message: '🤖 Running AI safety analysis (6 checks)...' });
-
-      // Step 3: AI Analysis
-      logger.info('Step 3: Running AI analysis...');
-      const analysisReport = await aiAnalysisService.analyzePrescription(
-        ocrResult.extracted_drugs,
-        context
-      );
-
-      logger.info(`✅ Analysis complete: ${analysisReport.overall_summary.overall_status}`);
-      setLoadingState({ analyzing: true, step: 'enhancement', message: '🌐 Checking FDA recalls and external databases...' });
-
-      // Step 3.5: Enhance with External APIs (FDA, RxNorm, DailyMed)
-      logger.info('Step 3.5: Enhancing with external APIs...');
-      const enhancementResult = await enhanceAnalysisWithExternalAPIs(analysisReport);
-      const enhancedReport = enhancementResult.report;
-
-      logger.info(`✅ Enhancement complete: ${enhancementResult.enhancementMetadata.fdaRecallsChecked ? 'FDA recalls checked' : 'FDA check skipped'}, ${enhancementResult.enhancementMetadata.rxNormVerified ? 'RxNorm verified' : 'RxNorm skipped'}`);
-
-      // Step 4: Set Results
-      setAnalysisResult({
-        ocrResult,
-        analysisReport: enhancedReport,
-        timestamp: new Date().toISOString(),
-        enhancementMetadata: enhancementResult.enhancementMetadata,
-        interactionVerifications: enhancementResult.interactionVerifications,
-      });
-
-      setLoadingState({ analyzing: false, step: 'complete', message: '' });
-
-      // Show enhancement status
-      if (enhancementResult.enhancementMetadata.errors.length > 0) {
-        logger.warn('Enhancement warnings:', enhancementResult.enhancementMetadata.errors);
-        setStatusMessage('✅ Analysis complete! (Some external API checks skipped - using AI analysis only)');
-      } else {
-        setStatusMessage('✅ Analysis complete with FDA recall checking! Review the results below.');
+      if (ocrResult.status === 'partial') {
+        setPendingOcrResult(ocrResult);
+        setLoadingState({ analyzing: false, step: 'awaiting-confirm', message: '' });
+        setStatusMessage(`⚠️ OCR partially read the prescription: ${ocrResult.warnings?.join(' | ') || 'Unclear text'}. Review and continue or retake.`);
+        return;
       }
 
-      // Generate reminder suggestions
-      const suggestions = prescriptionToReminderSuggestions(enhancedReport);
-      if (suggestions.length > 0) {
-        const existingReminders = reminderService.getAllReminders();
-        const newSuggestions = filterNewReminderSuggestions(suggestions, existingReminders);
-        if (newSuggestions.length > 0) {
-          setReminderSuggestions(newSuggestions);
-          setShowReminderSuggestions(true);
-        }
-      }
+      await runAnalysisPipeline(ocrResult);
 
     } catch (error) {
       logger.error('Analysis error:', error);
       setLoadingState({ analyzing: false, step: 'error', message: '' });
       setStatusMessage(`❌ Analysis failed: ${error.message}`);
     }
+  }
+
+  async function runAnalysisPipeline(ocrResult) {
+    logger.info(`✅ OCR complete: ${ocrResult.extracted_drugs.length} drugs extracted`);
+    setLoadingState({ analyzing: true, step: 'context', message: '📊 Gathering patient data and medical history...' });
+
+    logger.info('Step 2: Gathering analysis context...');
+    const context = await gatherAnalysisContext(
+      DEMO_PATIENT_DB_ID,
+      ocrResult.extracted_drugs
+    );
+
+    logger.info('✅ Context gathered: patient data, medications, history, interactions, risks');
+    setLoadingState({ analyzing: true, step: 'analysis', message: '🤖 Running AI safety analysis (6 checks)...' });
+
+    logger.info('Step 3: Running AI analysis...');
+    const analysisReport = await aiAnalysisService.analyzePrescription(
+      ocrResult.extracted_drugs,
+      context
+    );
+
+    logger.info(`✅ Analysis complete: ${analysisReport.overall_summary.overall_status}`);
+    setLoadingState({ analyzing: true, step: 'enhancement', message: '🌐 Checking FDA recalls and external databases...' });
+
+    logger.info('Step 3.5: Enhancing with external APIs...');
+    const enhancementResult = await enhanceAnalysisWithExternalAPIs(analysisReport);
+    const enhancedReport = enhancementResult.report;
+
+    logger.info(`✅ Enhancement complete: ${enhancementResult.enhancementMetadata.fdaRecallsChecked ? 'FDA recalls checked' : 'FDA check skipped'}, ${enhancementResult.enhancementMetadata.rxNormVerified ? 'RxNorm verified' : 'RxNorm skipped'}`);
+
+    setAnalysisResult({
+      ocrResult,
+      analysisReport: enhancedReport,
+      timestamp: new Date().toISOString(),
+      enhancementMetadata: enhancementResult.enhancementMetadata,
+      interactionVerifications: enhancementResult.interactionVerifications,
+    });
+
+    setLoadingState({ analyzing: false, step: 'complete', message: '' });
+
+    if (enhancementResult.enhancementMetadata.errors.length > 0) {
+      logger.warn('Enhancement warnings:', enhancementResult.enhancementMetadata.errors);
+      setStatusMessage('✅ Analysis complete! (Some external API checks skipped - using AI analysis only)');
+    } else {
+      setStatusMessage('✅ Analysis complete with FDA recall checking! Review the results below.');
+    }
+
+    const suggestions = prescriptionToReminderSuggestions(enhancedReport);
+    if (suggestions.length > 0) {
+      const existingReminders = reminderService.getAllReminders();
+      const newSuggestions = filterNewReminderSuggestions(suggestions, existingReminders);
+      if (newSuggestions.length > 0) {
+        setReminderSuggestions(newSuggestions);
+        setShowReminderSuggestions(true);
+      }
+    }
+  }
+
+  async function handleProceedAfterPartial() {
+    if (!pendingOcrResult) return;
+    setStatusMessage('');
+    setLoadingState({ analyzing: true, step: 'context', message: '📊 Gathering patient data and medical history...' });
+    await runAnalysisPipeline(pendingOcrResult);
+    setPendingOcrResult(null);
+  }
+
+  function handleRetakeFromPartial() {
+    setStatusMessage('Please retake or re-upload the prescription for a clearer scan.');
+    setOcrStatus(null);
+    setPendingOcrResult(null);
+    setAnalysisResult(null);
+    setAsset(null);
   }
 
   async function handleSave() {
@@ -305,6 +337,57 @@ export default function PrescriptionUploadScreen() {
                 }} />
               </div>
               <p style={progressTextStyle}>{loadingState.message}</p>
+            </div>
+          )}
+        </GlassCard>
+      )}
+
+      {/* OCR Status & Warnings */}
+      {ocrStatus && (
+        <GlassCard glow={ocrStatus.status !== 'success'}>
+          <div style={cardHeaderStyle}>
+            <div style={pillStackStyle}>
+              <span style={{ ...pillStyle, ...(ocrStatus.status === 'success' ? successPillStyle : ocrStatus.status === 'partial' ? warningPillStyle : errorPillStyle) }}>
+                Status: {ocrStatus.status}
+              </span>
+              <span style={{ ...pillStyle, ...(ocrStatus.confidence === 'high' ? successPillStyle : ocrStatus.confidence === 'medium' ? warningPillStyle : errorPillStyle) }}>
+                Confidence: {ocrStatus.confidence || 'unknown'}
+              </span>
+            </div>
+            {pendingOcrResult && (
+              <span style={softNoteStyle}>Review the warnings before continuing analysis.</span>
+            )}
+          </div>
+
+          {ocrStatus.warnings?.length > 0 && (
+            <div style={{ marginTop: 12 }}>
+              <strong>Warnings</strong>
+              <ul style={{ margin: '8px 0 0 18px', color: colorSystem.light.textSecondary }}>
+                {ocrStatus.warnings.map((w, i) => (
+                  <li key={i}>{w}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {ocrStatus.extracted_drugs?.length === 0 && (
+            <p style={{ marginTop: 8 }}>No structured medications were extracted. Try retaking the photo with better lighting or focus.</p>
+          )}
+
+          {ocrStatus.status === 'partial' && (
+            <div style={partialActionRowStyle}>
+              <NeoButton
+                onClick={handleProceedAfterPartial}
+                disabled={loadingState.analyzing}
+              >
+                Proceed with partial OCR
+              </NeoButton>
+              <NeoButton
+                onClick={handleRetakeFromPartial}
+                disabled={loadingState.analyzing}
+              >
+                Retake / Re-upload
+              </NeoButton>
             </div>
           )}
         </GlassCard>
@@ -469,3 +552,57 @@ const statusMessageStyle = (isError) => ({
   marginBottom: 20,
   textAlign: 'center',
 });
+
+const cardHeaderStyle = {
+  display: 'flex',
+  justifyContent: 'space-between',
+  alignItems: 'center',
+  gap: 12,
+};
+
+const pillStackStyle = {
+  display: 'flex',
+  flexWrap: 'wrap',
+  gap: 8,
+};
+
+const pillStyle = {
+  display: 'inline-flex',
+  alignItems: 'center',
+  padding: '6px 12px',
+  borderRadius: 999,
+  fontSize: '0.85rem',
+  fontWeight: 700,
+  letterSpacing: '0.02em',
+  border: '1px solid transparent',
+};
+
+const successPillStyle = {
+  background: 'rgba(52, 199, 89, 0.12)',
+  color: colorSystem.medical.success,
+  borderColor: 'rgba(52, 199, 89, 0.35)',
+};
+
+const warningPillStyle = {
+  background: 'rgba(255, 204, 0, 0.12)',
+  color: colorSystem.medical.warning,
+  borderColor: 'rgba(255, 204, 0, 0.35)',
+};
+
+const errorPillStyle = {
+  background: 'rgba(255, 59, 48, 0.12)',
+  color: colorSystem.medical.error,
+  borderColor: 'rgba(255, 59, 48, 0.35)',
+};
+
+const softNoteStyle = {
+  fontSize: '0.9rem',
+  color: colorSystem.light.textSecondary,
+};
+
+const partialActionRowStyle = {
+  marginTop: 16,
+  display: 'flex',
+  gap: 12,
+  flexWrap: 'wrap',
+};

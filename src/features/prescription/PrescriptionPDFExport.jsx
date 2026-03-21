@@ -9,7 +9,7 @@ const PrescriptionPDFExport = ({ prescription, variant = 'button', className = '
 
   const handleGeneratePDF = async () => {
     setIsGenerating(true);
-    
+
     try {
       // Transform prescription data to PDF format
       const pdfData = {
@@ -29,7 +29,7 @@ const PrescriptionPDFExport = ({ prescription, variant = 'button', className = '
       };
 
       // Generate PDF using the service
-      PDFService.generatePrescriptionPDF(pdfData);
+      await PDFService.generatePrescriptionPDF(pdfData);
     } catch (error) {
       logger.error('PDF generation failed:', error);
       alert('Failed to generate PDF. Please try again.');
@@ -40,9 +40,9 @@ const PrescriptionPDFExport = ({ prescription, variant = 'button', className = '
 
   const handlePrintVersion = async () => {
     if (!printRef.current) return;
-    
+
     setIsGenerating(true);
-    
+
     try {
       await PDFService.generateFromElement(printRef.current, {
         filename: `prescription-${prescription.patientName.replace(/\s+/g, '-')}-${Date.now()}.pdf`,

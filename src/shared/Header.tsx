@@ -174,6 +174,7 @@ function Header() {
           className="app-header__menu-toggle"
           type="button"
           aria-label={menuOpen ? t('header.closeMenu') : t('header.openMenu')}
+          aria-expanded={menuOpen}
           onClick={() => setMenuOpen((open) => !open)}
         >
           <span className="app-header__menu-icon" />

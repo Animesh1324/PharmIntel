@@ -1,6 +1,6 @@
 /**
  * Prescription AI Analysis Service
- * Performs comprehensive 6-check safety analysis on prescriptions
+ * Performs comprehensive 8-check safety analysis on prescriptions
  * 
  * Features:
  * - Medication history conflict detection
@@ -20,6 +20,7 @@ import {
   getExpectedOutputSchema,
   type AnalysisContext
 } from './aiPromptBuilder';
+import { enhanceAnalysisWithExternalAPIs } from './analysisEnhancer';
 import type {
   PrescriptionAnalysisReport,
   AnalysisResult,
@@ -48,7 +49,7 @@ export class PrescriptionAIAnalysisService {
   }
 
   /**
-   * Analyze prescription with all 6 safety checks
+   * Analyze prescription with all 8 safety/lifestyle checks
    */
   async analyzePrescription(
     context: AnalysisContext,
@@ -119,10 +120,20 @@ IMPORTANT: Return ONLY the JSON object. Do not include any explanatory text befo
         } as AnalysisError;
       }
 
-      // Validate report structure
+      // Normalize and validate report structure
+      report = this.ensureOptionalSections(report);
       this.validateReport(report);
 
-      // Deterministic safety guards before returning
+      // Enhance with external APIs (FDA, RxNorm, DailyMed) - Check 5 & 2
+      try {
+        const enhancement = await enhanceAnalysisWithExternalAPIs(report);
+        report = enhancement.report;
+      } catch (e) {
+        console.warn('External API enhancement skipped due to error:', e);
+        // Continue with unenhanced report rather than failing
+      }
+
+      // Deterministic safety guards before returning (Checks 1 & 4 + final status calc)
       report = applyDeterministicSafetyGuards(report, context);
 
       // Build result
@@ -164,6 +175,30 @@ IMPORTANT: Return ONLY the JSON object. Do not include any explanatory text befo
   }
 
   /**
+   * Ensure optional deep checks exist to avoid UI crashes when model omits them
+   */
+  private ensureOptionalSections(report: PrescriptionAnalysisReport): PrescriptionAnalysisReport {
+    const defaultLifestyle = {
+      status: 'optimized',
+      per_drug_guidance: [],
+      overall_lifestyle_summary: ''
+    } as PrescriptionAnalysisReport['check_7_lifestyle_optimization'];
+
+    const defaultMonitoring = {
+      status: 'none',
+      required_labs: [],
+      vital_signs_to_watch: [],
+      symptom_watch_list: []
+    } as PrescriptionAnalysisReport['check_8_clinical_monitoring'];
+
+    return {
+      ...report,
+      check_7_lifestyle_optimization: report.check_7_lifestyle_optimization || defaultLifestyle,
+      check_8_clinical_monitoring: report.check_8_clinical_monitoring || defaultMonitoring,
+    };
+  }
+
+  /**
    * Validate report structure
    */
   private validateReport(report: PrescriptionAnalysisReport): void {
@@ -175,6 +210,8 @@ IMPORTANT: Return ONLY the JSON object. Do not include any explanatory text befo
       'check_4_dosage_validation',
       'check_5_recall_and_safety_alerts',
       'check_6_pricing_and_alternatives',
+      'check_7_lifestyle_optimization',
+      'check_8_clinical_monitoring',
       'overall_summary',
     ];
 
@@ -274,7 +311,9 @@ export function determineOverallStatus(report: PrescriptionAnalysisReport):
     f => f.verdict === 'overdose' || f.verdict === 'requires_adjustment'
   );
 
-  if (hasWarning || hasMajorInteraction || hasHighRisk || hasOverdose) {
+  const hasMonitoringActions = report.check_8_clinical_monitoring?.status === 'action_required';
+
+  if (hasWarning || hasMajorInteraction || hasHighRisk || hasOverdose || hasMonitoringActions) {
     return 'REQUIRES_REVIEW';
   }
 

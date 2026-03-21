@@ -3,12 +3,12 @@
   flex-direction: column;
   gap: var(--ui-space-3);
   /* Light mode variables */
-  --google-btn-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(240, 249, 255, 0.86) 100%);
-  --google-btn-bg-hover: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(224, 242, 255, 0.93) 100%);
-  --google-btn-border: rgba(100, 135, 175, 0.24);
+  --google-btn-bg: linear-gradient(140deg, rgba(255, 255, 255, 0.82) 0%, rgba(242, 249, 255, 0.78) 100%);
+  --google-btn-bg-hover: linear-gradient(140deg, rgba(255, 255, 255, 0.9) 0%, rgba(232, 244, 255, 0.88) 100%);
+  --google-btn-border: rgba(100, 135, 175, 0.22);
   --google-btn-text: #0f1419;
-  --google-btn-shadow: 0 8px 32px rgba(15 23 42 / 10%), inset 1px 1px 0 rgba(255 255 255 / 50%);
-  --google-btn-shadow-hover: 0 12px 40px rgba(15 23 42 / 14%), inset 1px 1px 0 rgba(255 255 255 / 60%);
+  --google-btn-shadow: 0 10px 30px rgba(15 23 42 / 12%), inset 1px 1px 0 rgba(255 255 255 / 52%);
+  --google-btn-shadow-hover: 0 16px 44px rgba(15 23 42 / 16%), inset 1px 1px 0 rgba(255 255 255 / 62%);
 }
 
 .google-signin-button {
@@ -40,12 +40,13 @@
   background: var(--google-btn-bg-hover);
   border-color: rgba(37 99 235 / 32%);
   box-shadow: var(--google-btn-shadow-hover);
-  transform: translateY(-1px);
+  transform: translateY(-2px) scale(1.002);
 }
 
 .google-signin-button:active:not(:disabled) {
-  transform: translateY(0) scale(0.98);
-  box-shadow: 0 4px 16px rgba(15 23 42 / 12%);
+  transform: translateY(0) scale(0.985);
+  box-shadow: 0 6px 18px rgba(15 23 42 / 14%);
+  background: var(--google-btn-bg-hover);
 }
 
 .google-signin-button:focus-visible {
@@ -110,12 +111,12 @@
 
 /* Dark mode premium styling */
 [data-theme='dark'] .google-signin-container {
-  --google-btn-bg: linear-gradient(135deg, rgba(28 40 56 / 0.76%) 0%, rgba(20 32 48 / 0.68%) 100%);
-  --google-btn-bg-hover: linear-gradient(135deg, rgba(36 52 72 / 0.84%) 0%, rgba(28 40 56 / 0.80%) 100%);
-  --google-btn-border: rgba(200 220 240 / 16%);
+  --google-btn-bg: linear-gradient(140deg, rgba(28 38 56 / 0.78) 0%, rgba(16 26 40 / 0.68) 100%);
+  --google-btn-bg-hover: linear-gradient(140deg, rgba(34 46 66 / 0.84) 0%, rgba(24 34 50 / 0.78) 100%);
+  --google-btn-border: rgba(156 196 240 / 18%);
   --google-btn-text: #f5f7fa;
-  --google-btn-shadow: 0 8px 32px rgba(0 0 0 / 32%), inset 1px 1px 0 rgba(255 255 255 / 4%);
-  --google-btn-shadow-hover: 0 12px 40px rgba(0 0 0 / 40%), inset 1px 1px 0 rgba(255 255 255 / 6%);
+  --google-btn-shadow: 0 10px 32px rgba(0 0 0 / 38%), inset 1px 1px 0 rgba(255 255 255 / 6%);
+  --google-btn-shadow-hover: 0 16px 44px rgba(0 0 0 / 46%), inset 1px 1px 0 rgba(255 255 255 / 8%);
 }
 
 [data-theme='dark'] .google-signin-spinner {

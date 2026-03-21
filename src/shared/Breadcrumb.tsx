@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import styles from './Breadcrumb.module.css';
 
 export interface BreadcrumbItem {
   label: string;
@@ -20,44 +21,29 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({ items, className }) => {
   return (
     <nav
       aria-label="Breadcrumb"
-      className={className}
-      style={{
-        marginBottom: '1.5rem',
-        fontSize: '0.875rem',
-      }}
+      className={`${styles.nav} ${className || ''}`}
     >
-      <ol
-        style={{
-          display: 'flex',
-          gap: '0.5rem',
-          alignItems: 'center',
-          listStyle: 'none',
-          padding: 0,
-          margin: 0,
-        }}
-      >
+      <ol className={styles.list}>
         {items.map((item, index) => (
-          <li key={index} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            {item.path ? (
-              <Link
-                to={item.path}
-                style={{
-                  color: 'var(--accent)',
-                  textDecoration: 'none',
-                }}
-              >
-                {item.label}
-              </Link>
-            ) : (
-              <span style={{ color: 'var(--text)', fontWeight: 500 }}>{item.label}</span>
-            )}
-
+          <React.Fragment key={index}>
+            <li className={styles.item}>
+              {item.path ? (
+                <Link
+                  to={item.path}
+                  className={styles.itemLink}
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <span className={styles.itemActive}>{item.label}</span>
+              )}
+            </li>
             {index < items.length - 1 && (
-              <span style={{ color: 'var(--text-secondary)', margin: '0 0.25rem' }}>
+              <span className={styles.separator} aria-hidden="true">
                 /
               </span>
             )}
-          </li>
+          </ React.Fragment>
         ))}
       </ol>
     </nav>

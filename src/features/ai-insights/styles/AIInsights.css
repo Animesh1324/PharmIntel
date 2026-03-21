@@ -173,10 +173,12 @@
   display: flex;
   gap: 0.75rem;
   align-items: flex-start;
-  padding: 0.75rem;
-  background-color: #fef2f2;
-  border-left: 3px solid #dc2626;
-  border-radius: 0.375rem;
+  padding: 0.85rem 1rem;
+  background: linear-gradient(135deg, #fff5f5 0%, #ffeaea 100%);
+  border: 1px solid rgb(239 68 68 / 24%);
+  border-left: 4px solid rgb(239 68 68 / 42%);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm, 0 6px 16px rgb(15 23 42 / 8%));
 }
 
 .medicine-insights__warning-icon {
@@ -199,11 +201,12 @@
 .medicine-insights__info-item {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  padding: 0.75rem;
-  background-color: #f9fafb;
-  border-radius: 0.375rem;
-  border: 1px solid #e5e7eb;
+  gap: 0.35rem;
+  padding: 0.9rem 1rem;
+  background: linear-gradient(180deg, rgb(255 255 255 / 92%), rgb(244 248 255 / 80%));
+  border-radius: 12px;
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-sm, 0 6px 16px rgb(15 23 42 / 8%)), inset 0 1px 0 rgb(255 255 255 / 60%);
 }
 
 .medicine-insights__info-label {
@@ -221,11 +224,12 @@
 }
 
 .medicine-insights__disclaimer {
-  background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%);
-  border: 1px solid #bfdbfe;
-  border-radius: 0.5rem;
-  padding: 1rem;
+  background: linear-gradient(135deg, rgb(var(--accent-rgb, 37 99 235) / 12%), rgb(31 202 182 / 10%));
+  border: 1px solid rgb(var(--accent-rgb, 37 99 235) / 22%);
+  border-radius: 12px;
+  padding: 1.1rem;
   margin-top: 1rem;
+  box-shadow: 0 12px 28px rgb(15 23 42 / 10%);
 }
 
 .medicine-insights__disclaimer-text {
@@ -640,36 +644,50 @@
 
 .segment-insights__list {
   list-style: none;
-  padding: 0;
-  margin: 0.5rem 0;
-}
+  .tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    padding: 0.35rem;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-pill, 999px);
+    background: var(--glass-bg);
+    box-shadow: var(--shadow-sm, 0 6px 16px rgb(15 23 42 / 8%));
+    overflow-x: auto;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
 
-.segment-insights__list-item {
-  padding: 0.5rem 0;
-  color: #374151;
-  border-bottom: 1px solid #f3f4f6;
-}
+  .tab {
+    padding: 0.9rem 1.4rem;
+    background: linear-gradient(180deg, rgb(255 255 255 / 68%), rgb(245 250 255 / 54%));
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill, 999px);
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition: all 0.22s ease;
+    white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 52%);
+    scroll-snap-align: start;
+  }
 
-.segment-insights__description {
-  margin: 1rem 0 0;
-  color: #6b7280;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  font-style: italic;
-}
+  .tab:hover {
+    color: var(--text-primary);
+    background: rgb(var(--accent-rgb, 37 99 235) / 8%);
+    border-color: var(--border-soft);
+    box-shadow: var(--shadow-sm, 0 6px 16px rgb(15 23 42 / 8%));
+  }
 
-/* MANUFACTURER COMPARISON */
-.manufacturer-comparison {
-  width: 100%;
-  margin: 1.5rem 0;
-  animation: slide-in-up 0.3s ease-out;
-}
-
-.manufacturer-comparison__card {
-  border: 2px solid #e5e7eb;
-  border-top: 4px solid #f59e0b;
-}
-
+  .tab-active {
+    color: #fff;
+    background: linear-gradient(135deg, #2c7cf0 0%, #1f5ed8 100%);
+    border-color: rgb(var(--accent-rgb, 37 99 235) / 22%);
+    box-shadow: 0 16px 30px rgb(44 124 240 / 18%), inset 0 1px 0 rgb(255 255 255 / 32%);
+  }
 .manufacturer-comparison__header {
   background: linear-gradient(135deg, #fffbeb 0%, #fed7aa 100%);
   border-bottom: 2px solid #fcd34d;
@@ -1543,28 +1561,51 @@
   display: flex;
   gap: 0.5rem;
   margin-bottom: 1.5rem;
-  border-bottom: 1px solid #e5e7eb;
+  padding: 0.25rem 0.35rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-pill, 999px);
+  background: linear-gradient(135deg, rgb(255 255 255 / 80%), rgb(245 249 255 / 62%));
+  box-shadow: var(--shadow-sm, 0 6px 16px rgb(15 23 42 / 8%));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
 }
 
 .ai-tab {
-  padding: 0.75rem 1rem;
-  border: none;
-  background: transparent;
+  padding: 0.65rem 1rem;
+  border: 1px solid transparent;
+  background: rgb(255 255 255 / 40%);
+  border-radius: var(--radius-pill, 999px);
   cursor: pointer;
   font-size: 0.95rem;
   font-weight: 600;
-  color: #6b7280;
-  border-bottom: 3px solid transparent;
-  transition: all 0.2s ease-in-out;
+  color: var(--text-secondary);
+  transition: all 0.22s ease;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 48%);
+  scroll-snap-align: start;
 }
 
 .ai-tab:hover {
-  color: #3b82f6;
+  color: var(--text-primary);
+  background: rgb(var(--accent-rgb, 37 99 235) / 9%);
+  border-color: var(--border-soft);
+  box-shadow: var(--shadow-sm, 0 6px 16px rgb(15 23 42 / 8%));
+}
+
+.tab:focus-visible,
+.ai-tab:focus-visible {
+  outline: none;
+  border-color: var(--border-strong, var(--border-soft));
+  box-shadow: var(--shadow-sm, 0 6px 16px rgb(15 23 42 / 8%)), 0 0 0 3px rgb(var(--accent-rgb, 37 99 235) / 18%);
 }
 
 .ai-tab.active {
-  color: #3b82f6;
-  border-bottom-color: #3b82f6;
+  color: #fff;
+  background: linear-gradient(135deg, #3b8bf8 0%, #2d78f0 40%, #1fcab6 100%);
+  border-color: rgb(var(--accent-rgb, 37 99 235) / 24%);
+  box-shadow: 0 16px 32px rgb(37 147 255 / 18%), inset 0 1px 0 rgb(255 255 255 / 30%);
 }
 
 .ai-history-content {
@@ -1589,19 +1630,21 @@
   align-items: center;
   justify-content: space-between;
   padding: 1rem;
-  border: 1px solid #e5e7eb;
-  background: #fafafa;
-  border-radius: 0.5rem;
+  border: 1px solid var(--border-soft);
+  background: linear-gradient(180deg, rgb(255 255 255 / 88%), rgb(245 249 255 / 76%));
+  border-radius: 12px;
   cursor: pointer;
-  transition: all 0.2s ease-in-out;
+  transition: all 0.22s ease;
   text-align: left;
+  box-shadow: var(--shadow-sm, 0 6px 16px rgb(15 23 42 / 8%));
 }
 
 .ai-query-item:hover,
 .ai-search-item:hover {
-  background: white;
-  border-color: #3b82f6;
-  box-shadow: 0 4px 6px rgb(0 0 0 / 7%);
+  background: linear-gradient(135deg, rgb(var(--accent-rgb, 37 99 235) / 8%), rgb(255 255 255 / 92%));
+  border-color: rgb(var(--accent-rgb, 37 99 235) / 26%);
+  box-shadow: 0 14px 28px rgb(15 23 42 / 12%);
+  transform: translateY(-1px);
 }
 
 .ai-top-query {

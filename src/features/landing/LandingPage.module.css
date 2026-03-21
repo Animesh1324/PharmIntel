@@ -9,19 +9,21 @@
   border-radius: 28px;
   min-height: min(86svh, 760px);
   background:
-    radial-gradient(circle at 8% 16%, rgb(92 171 255 / 28%), transparent 28%),
-    radial-gradient(circle at 92% 8%, rgb(83 223 196 / 24%), transparent 32%),
-    linear-gradient(165deg, #0e2138 0%, #15375a 48%, #20526f 100%);
-  box-shadow: var(--shadow-lg);
+    radial-gradient(circle at 14% 18%, rgb(118 186 255 / 30%), transparent 40%),
+    radial-gradient(circle at 82% 22%, rgb(86 226 206 / 22%), transparent 42%),
+    radial-gradient(circle at 48% 62%, rgb(255 255 255 / 16%), transparent 48%),
+    linear-gradient(160deg, #0f1d2d 0%, #132a44 42%, #194a6a 100%);
+  box-shadow: var(--shadow-xl);
 }
 
 .ambient {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 50% 34%, rgb(255 255 255 / 17%), transparent 36%),
-    radial-gradient(circle at 32% 72%, rgb(122 214 255 / 22%), transparent 42%);
-  filter: blur(8px);
+    radial-gradient(circle at 46% 34%, rgb(255 255 255 / 20%), transparent 42%),
+    radial-gradient(circle at 30% 70%, rgb(140 214 255 / 22%), transparent 44%),
+    radial-gradient(circle at 72% 68%, rgb(73 216 203 / 18%), transparent 46%);
+  filter: blur(10px);
   animation: pulse 4s ease-in-out infinite;
 }
 

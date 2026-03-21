@@ -32,12 +32,18 @@
 
 .btn:active:not(:disabled) {
   transform: translateY(0);
+  background: rgb(var(--accent-rgb, 37 99 235) / 10%);
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-sm), var(--focus-ring, 0 0 0 3px rgb(var(--accent-rgb, 37 99 235) / 35%));
 }
 
 .btn--sm {
-  min-height: 36px;
-  padding: 0 14px;
-  font-size: 0.86rem;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 0.9rem;
 }
 
 .btn--md {

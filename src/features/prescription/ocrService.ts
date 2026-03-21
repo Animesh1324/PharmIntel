@@ -16,6 +16,8 @@ import type {
   OCRError
 } from './types/ocrTypes';
 
+const REQUEST_TIMEOUT_MS = 12000; // keep OCR responsive on flaky networks
+
 const DEFAULT_CONFIG: Partial<OCRServiceConfig> = {
   model: 'gpt-4o',
   maxTokens: 2000,
@@ -111,81 +113,85 @@ export class PrescriptionOCRService {
     base64Image: string,
     mimeType: string
   ): Promise<PrescriptionExtractionResult> {
-    const systemPrompt = `You are a medical prescription OCR system. Extract ALL drug information from the prescription image with high accuracy.
+    const systemPrompt = `You are Gemini 3 Pro Medical Vision, an expert clinical AI for Indian Healthcare. 
+Your task is to extract prescription details with 100% accuracy and provide clinical reasoning.
 
 CRITICAL RULES:
-1. NEVER guess or make up drug names. If you cannot read a drug name clearly, mark it as "UNREADABLE".
-2. Extract EXACTLY what is written - do not correct or interpret.
-  3. For each drug, extract: name, dose, frequency, route, duration, and any special notes.
-  4. Also extract prescriber, patient, Rx number, date written, and pharmacy if visible.
-  5. If text is skewed, noisy, or low contrast, still attempt recovery and include warnings about quality.
-4. Provide confidence scores (0-100) for each drug based on image clarity.
-5. Return ONLY valid JSON in the exact format specified.
+1. Identify INDIAN BRAND NAMES (e.g., Dolo-650, Augmentin-625, Pan-D).
+2. Extract Doctor's Registration Number (e.g., Reg No: 12345) - essential for validity.
+3. Infer the likely DIAGNOSIS based on the combination of medicines if not explicitly written.
+4. Calculate duration from quantity (e.g., 10 tabs BD = 5 days).
+5. Detect "Red Flags" (e.g., high dosage, pediatric warning).
+6. Return purely valid JSON.`;
 
-Common abbreviations:
-- QD = once daily, BID = twice daily, TID = three times daily, QID = four times daily
-- PRN = as needed, HS = at bedtime, AC = before meals, PC = after meals
-- PO = by mouth, IV = intravenous, IM = intramuscular, SC = subcutaneous
-- Tab = tablet, Cap = capsule, Syr = syrup, Susp = suspension`;
-
-    const userPrompt = `Extract all drugs and prescription details from this image. Return the data in this EXACT JSON format:
+    const userPrompt = `Analyze this prescription image and return this EXACT structure:
 
 {
   "status": "success" | "partial" | "failed",
   "confidence": "high" | "medium" | "low",
-  "unreadable_fields": ["field1", "field2"],
+  "patient_profile": {
+    "name": "string | null",
+    "age": "number | null",
+    "gender": "string | null",
+    "weight": "string | null"
+  },
+  "doctor_details": {
+    "name": "string | null",
+    "qualification": "string | null",
+    "reg_number": "string | null",
+    "hospital": "string | null"
+  },
+  "clinical_reasoning_trace": {
+    "step_1_extraction_validity": "Assessment of image clarity and handwriting legibility.",
+    "step_2_diagnosis_inference": "Logical deduction of condition based on meds (e.g., Metformin + Glimepiride -> T2DM).",
+    "step_3_safety_logic": "Analysis of potential risks (e.g., steroid duration).",
+    "final_verdict_reasoning": "Summary of prescription safety and completeness."
+  },
   "extracted_drugs": [
     {
-      "drug_name_as_written": "exact drug name from prescription",
-      "matched_inn_name": null,
-      "matched_drug_id": null,
-      "dose": "5mg",
-      "frequency": "BID",
-      "route": "oral",
-      "duration": "30 days",
-      "prescriber_note": "take with food",
-      "confidence": 95
+      "drug_name_as_written": "string",
+      "matched_inn_name": "string | null",
+      "strength": "string | null",
+      "dosage_form": "tablet | syrup | injection",
+      "frequency": "string (e.g. 1-0-1)",
+      "duration": "string",
+      "instructions": "string",
+      "type": "brand | generic"
     }
   ],
-  "metadata": {
-    "prescriber_name": "Dr. Name",
-    "rx_number": "RX-12345",
-    "date_written": "2024-01-15",
-    "patient_name": "Patient Name",
-    "pharmacy_name": "Pharmacy Name"
+  "diagnosis_icd10": {
+    "code": "string | null",
+    "description": "string | null"
   },
-  "warnings": [],
-  "raw_text": "all extracted text"
-}
-
-Rules:
-- Set status to "success" if all drugs extracted, "partial" if some unclear, "failed" if nothing readable
-- Set confidence to "high" (>90% readable), "medium" (70-90%), or "low" (<70%)
-- List any unreadable fields in unreadable_fields array
-- For each drug, provide confidence score 0-100
-- If a field is not visible/readable, use null
-- Include any warnings about prescription quality or unclear text (e.g., skew, noise, faint ink)`;
+  "risk_flags": [
+    { "severity": "high | medium | low", "message": "string" }
+  ]
+}`;
 
     try {
-      const response = await openaiProxy.analyzeImage({
-        model: this.config.model!,
-        messages: [
-          { role: 'system', content: systemPrompt },
-          {
-            role: 'user',
-            content: [
-              { type: 'text', text: userPrompt },
-              {
-                type: 'image_url',
-                image_url: {
-                  url: `data:${mimeType};base64,${base64Image}`,
+      const response = await this.withTimeout(
+        // @ts-ignore
+        openaiProxy.analyzeImage({
+          model: this.config.model!,
+          messages: [
+            { role: 'system', content: systemPrompt },
+            {
+              role: 'user',
+              content: [
+                { type: 'text', text: userPrompt },
+                {
+                  type: 'image_url',
+                  image_url: {
+                    url: `data:${mimeType};base64,${base64Image}`,
+                  },
                 },
-              },
-            ],
-          },
-        ],
-        max_tokens: this.config.maxTokens,
-      }) as any;
+              ],
+            },
+          ],
+          max_tokens: this.config.maxTokens,
+        }),
+        REQUEST_TIMEOUT_MS
+      );
 
       const content = response.choices[0]?.message?.content;
       if (!content) {
@@ -195,8 +201,30 @@ Rules:
         } as OCRError;
       }
 
-      const result = JSON.parse(content) as PrescriptionExtractionResult;
-      return result;
+      try {
+        const result = JSON.parse(content) as PrescriptionExtractionResult;
+        return result;
+      } catch (parseError) {
+        // Malformed JSON from upstream; return partial with warning so UI can degrade gracefully
+        return {
+          status: 'partial',
+          confidence: 'low',
+          unreadable_fields: ['all'],
+          extracted_drugs: [],
+          metadata: {
+            prescriber_name: null,
+            rx_number: null,
+            date_written: null,
+            patient_name: null,
+            pharmacy_name: null,
+          },
+          warnings: [
+            'OCR response was malformed; showing partial result',
+            parseError instanceof Error ? parseError.message : 'Unknown parse error',
+          ],
+          raw_text: typeof content === 'string' ? content : '',
+        };
+      }
 
     } catch (error) {
       // Handle API errors
@@ -215,11 +243,12 @@ Rules:
   private postProcessResults(
     result: PrescriptionExtractionResult
   ): PrescriptionExtractionResult {
+    result.warnings = result.warnings || [];
+
     // Validate required fields
     if (!result.extracted_drugs || !Array.isArray(result.extracted_drugs)) {
       result.extracted_drugs = [];
       result.status = 'failed';
-      result.warnings = result.warnings || [];
       result.warnings.push('No drugs could be extracted from prescription');
     }
 
@@ -242,9 +271,33 @@ Rules:
       if (avgConfidence >= 90) result.confidence = 'high';
       else if (avgConfidence >= 70) result.confidence = 'medium';
       else result.confidence = 'low';
+    } else {
+      result.status = result.status === 'failed' ? 'failed' : 'partial';
+      result.warnings.push('No structured data extracted; retake the photo with better lighting or focus');
     }
 
     return result;
+  }
+
+  /**
+   * Add a timeout guard around slow API calls
+   */
+  private async withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
+    let timeoutHandle: number | undefined;
+
+    const timeoutPromise = new Promise<never>((_, reject) => {
+      timeoutHandle = setTimeout(() => {
+        reject(new Error('OCR request timed out'));
+      }, timeoutMs) as unknown as number;
+    });
+
+    try {
+      return await Promise.race([promise, timeoutPromise]);
+    } finally {
+      if (timeoutHandle) {
+        clearTimeout(timeoutHandle);
+      }
+    }
   }
 
   /**

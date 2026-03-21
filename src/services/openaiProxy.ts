@@ -18,34 +18,54 @@ class OpenAIProxyClient {
   }
 
   /**
-   * Make a proxied request to OpenAI API
+   * Make a proxied request to OpenAI API with exponential backoff
    */
   private async makeRequest<T>(
     endpoint: string,
-    payload: Record<string, unknown>
+    payload: Record<string, unknown>,
+    retries = 3
   ): Promise<T> {
-    try {
-      const response = await fetch(`${this.baseUrl}/openai-proxy`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          endpoint,
-          payload,
-        }),
-      });
+    let lastError: Error | null = null;
+    
+    for (let attempt = 0; attempt <= retries; attempt++) {
+      try {
+        const response = await fetch(`${this.baseUrl}/openai-proxy`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            endpoint,
+            payload,
+          }),
+        });
 
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => ({ error: 'Unknown error' }));
-        throw new Error(errorData.error || `HTTP ${response.status}`);
+        if (response.status === 429 || (response.status >= 500 && response.status < 600)) {
+          // Rate limit or server error - retry
+          const errorData = await response.json().catch(() => ({ error: `HTTP ${response.status}` }));
+          throw new Error(errorData.error || `HTTP ${response.status}`);
+        }
+
+        if (!response.ok) {
+          // Client error - do not retry
+          const errorData = await response.json().catch(() => ({ error: 'Unknown error' }));
+          throw new Error(errorData.error || `HTTP ${response.status}`);
+        }
+
+        return await response.json();
+      } catch (error) {
+        lastError = error as Error;
+        if (attempt < retries) {
+          // Exponential backoff: 1s, 2s, 4s
+          const delay = Math.min(1000 * Math.pow(2, attempt), 8000);
+          logger.warn(`OpenAI proxy retry ${attempt + 1}/${retries} after ${delay}ms`, { error });
+          await new Promise(resolve => setTimeout(resolve, delay));
+        }
       }
-
-      return await response.json();
-    } catch (error) {
-      logger.error(`OpenAI proxy error (${endpoint})`, { error });
-      throw error;
     }
+
+    logger.error(`OpenAI proxy failed after ${retries} retries (${endpoint})`, { error: lastError });
+    throw lastError;
   }
 
   /**
@@ -53,8 +73,19 @@ class OpenAIProxyClient {
    */
   async createChatCompletion(params: {
     model: string;
-    messages: Array<{ role: string; content: string }>;
+    messages: Array<{ role: string; content: string | Array<{ type: string; text?: string; image_url?: { url: string } }> }>;
     temperature?: number;
+    max_tokens?: number;
+  }) {
+    return this.makeRequest('chat/completions', params);
+  }
+
+  /**
+   * Analyze image (Specific alias for vision tasks)
+   */
+  async analyzeImage(params: {
+    model: string;
+    messages: Array<{ role: string; content: string | Array<{ type: string; text?: string; image_url?: { url: string } }> }>;
     max_tokens?: number;
   }) {
     return this.makeRequest('chat/completions', params);

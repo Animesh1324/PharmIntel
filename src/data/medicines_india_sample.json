@@ -1,0 +1,85 @@
+[
+    {
+        "name": "Dolo 650",
+        "generic_name": "Paracetamol",
+        "manufacturer": "Micro Labs Ltd",
+        "strength": "650mg",
+        "dosage_form": "Tablet",
+        "price_per_strip": 30.24,
+        "strip_size": 15,
+        "schedule": "OTC",
+        "drug_class": "Analgesic/Antipyretic",
+        "uses": [
+            "Fever",
+            "Mild to Moderate Pain",
+            "Headache"
+        ],
+        "interactions": [
+            {
+                "drug": "Warfarin",
+                "severity": "Moderate",
+                "effect": "Increased bleeding risk"
+            }
+        ],
+        "side_effects": [
+            "Nausea",
+            "Stomach Pain",
+            "Dark Urine"
+        ],
+        "substitutes": [
+            {
+                "name": "Calpol 650",
+                "manufacturer": "GSK",
+                "price": 29.50
+            },
+            {
+                "name": "Pacimol 650",
+                "manufacturer": "Ipca",
+                "price": 28.00
+            }
+        ],
+        "indian_regulatory": {
+            "schedule": "H",
+            "nppa_ceiling": 2.10
+        }
+    },
+    {
+        "name": "Augmentin 625 Duo",
+        "generic_name": "Amoxicillin + Clavulanic Acid",
+        "manufacturer": "GSK",
+        "strength": "500mg + 125mg",
+        "dosage_form": "Tablet",
+        "price_per_strip": 201.50,
+        "strip_size": 10,
+        "schedule": "H1",
+        "drug_class": "Antibiotic (Penicillin)",
+        "uses": [
+            "Bacterial Infections",
+            "Sinusitis",
+            "Pneumonia",
+            "Ear Infection"
+        ],
+        "interactions": [
+            {
+                "drug": "Methotrexate",
+                "severity": "Major",
+                "effect": "Increased toxicity"
+            },
+            {
+                "drug": "Oral Contraceptives",
+                "severity": "Moderate",
+                "effect": "Reduced efficacy"
+            }
+        ],
+        "side_effects": [
+            "Diarrhea",
+            "Nausea",
+            "Vomiting",
+            "Skin Rash"
+        ],
+        "lifestyle_advice": {
+            "food": "Take with food to avoid stomach upset.",
+            "dairy": "Can be taken with milk."
+        }
+    }
+]

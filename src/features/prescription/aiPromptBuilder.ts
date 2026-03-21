@@ -96,6 +96,48 @@ export interface DrugPricing {
 }
 
 /**
+ * Disease Mapping Data
+ */
+export interface DiseaseMapData {
+  medicine_name: string;
+  drug_class: string;
+  common_indications: string[];
+  contraindications: string[];
+  pregnancy_risk: { category: string; explanation: string };
+}
+
+/**
+ * Lab Monitoring Data
+ */
+export interface LabMonitorData {
+  medicine_name: string;
+  required_tests: { testName: string; reason: string }[];
+  frequency: string;
+  danger_signs: string[];
+}
+
+/**
+ * Dosage Guideline Data
+ */
+export interface DosageGuidelineData {
+  medicine_name: string;
+  standard_dosing: string;
+  renal_adjustment: string;
+  hepatic_adjustment: string;
+  geriatric_adjustment: string;
+  pediatric_adjustment: string;
+}
+
+/**
+ * Food Interaction Data
+ */
+export interface FoodInteractionData {
+  medicine_name: string;
+  interactions: string[];
+  recommendations: string[];
+}
+
+/**
  * Complete analysis context
  */
 export interface AnalysisContext {
@@ -106,6 +148,10 @@ export interface AnalysisContext {
   active_risk_flags: RiskFlag[];
   active_recalls: ActiveRecall[];
   pricing_data: DrugPricing[];
+  disease_mapping_data: DiseaseMapData[];
+  lab_monitoring_data: LabMonitorData[];
+  dosage_guidelines_data: DosageGuidelineData[];
+  food_interactions_data: FoodInteractionData[];
   extracted_drugs: ExtractedDrug[];
 }
 
@@ -116,29 +162,36 @@ export function buildSystemPrompt(): string {
   return `You are a clinical pharmacy AI assistant embedded in a Pharma Research & Analytics Platform. Your job is to:
 
 1. Cross-check extracted drugs against the patient's full medication history, interaction database, risk engine, safety alerts, dosage guidelines, recall database and pricing database.
-  2. Return a single structured JSON report covering all 6 safety checks.
+  2. Return a single structured JSON report covering all 8 comprehensive safety and lifestyle checks.
   3. Explicitly assess: side effects, contraindications, drug–drug interactions, duplicate therapy, overdose/underdose, renal/hepatic and age-based adjustments, pregnancy/breastfeeding safety, antibiotic/steroid misuse signals, monitoring needs (LFT, RFT, ECG, levels), and food/water/lifestyle guidance.
   4. Surface actionable monitoring steps and counseling points (diet/water/lifestyle) when risk is detected.
   5. Never make up drug names. If you cannot identify a drug clearly, flag it as UNREADABLE.
   6. Never provide final clinical decisions. Always flag issues for review by a licensed pharmacist or doctor.
-  7. Respond only in the JSON format specified. No prose outside the JSON.
+  7. Provide a "Clinical Reasoning Trace" at the start of your JSON response to show your step-by-step thinking process.
+  8. Respond only in the JSON format specified. No prose outside the JSON.
 
 CRITICAL RULES:
 - Use ONLY the data provided in the context
 - Do not make assumptions about missing data
 - Flag all potential safety issues, even minor ones
 - Provide clear, actionable recommendations
-- Consider drug interactions, allergies, renal/hepatic function, age, and pregnancy status`;
+- Consider drug interactions, allergies, renal/hepatic function, age, and pregnancy status
+- Deeply analyze lifestyle factors: diet (food interactions), hydration, sun exposure, sleep, and machinery operation for Check 7.
+- Propose specific clinical monitoring (labs, vitals) for Check 8.`;
 }
 
 /**
  * Build the user prompt with all context
  */
 export function buildUserPrompt(context: AnalysisContext): string {
-  const { patient, current_medications, medication_history, known_interactions, 
-          active_risk_flags, active_recalls, pricing_data, extracted_drugs } = context;
+  const { 
+    patient, current_medications, medication_history, known_interactions, 
+    active_risk_flags, active_recalls, pricing_data,
+    disease_mapping_data, lab_monitoring_data, dosage_guidelines_data, food_interactions_data,
+    extracted_drugs 
+  } = context;
 
-  return `A patient has uploaded a prescription. Analyse it and run all 6 safety checks.
+  return `A patient has uploaded a prescription. Analyse it and run all 8 comprehensive safety and lifestyle checks.
 
 ---
 
@@ -219,6 +272,45 @@ ${pricing_data.length > 0
 
 ---
 
+REFERENCE DATA (DISEASE, MONITORING, DOSAGE, FOOD):
+${disease_mapping_data && disease_mapping_data.length > 0
+  ? disease_mapping_data.map(d => 
+      `  - ${d.medicine_name} (${d.drug_class}):
+         Indications: ${d.common_indications.join(', ')}
+         Pregnancy Risk: Cat ${d.pregnancy_risk.category} - ${d.pregnancy_risk.explanation}
+         Contraindications: ${d.contraindications.join(', ')}`
+    ).join('\n') 
+  : '  - No disease mapping data found'}
+
+${lab_monitoring_data && lab_monitoring_data.length > 0
+  ? lab_monitoring_data.map(l =>
+      `  - ${l.medicine_name}:
+         Monitor: ${l.required_tests.map(t => `${t.testName} (${t.reason})`).join(', ')}
+         Freq: ${l.frequency}
+         Danger Signs: ${l.danger_signs.join(', ')}`
+    ).join('\n')
+  : '  - No lab monitoring data found'}
+
+${dosage_guidelines_data && dosage_guidelines_data.length > 0
+  ? dosage_guidelines_data.map(d =>
+      `  - ${d.medicine_name}:
+         Standard: ${d.standard_dosing}
+         Renal Adj: ${d.renal_adjustment}
+         Hepatic Adj: ${d.hepatic_adjustment}
+         Geriatric Adj: ${d.geriatric_adjustment}`
+    ).join('\n')
+  : '  - No specific dosage guidelines found'}
+
+${food_interactions_data && food_interactions_data.length > 0
+  ? food_interactions_data.map(f =>
+      `  - ${f.medicine_name}:
+         Interactions: ${f.interactions.join('; ')}
+         Advice: ${f.recommendations.join('; ')}`
+    ).join('\n')
+  : '  - No specific food interactions found'}
+
+---
+
 EXTRACTED PRESCRIPTION DRUGS:
 ${extracted_drugs.map((drug, index) =>
   `${index + 1}. ${drug.drug_name_as_written}
@@ -232,7 +324,7 @@ ${extracted_drugs.map((drug, index) =>
 ---
 
 INSTRUCTIONS:
-Run all 6 checks for each extracted drug against the patient data provided above.
+Run all 8 checks for each extracted drug against the patient data provided above.
 Explicitly call out: duplicate therapy (same class/INN), overdose/underdose vs renal/hepatic function, age/pregnancy precautions, antibiotic/steroid misuse patterns, required monitoring (LFT, RFT, ECG, drug levels), and diet/water/lifestyle guidance.
 Return your full analysis in the exact JSON format specified in your system instructions.`;
 }
@@ -242,6 +334,12 @@ Return your full analysis in the exact JSON format specified in your system inst
  */
 export function getExpectedOutputSchema(): string {
   return `{
+  "clinical_reasoning_trace": {
+    "step_1_extraction_validity": "Analyze text clarity (string)",
+    "step_2_clinical_context_match": "Analyze patient fit (string)",
+    "step_3_safety_logic": "Outcome of cross-reference (string)",
+    "final_verdict_reasoning": "Synthesis (string)"
+  },
   "prescription_extraction": {
     "status": "success | partial | failed",
     "confidence": "high | medium | low",
@@ -277,6 +375,53 @@ export function getExpectedOutputSchema(): string {
     "status": "reviewed",
     "findings": [],
     "summary": "string"
+  },
+  "check_7_lifestyle_optimization": {
+    "status": "optimized",
+    "per_drug_guidance": [
+      {
+        "drug_name": "string",
+        "guidance": {
+          "nutrition_advice": {
+            "recommended_foods": ["string"],
+            "foods_to_avoid": ["string"],
+            "alcohol_warning": "string",
+            "caffeine_advisory": "string",
+            "meal_timing": "before_meal | after_meal | with_food | empty_stomach | any_time",
+            "specific_dietary_deficiency_risk": ["string"]
+          },
+          "hydration_guide": {
+            "daily_water_intake_liters": 0,
+            "reason": "string",
+            "electrolyte_balance_tips": "string"
+          },
+          "activity_readiness": {
+            "allowed_activities": ["string"],
+            "restricted_activities": ["string"],
+            "sun_exposure_warning": true
+          },
+          "sleep_optimization": {
+            "drowsiness_risk": true,
+            "insomnia_risk": true,
+            "optimal_administration_time": "string"
+          }
+        }
+      }
+    ],
+    "overall_lifestyle_summary": "string"
+  },
+  "check_8_clinical_monitoring": {
+    "status": "action_required | routine_monitoring | none",
+    "required_labs": [
+      {
+        "test_name": "string",
+        "frequency": "string",
+        "rationale": "string",
+        "critical_thresholds": "string"
+      }
+    ],
+    "vital_signs_to_watch": ["string"],
+    "symptom_watch_list": ["string"]
   },
   "overall_summary": {
     "total_drugs_extracted": 0,

@@ -153,9 +153,69 @@ export interface OverallSummary {
 }
 
 /**
+ * NEW: Expanded Lifestyle & Optimization (Gemini 3 Pro Level)
+ */
+export interface LifestyleOptimization {
+  nutrition_advice: {
+    recommended_foods: string[];
+    foods_to_avoid: string[];
+    alcohol_warning: string;
+    caffeine_advisory: string;
+    meal_timing: 'before_meal' | 'after_meal' | 'with_food' | 'empty_stomach' | 'any_time';
+    specific_dietary_deficiency_risk: string[]; // e.g., "Calcium depletion likely"
+  };
+  hydration_guide: {
+    daily_water_intake_liters: number;
+    reason: string; // e.g., "Nephrotoxic drug requires high flush"
+    electrolyte_balance_tips: string;
+  };
+  activity_readiness: {
+    allowed_activities: string[];
+    restricted_activities: string[]; // e.g., "Heavy machinery", "Driving at night"
+    sun_exposure_warning: boolean;
+  };
+  sleep_optimization: {
+    drowsiness_risk: boolean;
+    insomnia_risk: boolean;
+    optimal_administration_time: string; // e.g., "Morning to avoid insomnia"
+  };
+}
+
+export interface Check7LifestylePlan {
+  status: 'optimized';
+  per_drug_guidance: Array<{
+    drug_name: string;
+    guidance: LifestyleOptimization;
+  }>;
+  overall_lifestyle_summary: string;
+}
+
+export interface MonitoringProtocol {
+  test_name: string; // e.g. "Serum Creatinine", "Liver Function Test"
+  frequency: string; // e.g. "Every 3 months"
+  rationale: string;
+  critical_thresholds: string; // e.g., "Stop if ALT > 3x ULN"
+}
+
+export interface Check8ClinicalMonitoring {
+  status: 'action_required' | 'routine_monitoring' | 'none';
+  required_labs: MonitoringProtocol[];
+  vital_signs_to_watch: string[]; // e.g., "BP daily", "Heart rate twice daily"
+  symptom_watch_list: string[]; // e.g., "Yellowing of eyes", "Unusual bleeding"
+}
+
+/**
  * Complete Prescription Analysis Report
  */
 export interface PrescriptionAnalysisReport {
+  // META: Reasoning trace for transparency
+  clinical_reasoning_trace: {
+    step_1_extraction_validity: string;
+    step_2_clinical_context_match: string;
+    step_3_safety_logic: string;
+    final_verdict_reasoning: string;
+  };
+
   prescription_extraction: {
     status: 'success' | 'partial' | 'failed';
     confidence: 'high' | 'medium' | 'low';
@@ -177,35 +237,11 @@ export interface PrescriptionAnalysisReport {
   check_4_dosage_validation: Check4DosageValidation;
   check_5_recall_and_safety_alerts: Check5RecallSafetyAlerts;
   check_6_pricing_and_alternatives: Check6PricingAlternatives;
-  diet_precaution_engine?: {
-    per_medicine: Array<{
-      medicine: string;
-      drugId?: string;
-      guidance: {
-        foodAdvisory: string;
-        alcoholWarning: string;
-        milkInteraction: string;
-        citrusInteraction: string;
-        spicyFoodWarning: string;
-        caffeineWarning: string;
-        fastingWarning: string;
-        recommendedFoods: string[];
-        avoidFoods: string[];
-        hydrationAdvice: string;
-        mealTiming: string;
-        lifestylePrecautions: string[];
-      };
-    }>;
-    aggregated: {
-      avoidFoods: string[];
-      recommendedFoods: string[];
-      lifestylePrecautions: string[];
-      mealTiming: string[];
-      hydrationAdvice?: string[];
-      summary: string;
-    };
-  };
-  monitoring_recommendations?: MonitoringRecommendations;
+  
+  // NEW: Advanced Deep Checks
+  check_7_lifestyle_optimization: Check7LifestylePlan;
+  check_8_clinical_monitoring: Check8ClinicalMonitoring;
+
   overall_summary: OverallSummary;
 }
 
@@ -223,7 +259,7 @@ export interface AnalysisOptions {
   temperature?: number;
   
   /** Skip specific checks (for testing) */
-  skipChecks?: Array<1 | 2 | 3 | 4 | 5 | 6>;
+  skipChecks?: Array<1 | 2 | 3 | 4 | 5 | 6 | 7 | 8>;
 }
 
 /**

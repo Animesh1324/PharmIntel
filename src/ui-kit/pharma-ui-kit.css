@@ -13,36 +13,36 @@
 :root {
   color-scheme: light;
 
-  /* 1. Color System - PREMIUM MEDICAL PALETTE */
-  --ui-color-blue-50: #f0f9ff;
-  --ui-color-blue-100: #e0f2fe;
-  --ui-color-blue-200: #bae6fd;
-  --ui-color-blue-300: #7dd3fc;
-  --ui-color-blue-400: #38bdf8;
-  --ui-color-blue-500: #0ea5e9;
-  --ui-color-blue-600: #0284c7;
-  --ui-color-blue-700: #0369a1;
-  --ui-color-blue-800: #075985;
-  --ui-color-mint-100: #d1fae5;
-  --ui-color-mint-200: #a7f3d0;
-  --ui-color-mint-300: #6ee7b7;
-  --ui-color-mint-400: #2dd4bf;
-  --ui-color-mint-500: #14b8a6;
+  /* 1. Color System - PREMIUM MEDICAL PALETTE (2026 balanced) */
+  --ui-color-blue-50: #f5f9ff;
+  --ui-color-blue-100: #e6f1ff;
+  --ui-color-blue-200: #cde4ff;
+  --ui-color-blue-300: #9bc8ff;
+  --ui-color-blue-400: #6aa7ff;
+  --ui-color-blue-500: #3b82f6;
+  --ui-color-blue-600: #2563eb;
+  --ui-color-blue-700: #1d4ed8;
+  --ui-color-blue-800: #0f3b91;
+  --ui-color-mint-100: #e0fbf6;
+  --ui-color-mint-200: #bdf4ea;
+  --ui-color-mint-300: #8be9db;
+  --ui-color-mint-400: #4cd7c5;
+  --ui-color-mint-500: #1fcab6;
   --ui-color-navy-900: #0d0f14;
   --ui-color-white: #ffffff;
   --ui-color-black: #0d0f14;
   --ui-color-text-primary: #0f1419;
-  --ui-color-text-secondary: #4a5a6a;
-  --ui-color-text-tertiary: #7a8a9a;
-  --ui-color-text-inverse: #f5f7fa;
-  --ui-color-success: #059669;
-  --ui-color-warning: #d97706;
-  --ui-color-danger: #dc2626;
-  --ui-color-info: #0284c7;
+  --ui-color-text-secondary: #3c5065;
+  --ui-color-text-tertiary: #6a7b8e;
+  --ui-color-text-inverse: #f6f8fb;
+  --ui-color-success: #0da57a;
+  --ui-color-warning: #d58a1f;
+  --ui-color-danger: #dc3545;
+  --ui-color-info: #1f8ff0;
   --ui-color-indicator-trust: #2563eb;
-  --ui-color-indicator-accent: #06b6d4;
+  --ui-color-indicator-accent: #10b6d6;
   --ui-color-indicator-neutral: #6b7280;
-  --ui-color-outline-strong: rgb(37 99 235 / 24%);
+  --ui-color-outline-strong: rgb(37 99 235 / 22%);
 
   /* 2. Typography System */
   --ui-font-sans: 'SF Pro Display', 'SF Pro Text', 'Inter', -apple-system, blinkmacsystemfont, 'Segoe UI', sans-serif;
@@ -94,50 +94,51 @@
 
   /* 4. Shadows and Elevation - PREMIUM DEPTH SYSTEM */
   --ui-shadow-none: none;
-  --ui-shadow-xs: 0 1px 2px rgb(15 23 42 / 5%);
-  --ui-shadow-sm: 0 6px 16px rgb(15 23 42 / 8%);
-  --ui-shadow-md: 0 12px 32px rgb(15 23 42 / 12%);
-  --ui-shadow-lg: 0 20px 48px rgb(15 23 42 / 16%);
-  --ui-shadow-xl: 0 32px 64px rgb(15 23 42 / 20%);
+  --ui-shadow-xs: 0 2px 6px rgb(15 23 42 / 6%);
+  --ui-shadow-sm: 0 8px 18px rgb(15 23 42 / 10%);
+  --ui-shadow-md: 0 14px 34px rgb(15 23 42 / 14%);
+  --ui-shadow-lg: 0 24px 58px rgb(12 25 44 / 18%);
+  --ui-shadow-xl: 0 36px 86px rgb(12 25 44 / 22%);
   --ui-shadow-neo-sm: 8px 8px 16px rgb(200 220 240 / 32%), -8px -8px 16px rgb(255 255 255 / 88%);
   --ui-shadow-neo-md: 12px 12px 28px rgb(190 215 240 / 36%), -12px -12px 28px rgb(255 255 255 / 90%);
-  --ui-shadow-inset: inset 1px 1px 0 rgb(255 255 255 / 76%), inset -1px -1px 0 rgb(152 180 208 / 12%);
+  --ui-shadow-inset: inset 1px 1px 0 rgb(255 255 255 / 70%), inset -1px -1px 0 rgb(152 180 208 / 16%);
   --ui-shadow-surface: var(--ui-shadow-md), var(--ui-shadow-inset);
   --ui-shadow-floating: var(--ui-shadow-xl), var(--ui-shadow-inset);
-  --ui-shadow-glass: 0 8px 32px rgb(31 41 55 / 10%), inset 1px 1px 0 rgb(255 255 255 / 50%);
+  --ui-shadow-glass: 0 12px 40px rgb(31 41 55 / 12%), inset 1px 1px 0 rgb(255 255 255 / 52%);
 
   /* 5. Surfaces */
   --ui-layer-background: radial-gradient(circle at top left, rgb(157 218 255 / 22%), transparent 30%),
     radial-gradient(circle at bottom right, rgb(89 208 186 / 14%), transparent 28%),
     linear-gradient(180deg, #f7fbff 0%, #eef5fb 100%);
-  --ui-surface-background: #f4f8fc;
+  --ui-surface-background: #f4f7fc;
   --ui-surface-panel: rgb(255 255 255 / 74%);
-  --ui-surface-panel-strong: rgb(255 255 255 / 88%);
-  --ui-surface-floating: linear-gradient(180deg, rgb(255 255 255 / 90%), rgb(243 249 253 / 76%));
-  --ui-surface-frosted: linear-gradient(180deg, rgb(255 255 255 / 78%), rgb(255 255 255 / 60%));
-  --ui-surface-neomorphic: linear-gradient(180deg, rgb(255 255 255 / 96%), rgb(238 245 252 / 94%));
-  --ui-surface-border: rgb(126 162 198 / 18%);
+  --ui-surface-panel-strong: rgb(255 255 255 / 90%);
+  --ui-surface-floating: linear-gradient(180deg, rgb(255 255 255 / 88%), rgb(240 248 255 / 74%));
+  --ui-surface-frosted: linear-gradient(180deg, rgb(255 255 255 / 76%), rgb(255 255 255 / 60%));
+  --ui-surface-neomorphic: linear-gradient(180deg, rgb(255 255 255 / 94%), rgb(238 245 252 / 92%));
+  --ui-surface-border: rgb(126 162 198 / 16%);
   --ui-surface-border-strong: rgb(95 138 184 / 26%);
   --ui-surface-divider: rgb(126 162 198 / 12%);
-  --ui-surface-glow: rgb(117 199 255 / 18%);
-  --ui-blur-surface: 20px;
-  --ui-blur-floating: 28px;
+  --ui-surface-glow: rgb(117 199 255 / 16%);
+  --ui-blur-surface: 22px;
+  --ui-blur-floating: 30px;
 
   /* 6. Gradient Tokens - PREMIUM MEDICAL GRADIENTS */
-  --ui-gradient-blue-mint: linear-gradient(135deg, #3b82f6 0%, #0284c7 50%, #06b6d4 100%);
-  --ui-gradient-soft-glow: radial-gradient(circle at 20% 30%, rgb(255 255 255 / 96%), transparent 40%),
-    linear-gradient(180deg, rgb(248 250 252 / 98%), rgb(240 248 252 / 94%));
-  --ui-gradient-hero: radial-gradient(circle at 20% 50%, rgb(96 165 250 / 16%), transparent 40%),
-    radial-gradient(circle at 80% 80%, rgb(6 182 212 / 12%), transparent 35%),
-    linear-gradient(180deg, #f8fafc 0%, #f0f7fc 100%);
-  --ui-gradient-dark-mode: linear-gradient(180deg, #0f141a 0%, #10161e 48%, #0d1118 100%);
-  --ui-gradient-panel: linear-gradient(180deg, rgb(255 255 255 / 88%), rgb(240 248 252 / 82%));
-  --ui-gradient-accent-glow: radial-gradient(circle at center, rgb(59 130 246 / 24%), transparent 60%);
-  --ui-gradient-success: linear-gradient(135deg, #10b981 0%, #059669 100%);
-  --ui-gradient-danger: linear-gradient(135deg, #f87171 0%, #dc2626 100%);
-  --ui-gradient-warning: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
-  --ui-gradient-button-primary: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-  --ui-gradient-button-secondary: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+  --ui-gradient-blue-mint: linear-gradient(135deg, #3b8bf8 0%, #2d78f0 40%, #1fcab6 100%);
+  --ui-gradient-soft-glow: radial-gradient(circle at 22% 26%, rgb(255 255 255 / 94%), transparent 42%),
+    radial-gradient(circle at 78% 72%, rgb(130 199 255 / 26%), transparent 46%),
+    linear-gradient(180deg, rgb(248 251 255 / 98%), rgb(238 246 253 / 94%));
+  --ui-gradient-hero: radial-gradient(circle at 18% 46%, rgb(110 179 255 / 22%), transparent 42%),
+    radial-gradient(circle at 78% 68%, rgb(73 216 203 / 16%), transparent 48%),
+    linear-gradient(180deg, #f7fbff 0%, #eef4fb 100%);
+  --ui-gradient-dark-mode: linear-gradient(180deg, #0d1118 0%, #0f1824 48%, #0c111a 100%);
+  --ui-gradient-panel: linear-gradient(180deg, rgb(255 255 255 / 86%), rgb(240 248 252 / 80%));
+  --ui-gradient-accent-glow: radial-gradient(circle at center, rgb(73 140 255 / 28%), transparent 62%);
+  --ui-gradient-success: linear-gradient(135deg, #14c28a 0%, #0da57a 100%);
+  --ui-gradient-danger: linear-gradient(135deg, #f78b96 0%, #dc3545 100%);
+  --ui-gradient-warning: linear-gradient(135deg, #f8c04e 0%, #d58a1f 100%);
+  --ui-gradient-button-primary: linear-gradient(135deg, #2c7cf0 0%, #1f5ed8 100%);
+  --ui-gradient-button-secondary: linear-gradient(135deg, #16c9d6 0%, #0f9db8 100%);
 
   /* 7. Animation Presets */
   --ui-duration-instant: 120ms;
@@ -163,33 +164,33 @@
   --ui-color-text-secondary: #c5c7cc;
   --ui-color-text-tertiary: #a8aab0;
   --ui-color-text-inverse: #0f1419;
-  --ui-color-outline-strong: rgb(96 165 250 / 24%);
-  --ui-color-indicator-trust: #60a5fa;
-  --ui-color-indicator-accent: #22d3ee;
-  --ui-color-indicator-neutral: #9ca3af;
-  --ui-layer-background: radial-gradient(circle at top left, rgb(83 145 255 / 18%), transparent 30%),
-    radial-gradient(circle at bottom right, rgb(69 201 184 / 12%), transparent 24%),
-    linear-gradient(180deg, #0a131d 0%, #0e1a28 100%);
-  --ui-surface-background: #09131d;
-  --ui-surface-panel: rgb(18 31 45 / 76%);
-  --ui-surface-panel-strong: rgb(19 34 49 / 90%);
-  --ui-surface-floating: linear-gradient(180deg, rgb(19 34 49 / 88%), rgb(13 24 36 / 80%));
-  --ui-surface-frosted: linear-gradient(180deg, rgb(17 31 46 / 82%), rgb(11 23 35 / 72%));
-  --ui-surface-neomorphic: linear-gradient(180deg, rgb(19 34 49 / 94%), rgb(12 23 34 / 92%));
-  --ui-surface-border: rgb(148 186 225 / 14%);
-  --ui-surface-border-strong: rgb(148 186 225 / 24%);
-  --ui-surface-divider: rgb(148 186 225 / 10%);
-  --ui-surface-glow: rgb(112 182 255 / 16%);
-  --ui-shadow-xs: 0 1px 2px rgb(0 0 0 / 32%);
-  --ui-shadow-sm: 0 6px 16px rgb(0 0 0 / 24%);
-  --ui-shadow-md: 0 12px 32px rgb(0 0 0 / 32%);
-  --ui-shadow-lg: 0 20px 48px rgb(0 0 0 / 40%);
-  --ui-shadow-xl: 0 32px 64px rgb(0 0 0 / 48%);
-  --ui-shadow-neo-sm: 8px 8px 16px rgb(0 0 0 / 36%), -8px -8px 16px rgb(40 55 75 / 20%);
-  --ui-shadow-neo-md: 12px 12px 28px rgb(0 0 0 / 40%), -12px -12px 28px rgb(45 60 80 / 24%);
-  --ui-shadow-inset: inset 1px 1px 0 rgb(255 255 255 / 4%), inset -1px -1px 0 rgb(0 0 0 / 24%);
-  --ui-shadow-glass: 0 8px 32px rgb(0 0 0 / 32%), inset 1px 1px 0 rgb(255 255 255 / 4%);
-  --ui-focus-ring: 0 0 0 4px rgb(117 197 255 / 18%);
+  --ui-color-outline-strong: rgb(96 165 250 / 22%);
+  --ui-color-indicator-trust: #6aaeff;
+  --ui-color-indicator-accent: #2fd4ef;
+  --ui-color-indicator-neutral: #a6adba;
+  --ui-layer-background: radial-gradient(circle at 18% 32%, rgb(88 146 255 / 18%), transparent 34%),
+    radial-gradient(circle at 82% 78%, rgb(68 211 196 / 14%), transparent 32%),
+    linear-gradient(180deg, #0d1118 0%, #101824 100%);
+  --ui-surface-background: #0d1118;
+  --ui-surface-panel: rgb(22 30 44 / 82%);
+  --ui-surface-panel-strong: rgb(28 36 52 / 90%);
+  --ui-surface-floating: linear-gradient(180deg, rgb(26 38 54 / 88%), rgb(16 24 36 / 78%));
+  --ui-surface-frosted: linear-gradient(180deg, rgb(24 35 50 / 80%), rgb(16 24 36 / 70%));
+  --ui-surface-neomorphic: linear-gradient(180deg, rgb(26 38 54 / 92%), rgb(14 20 30 / 90%));
+  --ui-surface-border: rgb(156 196 240 / 14%);
+  --ui-surface-border-strong: rgb(156 196 240 / 24%);
+  --ui-surface-divider: rgb(156 196 240 / 10%);
+  --ui-surface-glow: rgb(118 186 255 / 18%);
+  --ui-shadow-xs: 0 2px 6px rgb(0 0 0 / 28%);
+  --ui-shadow-sm: 0 8px 18px rgb(0 0 0 / 32%);
+  --ui-shadow-md: 0 14px 34px rgb(0 0 0 / 40%);
+  --ui-shadow-lg: 0 24px 58px rgb(0 0 0 / 48%);
+  --ui-shadow-xl: 0 36px 86px rgb(0 0 0 / 56%);
+  --ui-shadow-neo-sm: 8px 8px 16px rgb(0 0 0 / 40%), -8px -8px 16px rgb(44 60 86 / 20%);
+  --ui-shadow-neo-md: 12px 12px 28px rgb(0 0 0 / 46%), -12px -12px 28px rgb(50 68 96 / 22%);
+  --ui-shadow-inset: inset 1px 1px 0 rgb(255 255 255 / 5%), inset -1px -1px 0 rgb(0 0 0 / 24%);
+  --ui-shadow-glass: 0 12px 40px rgb(0 0 0 / 38%), inset 1px 1px 0 rgb(255 255 255 / 6%);
+  --ui-focus-ring: 0 0 0 4px rgb(118 186 255 / 18%);
 }
 
 [data-contrast='high'] {
