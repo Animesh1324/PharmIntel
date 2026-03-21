@@ -1,0 +1,132 @@
+.container {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.badge {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px;
+    border-radius: 16px;
+    background: var(--os-badge-bg, rgba(120, 158, 196, 0.08));
+    border: 2px solid var(--os-badge-accent, #1d4ed8);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+}
+
+.iconContainer {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    flex-shrink: 0;
+}
+
+.icon {
+    display: block;
+}
+
+.content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    color: var(--os-text-secondary, #475569);
+}
+
+.statusText {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--os-badge-accent, #1d4ed8);
+}
+
+.statsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.statCard {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.6);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    border-radius: 12px;
+    border: 1px solid rgba(120, 158, 196, 0.2);
+}
+
+.statIcon {
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.statContent {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.statLabel {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    color: var(--os-text-secondary, #475569);
+}
+
+.statValue {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.statValueNeutral {
+    color: #0f172a;
+}
+
+.statValueCritical {
+    color: #ff3b30;
+}
+
+.statValueWarning {
+    color: #ff9500;
+}
+
+.statusSafe {
+    --os-badge-accent: #34c759;
+    --os-badge-bg: rgba(52, 199, 89, 0.1);
+}
+
+.statusReview {
+    --os-badge-accent: #ff9500;
+    --os-badge-bg: rgba(255, 149, 0, 0.1);
+}
+
+.statusStop {
+    --os-badge-accent: #ff3b30;
+    --os-badge-bg: rgba(255, 59, 48, 0.1);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+
+    .badge,
+    .statCard {
+        background: rgba(255, 255, 255, 0.9);
+    }
+}

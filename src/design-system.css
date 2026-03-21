@@ -357,7 +357,7 @@ select {
 
 input::placeholder,
 textarea::placeholder {
-  color: color-mix(in srgb, var(--text-muted) 90%, transparent);
+  color: var(--text-muted);
 }
 
 input:focus,
@@ -395,6 +395,16 @@ select:focus {
 .neumorph {
   background: var(--gradient-soft);
   box-shadow: var(--shadow-neumorph);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+
+  .card,
+  [data-card],
+  .glass-panel {
+    background: rgb(255 255 255 / 92%);
+    box-shadow: var(--shadow-md);
+  }
 }
 
 @keyframes fade-in {

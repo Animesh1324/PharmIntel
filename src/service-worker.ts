@@ -18,8 +18,23 @@ const CACHE_NAMES = {
 const STATIC_ASSETS = [
   '/',
   '/index.html',
+];
+
+// Pre-cache available locale files (tolerates missing files)
+const LOCALE_ASSETS = [
   '/locales/en.json',
   '/locales/hi.json',
+  '/locales/as.json',
+  '/locales/bn.json',
+  '/locales/gu.json',
+  '/locales/kn.json',
+  '/locales/ml.json',
+  '/locales/mr.json',
+  '/locales/or.json',
+  '/locales/pa.json',
+  '/locales/ta.json',
+  '/locales/te.json',
+  '/locales/ur.json',
 ];
 
 // Handle install event - cache app shell
@@ -29,6 +44,17 @@ self.addEventListener('install', (event: ExtendedEvent) => {
     (async () => {
       const cache = await caches.open(CACHE_NAMES.STATIC);
       await cache.addAll(STATIC_ASSETS);
+
+      // Best-effort locale caching without failing install if one is missing
+      const localeResults = await Promise.allSettled(
+        LOCALE_ASSETS.map((asset) => cache.add(asset))
+      );
+
+      const localeFailures = localeResults.filter((result) => result.status === 'rejected');
+      if (localeFailures.length > 0) {
+        logger.warn('Some locale files were not cached during install', { count: localeFailures.length });
+      }
+
       logger.info('Static assets cached');
       // Skip waiting - activate immediately
       self.skipWaiting();
@@ -71,6 +97,12 @@ self.addEventListener('fetch', (event: FetchEvent) => {
 
   // Skip chrome extensions and other non-http(s) requests
   if (!url.protocol.startsWith('http')) {
+    return;
+  }
+
+  // Locale JSON - Cache first to improve offline translations
+  if (url.pathname.startsWith('/locales/')) {
+    event.respondWith(cacheFirstStrategy(request, CACHE_NAMES.STATIC));
     return;
   }
 

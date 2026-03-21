@@ -23,7 +23,7 @@
 
 ## 2. Database & Data Layer (The "Memory")
 
-### ✅ Schema Extensions (`pharma_schema_additions.sql`)
+### ✅ Schema Extensions (`pharma_schema_additions.sqlite`)
 
 - `indian_regulatory_info`: Stores Schedule H/H1/X status and NPPA pricing.
 - `medicine_substitutes`: Links brands to generics for "Cheaper Alternative" features.
@@ -50,7 +50,7 @@
 
 1. `src/services/ocr.ts` (New Service)
 2. `src/services/intelligence.ts` (New Engine)
-3. `pharma_schema_additions.sql` (New Schema)
+3. `pharma_schema_additions.sqlite` (New Schema)
 4. `import-orchestrator-v3.mjs` (New Importer)
 5. `src/features/prescription/ocrService.ts` (Enhanced)
 6. `src/features/prescription/PrescriptionAnalysis.jsx` (Polished)

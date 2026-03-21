@@ -116,6 +116,7 @@ export default function ReminderSuggestions({
                           onChange={e =>
                             handleEditTime(index, timeIndex, e.target.value)
                           }
+                          aria-label={`Reminder time ${timeIndex + 1} for ${suggestion.drugName}`}
                           className={styles['time-input']}
                         />
                       ))}

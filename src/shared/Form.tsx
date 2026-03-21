@@ -52,7 +52,8 @@ export const FormInput = React.forwardRef<HTMLInputElement, FormInputProps>(
         <input
           ref={ref}
           className={`form-input ${error ? 'form-input--error' : ''} ${className || ''}`}
-          aria-invalid={!!error}
+          {/* eslint-disable-next-line jsx-a11y/aria-proptypes */}
+          aria-invalid={Boolean(error)}
           aria-describedby={error ? `${props.id}-error` : hint ? `${props.id}-hint` : undefined}
           {...props}
         />

@@ -47,8 +47,10 @@ export class PrescriptionOCRService {
       // Convert file to base64
       const base64Image = await this.fileToBase64(file);
 
-      // Call OpenAI Vision API
-      const extractionResult = await this.callVisionAPI(base64Image, file.type);
+      // Call OpenAI Vision API with lightweight retries for flaky networks
+      const extractionResult = await this.retry(async (attempt) => {
+        return this.callVisionAPI(base64Image, file.type, attempt);
+      }, 2);
 
     /* eslint-disable @typescript-eslint/no-explicit-any */
       // Post-process and validate results
@@ -111,7 +113,8 @@ export class PrescriptionOCRService {
    */
   private async callVisionAPI(
     base64Image: string,
-    mimeType: string
+    mimeType: string,
+    attempt: number
   ): Promise<PrescriptionExtractionResult> {
     const systemPrompt = `You are Gemini 3 Pro Medical Vision, an expert clinical AI for Indian Healthcare. 
 Your task is to extract prescription details with 100% accuracy and provide clinical reasoning.
@@ -202,7 +205,7 @@ CRITICAL RULES:
       }
 
       try {
-        const result = JSON.parse(content) as PrescriptionExtractionResult;
+        const result = this.parseJsonContent(content) as PrescriptionExtractionResult;
         return result;
       } catch (parseError) {
         // Malformed JSON from upstream; return partial with warning so UI can degrade gracefully
@@ -229,10 +232,12 @@ CRITICAL RULES:
     } catch (error) {
       // Handle API errors
       const err = error as Error;
+      // Let retry wrapper decide if we should attempt again
       throw {
         code: 'API_ERROR',
         message: `OpenAI API error: ${err.message || 'Unknown error'}`,
         details: error,
+        retryable: true,
       } as OCRError;
     }
   }
@@ -338,6 +343,38 @@ CRITICAL RULES:
     };
 
     return normalizations[r] || route.trim().toLowerCase();
+  }
+
+  /**
+   * Best-effort JSON parsing including fenced markdown blocks
+   */
+  private parseJsonContent(content: string): unknown {
+    const trimmed = content.trim();
+    const fenceMatch = trimmed.match(/```json\s*([\s\S]*?)\s*```/i);
+    const payload = fenceMatch ? fenceMatch[1] : trimmed;
+    return JSON.parse(payload);
+  }
+
+  /**
+   * Simple retry helper with exponential backoff
+   */
+  private async retry<T>(fn: (attempt: number) => Promise<T>, retries: number): Promise<T> {
+    let lastError: unknown;
+    for (let attempt = 1; attempt <= retries + 1; attempt++) {
+      try {
+        return await fn(attempt);
+      } catch (error) {
+        lastError = error;
+        const err = error as { retryable?: boolean };
+        const shouldRetry = err?.retryable !== false && attempt <= retries;
+        if (!shouldRetry) {
+          throw error;
+        }
+        const backoff = Math.min(1500 * attempt, 4000);
+        await new Promise((resolve) => setTimeout(resolve, backoff));
+      }
+    }
+    throw lastError as Error;
   }
 
   /**

@@ -44,6 +44,7 @@ class HealthCheckService {
   private lastCheckResult: HealthCheckResult | null = null;
   private listeners: ((result: HealthCheckResult) => void)[] = [];
   private performanceMarks: Map<string, number> = new Map();
+  private intervalId: number | null = null;
 
   constructor() {
     this.initializeHealthChecks();
@@ -57,9 +58,11 @@ class HealthCheckService {
     this.performHealthCheck();
 
     // Periodic checks
-    setInterval(() => {
+    this.intervalId = window.setInterval(() => {
       this.performHealthCheck();
     }, this.checkInterval);
+
+    window.addEventListener('beforeunload', () => this.teardown());
   }
 
   /**
@@ -362,6 +365,16 @@ class HealthCheckService {
    */
   private notifyListeners(result: HealthCheckResult): void {
     this.listeners.forEach((listener) => listener(result));
+  }
+
+  /**
+   * Stop background health checks (cleanup for app shutdown/tests)
+   */
+  teardown(): void {
+    if (this.intervalId !== null) {
+      clearInterval(this.intervalId);
+      this.intervalId = null;
+    }
   }
 
   /**

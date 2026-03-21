@@ -377,9 +377,17 @@
   width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
-  scrollbar-width: thin;
   scroll-snap-type: x proximity;
   scroll-padding-inline: var(--space-2);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+
+  .app-header,
+  .pi-navbar,
+  .app-header__nav {
+    background: rgb(255 255 255 / 94%);
+  }
 }
 
 .app-header__nav ul {

@@ -171,7 +171,6 @@
   overflow-x: auto;
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
-  -webkit-overflow-scrolling: touch;
   scroll-snap-type: x proximity;
 }
 
@@ -415,6 +414,7 @@
 
 .info-card {
   background: rgb(255 255 255 / 18%);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border-radius: 12px;
   padding: 1.5rem;

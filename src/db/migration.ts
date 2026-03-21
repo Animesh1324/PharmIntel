@@ -16,7 +16,7 @@ const migrationHistory: Map<string, MigrationResult> = new Map();
 /**
  * Register and execute a migration
  */
-export function registerMigration(migration: Migration): void {
+export async function registerMigration(migration: Migration): Promise<void> {
   const id = `${migration.version}_${migration.name}`;
 
   if (migrationHistory.has(id) && migrationHistory.get(id)?.status === 'completed') {
@@ -28,7 +28,7 @@ export function registerMigration(migration: Migration): void {
     const startTime = Date.now();
 
     // Execute migration
-    migration.up();
+    await migration.up();
 
     const result: MigrationResult = {
       id,
@@ -218,7 +218,7 @@ export async function runAllMigrations(): Promise<MigrationResult[]> {
 
   for (const migration of migrations) {
     try {
-      registerMigration(migration);
+      await registerMigration(migration);
       results.push({
         id: `${migration.version}_${migration.name}`,
         version: migration.version,

@@ -66,8 +66,13 @@ export function SearchBar({
           value={value}
           placeholder={placeholder}
           aria-controls={showSuggestions ? listId : undefined}
+          role="combobox"
+          aria-autocomplete="list"
+          {/* eslint-disable-next-line jsx-a11y/aria-proptypes */}
           aria-expanded={showSuggestions}
-          aria-activedescendant={showSuggestions && activeIndex >= 0 ? `${listId}-${suggestions[activeIndex]?.id}` : undefined}
+          aria-activedescendant={
+            showSuggestions && activeIndex >= 0 ? `${listId}-${suggestions[activeIndex]?.id}` : undefined
+          }
           onChange={(event) => {
             setActiveIndex(-1);
             onValueChange(event.target.value);
@@ -112,7 +117,12 @@ export function SearchBar({
       {hint ? <p className={styles['hint']}>{hint}</p> : null}
 
       {showSuggestions ? (
-        <div className={styles['suggestions']} id={listId} role="listbox">
+        <div
+          className={styles['suggestions']}
+          id={listId}
+          role="listbox"
+          aria-label={label || 'Search suggestions'}
+        >
           {suggestions.map((suggestion, index) => (
             <button
               key={suggestion.id}
@@ -120,6 +130,7 @@ export function SearchBar({
               className={[styles['suggestion'], activeIndex === index ? styles['suggestionActive'] : ''].filter(Boolean).join(' ')}
               onClick={() => onSuggestionSelect?.(suggestion)}
               role="option"
+              {/* eslint-disable-next-line jsx-a11y/aria-proptypes */}
               aria-selected={activeIndex === index}
               type="button"
             >

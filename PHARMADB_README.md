@@ -130,6 +130,9 @@ const trials = await integration.searchClinicalTrials('Type 2 Diabetes');
 |------|---------|--------|
 | `pharma_unified.db` | Main SQLite database | ✅ Created (475 KB) |
 | `pharma_schema.sql` | Database schema definition | ✅ SQL DDL |
+| `pharma_schema_additions.sqlite` | SQLite-only schema additions (modules 20-22) | ✅ SQL DDL |
+| `pharma_schema_additions_tsql.sql` | SQL Server version of schema additions | ✅ SQL DDL |
+| `pharma_schema_tsql.sql` | SQL Server version of base schema (modules 1-19) | ✅ SQL DDL |
 | `create-db.js` | Database initialization script | ✅ Ready |
 | `generate-sample-data.js` | Sample data generator | ✅ Executed |
 | `data-import-manager.js` | CSV/JSON import handler | ✅ Ready |
@@ -165,6 +168,11 @@ const trials = await integration.searchClinicalTrials('Type 2 Diabetes');
 ---
 
 ## 📚 Database Queries
+
+### Dialect Notes
+
+- Default scripts target SQLite 3: `pharma_schema.sql` and `pharma_schema_additions.sqlite` (modules 20-22).
+- For SQL Server, apply `pharma_schema_tsql.sql` (modules 1-19) plus `pharma_schema_additions_tsql.sql` (modules 20-22).
 
 ### Find Medicines
 

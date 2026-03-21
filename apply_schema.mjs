@@ -2,7 +2,7 @@ import Database from 'better-sqlite3';
 import fs from 'fs';
 
 const db = new Database('pharma_unified.db');
-const schema = fs.readFileSync('pharma_schema_additions.sql', 'utf8');
+const schema = fs.readFileSync('pharma_schema_additions.sqlite', 'utf8');
 
 try {
   console.log('Applying Gemini 3 Pro Schema Additions...');

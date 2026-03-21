@@ -4,6 +4,7 @@ import { firebaseAuthService } from './authService';
 import { AuthContext } from './AuthContextValue';
 import { firebaseUserDataService } from '../ai-insights/firebaseUserDataService';
 import { passkeyLoginService } from './passkeyLoginService';
+import { logger } from '../../utils/logger';
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);

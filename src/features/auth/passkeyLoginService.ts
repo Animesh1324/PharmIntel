@@ -7,6 +7,8 @@ const PASSKEY_API_BASE = (import.meta.env['VITE_PASSKEY_API_URL'] as string | un
   '',
 );
 
+let inMemorySessionToken: string | null = null;
+
 interface StoredPasskeyRecord {
   email: string;
   createdAt: number;
@@ -57,12 +59,58 @@ function readStoredRecord(): StoredPasskeyRecord | null {
   }
 }
 
+function migrateLegacyToken(): string | null {
+  if (typeof window === 'undefined') {
+    return null;
+  }
+
+  const legacy = window.localStorage.getItem(PASSKEY_SESSION_TOKEN_KEY);
+  if (!legacy) return null;
+
+  try {
+    window.localStorage.removeItem(PASSKEY_SESSION_TOKEN_KEY);
+    window.sessionStorage.setItem(PASSKEY_SESSION_TOKEN_KEY, legacy);
+    return legacy;
+  } catch {
+    return legacy;
+  }
+}
+
 function saveSessionToken(token: string): void {
-  localStorage.setItem(PASSKEY_SESSION_TOKEN_KEY, token);
+  if (typeof window === 'undefined') {
+    inMemorySessionToken = token;
+    return;
+  }
+
+  try {
+    window.sessionStorage.setItem(PASSKEY_SESSION_TOKEN_KEY, token);
+    inMemorySessionToken = token;
+  } catch {
+    // Fall back to memory-only storage when sessionStorage is blocked
+    inMemorySessionToken = token;
+  }
 }
 
 function readSessionToken(): string | null {
-  return localStorage.getItem(PASSKEY_SESSION_TOKEN_KEY);
+  if (typeof window === 'undefined') {
+    return inMemorySessionToken;
+  }
+
+  try {
+    const token = window.sessionStorage.getItem(PASSKEY_SESSION_TOKEN_KEY);
+    if (token) {
+      inMemorySessionToken = token;
+      return token;
+    }
+  } catch {
+    // Ignore and fall through to memory
+  }
+
+  if (!inMemorySessionToken) {
+    inMemorySessionToken = migrateLegacyToken();
+  }
+
+  return inMemorySessionToken;
 }
 
 async function parseError(response: Response): Promise<string> {
@@ -232,7 +280,14 @@ class PasskeyLoginService {
         Authorization: `Bearer ${token}`,
       },
     });
-    localStorage.removeItem(PASSKEY_SESSION_TOKEN_KEY);
+    if (typeof window !== 'undefined') {
+      try {
+        window.sessionStorage.removeItem(PASSKEY_SESSION_TOKEN_KEY);
+      } catch {
+        // no-op
+      }
+    }
+    inMemorySessionToken = null;
   }
 
   async listCredentials(): Promise<PasskeyCredentialSummary[]> {

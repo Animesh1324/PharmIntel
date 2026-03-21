@@ -55,6 +55,7 @@ const APP_ORIGINS = (process.env['PASSKEY_APP_ORIGIN'] || 'http://localhost:5173
   .filter(Boolean);
 const RP_ID = process.env['PASSKEY_RP_ID'] || new URL(APP_ORIGINS[0]).hostname;
 const STORE_PATH = path.resolve(process.cwd(), 'passkey-store.json');
+const STORE_TMP_PATH = `${STORE_PATH}.tmp`;
 const SESSION_DURATION_MS = 8 * 60 * 60 * 1000;
 const CHALLENGE_DURATION_MS = 2 * 60 * 1000;
 
@@ -79,7 +80,10 @@ function readStore(): PasskeyStore {
 }
 
 function writeStore(store: PasskeyStore): void {
-  fs.writeFileSync(STORE_PATH, JSON.stringify(store, null, 2));
+  const data = JSON.stringify(store, null, 2);
+  // Atomic-ish write to reduce corruption risk
+  fs.writeFileSync(STORE_TMP_PATH, data);
+  fs.renameSync(STORE_TMP_PATH, STORE_PATH);
 }
 
 function parseBearerToken(authHeader: string | undefined): string | null {

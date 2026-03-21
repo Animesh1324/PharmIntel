@@ -111,7 +111,7 @@ IMPORTANT: Return ONLY the JSON object. Do not include any explanatory text befo
       // Parse JSON response
       let report: PrescriptionAnalysisReport;
       try {
-        report = JSON.parse(content);
+        report = this.parseJsonContent(content) as PrescriptionAnalysisReport;
       } catch (error) {
         throw {
           code: 'PARSE_ERROR',
@@ -234,6 +234,16 @@ IMPORTANT: Return ONLY the JSON object. Do not include any explanatory text befo
         details: { validStatuses, actual: report.overall_summary.overall_status },
       } as AnalysisError;
     }
+  }
+
+  /**
+   * Best-effort JSON parsing including fenced markdown blocks
+   */
+  private parseJsonContent(content: string): unknown {
+    const trimmed = content.trim();
+    const fenceMatch = trimmed.match(/```json\s*([\s\S]*?)\s*```/i);
+    const payload = fenceMatch ? fenceMatch[1] : trimmed;
+    return JSON.parse(payload);
   }
 }
 
