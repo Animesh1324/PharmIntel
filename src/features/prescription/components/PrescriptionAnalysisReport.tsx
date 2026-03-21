@@ -187,6 +187,68 @@ const PrescriptionAnalysisReport: FC<PrescriptionAnalysisReportProps> = ({
           defaultExpanded={false}
         />
 
+        {report.monitoring_recommendations && (
+          <GlassCard className={styles['monitoringCard']}>
+            <h4 className={styles['monitoringTitle']}>Monitoring & Counseling Checklist</h4>
+            <div className={styles['monitoringGrid']}>
+              {report.monitoring_recommendations.tests?.length ? (
+                <div>
+                  <strong className={styles['monitoringListTitle']}>Labs / Vitals</strong>
+                  <ul className={styles['monitoringList']}>
+                    {report.monitoring_recommendations.tests.map((item) => (
+                      <li key={`test-${item}`}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+
+              {report.monitoring_recommendations.followups?.length ? (
+                <div>
+                  <strong className={styles['monitoringListTitle']}>Follow-ups</strong>
+                  <ul className={styles['monitoringList']}>
+                    {report.monitoring_recommendations.followups.map((item) => (
+                      <li key={`follow-${item}`}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+
+              {report.monitoring_recommendations.counseling?.length ? (
+                <div>
+                  <strong className={styles['monitoringListTitle']}>Counseling Points</strong>
+                  <ul className={styles['monitoringList']}>
+                    {report.monitoring_recommendations.counseling.map((item) => (
+                      <li key={`counsel-${item}`}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+
+              {report.monitoring_recommendations.hydrationTips?.length ? (
+                <div>
+                  <strong className={styles['monitoringListTitle']}>Hydration Guidance</strong>
+                  <ul className={styles['monitoringList']}>
+                    {report.monitoring_recommendations.hydrationTips.map((item) => (
+                      <li key={`hydrate-${item}`}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+
+              {report.monitoring_recommendations.lifestyleTips?.length ? (
+                <div>
+                  <strong className={styles['monitoringListTitle']}>Lifestyle / Activity</strong>
+                  <ul className={styles['monitoringList']}>
+                    {report.monitoring_recommendations.lifestyleTips.map((item) => (
+                      <li key={`life-${item}`}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+            </div>
+          </GlassCard>
+        )}
+
         {report.diet_precaution_engine?.aggregated && (
           <GlassCard className={styles['dietCard']}>
             <h4 className={styles['dietTitle']}>Diet, Hydration, and Lifestyle Precautions</h4>
@@ -208,6 +270,26 @@ const PrescriptionAnalysisReport: FC<PrescriptionAnalysisReportProps> = ({
                   ))}
                 </ul>
               </div>
+              {report.diet_precaution_engine.aggregated.hydrationAdvice?.length ? (
+                <div>
+                  <strong className={styles['dietListTitle']}>Hydration</strong>
+                  <ul className={styles['dietList']}>
+                    {report.diet_precaution_engine.aggregated.hydrationAdvice.slice(0, 4).map((item) => (
+                      <li key={`hydration-${item}`}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+              {report.diet_precaution_engine.aggregated.lifestylePrecautions?.length ? (
+                <div>
+                  <strong className={styles['dietListTitle']}>Lifestyle / Activity</strong>
+                  <ul className={styles['dietList']}>
+                    {report.diet_precaution_engine.aggregated.lifestylePrecautions.slice(0, 6).map((item) => (
+                      <li key={`lifestyle-${item}`}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
             </div>
           </GlassCard>
         )}

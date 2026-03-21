@@ -80,6 +80,35 @@
     padding: 20px;
 }
 
+.monitoringCard {
+    margin-top: 16px;
+    display: grid;
+    gap: 12px;
+    padding: 20px;
+}
+
+.monitoringTitle {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--text-primary, #112033);
+}
+
+.monitoringGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.monitoringListTitle {
+    color: var(--text-primary, #112033);
+}
+
+.monitoringList {
+    margin: 8px 0 0 0;
+    padding-left: 18px;
+    color: var(--text-secondary, #597088);
+}
+
 .dietTitle {
     margin: 0;
     font-size: 1.1rem;

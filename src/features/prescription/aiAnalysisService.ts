@@ -122,6 +122,9 @@ IMPORTANT: Return ONLY the JSON object. Do not include any explanatory text befo
       // Validate report structure
       this.validateReport(report);
 
+      // Deterministic safety guards before returning
+      report = applyDeterministicSafetyGuards(report, context);
+
       // Build result
       const result: AnalysisResult = {
         report,
@@ -311,4 +314,207 @@ export function countFlags(report: PrescriptionAnalysisReport): {
   });
 
   return { total, critical, warning };
+}
+
+/**
+ * Deterministic pre-checks for duplicate therapy and dose anomalies
+ * Runs before returning the AI report so we always surface critical structural risks.
+ */
+function applyDeterministicSafetyGuards(
+  report: PrescriptionAnalysisReport,
+  context: AnalysisContext
+): PrescriptionAnalysisReport {
+  const normalizedExistingConflicts = new Set(
+    report.check_1_medication_history_conflicts.findings.map(
+      (f) => `${f.conflict_type}:${normalizeDrugName(f.drug_name)}`
+    )
+  );
+
+  const duplicateFindings: typeof report.check_1_medication_history_conflicts.findings = [];
+  const doseFindings: typeof report.check_4_dosage_validation.findings = [];
+
+  const extractedByDrug = groupExtractedByDrug(report.prescription_extraction.extracted_drugs);
+
+  // Duplicate therapy: same drug repeated in extraction or overlapping with active meds
+  for (const [drugKey, entries] of extractedByDrug.entries()) {
+    if (entries.length > 1 || isActiveMedAlreadyPresent(drugKey, context)) {
+      if (!normalizedExistingConflicts.has(`duplicate:${drugKey}`)) {
+        duplicateFindings.push({
+          drug_name: entries[0].drug_name_as_written,
+          conflict_type: 'duplicate',
+          detail: entries.length > 1
+            ? 'Same drug appears multiple times in the prescription'
+            : 'Drug already active in current medication list',
+          prior_event_date: null,
+          prior_outcome: null,
+          action_required: 'Hold dispensing, clarify single regimen with prescriber',
+        });
+      }
+    }
+  }
+
+  // Dose anomalies: conflicting dose/frequency entries or very high aggregate daily dose
+  for (const [_drugKey, entries] of extractedByDrug.entries()) {
+    if (entries.length < 1) continue;
+
+    const perDayDoses = entries
+      .map((entry) => ({
+        doseMg: parseDoseToMg(entry.dose),
+        freqPerDay: parseFrequencyPerDay(entry.frequency),
+        rawDose: entry.dose,
+        rawFreq: entry.frequency,
+        name: entry.drug_name_as_written,
+      }))
+      .filter((d) => d.doseMg !== null && d.freqPerDay !== null);
+
+    const aggregateMgPerDay = perDayDoses.reduce((sum, d) => sum + (d.doseMg ?? 0) * (d.freqPerDay ?? 0), 0);
+    const hasConflictingInstructions = new Set(entries.map((e) => `${(e.dose || '').toLowerCase()}|${(e.frequency || '').toLowerCase()}`)).size > 1;
+
+    const exceedsGenericGuardrail = aggregateMgPerDay > 4000; // generic safeguard
+
+    if (hasConflictingInstructions || exceedsGenericGuardrail) {
+      doseFindings.push({
+        drug_name: entries[0].drug_name_as_written,
+        prescribed_dose: entries.map((e) => e.dose).join(' / '),
+        prescribed_frequency: entries.map((e) => e.frequency).join(' / '),
+        standard_dose_range: 'Unknown — requires pharmacist verification',
+        max_daily_dose: exceedsGenericGuardrail ? `${aggregateMgPerDay} mg/day (calculated)` : 'Not provided',
+        patient_adjusted_dose: '',
+        adjustment_reason: hasConflictingInstructions
+          ? 'Conflicting doses/frequencies detected for the same drug'
+          : 'Aggregate daily dose exceeds conservative guardrail (4000 mg/day)',
+        evidence_level: 'C',
+        verdict: exceedsGenericGuardrail ? 'overdose' : 'requires_adjustment',
+      });
+    }
+  }
+
+  const enhancedCheck1 = {
+    ...report.check_1_medication_history_conflicts,
+    findings: [...report.check_1_medication_history_conflicts.findings, ...duplicateFindings],
+    status: escalateStatus(report.check_1_medication_history_conflicts.status, duplicateFindings.length ? 'warning' : 'clear'),
+  };
+
+  const enhancedCheck4 = {
+    ...report.check_4_dosage_validation,
+    findings: [...report.check_4_dosage_validation.findings, ...doseFindings],
+    status: escalateStatus(report.check_4_dosage_validation.status, determineDoseStatus(doseFindings)),
+  };
+
+  const enhancedReport: PrescriptionAnalysisReport = {
+    ...report,
+    check_1_medication_history_conflicts: enhancedCheck1,
+    check_4_dosage_validation: enhancedCheck4,
+  };
+
+  // Recompute severity counters and overall status
+  const { total, critical, warning } = countFlags(enhancedReport);
+  enhancedReport.overall_summary.total_flags_raised = total;
+  enhancedReport.overall_summary.critical_flags = critical;
+  enhancedReport.overall_summary.warning_flags = warning;
+  enhancedReport.overall_summary.overall_status = determineOverallStatus(enhancedReport);
+
+  // Keep priority actions consistent
+  if (duplicateFindings.length || doseFindings.length) {
+    const extras: string[] = [];
+    if (duplicateFindings.length) {
+      extras.push('Duplicate therapy detected — confirm a single regimen before dispensing.');
+    }
+    if (doseFindings.length) {
+      extras.push('Dose/frequency conflict detected — pharmacist review required.');
+    }
+    enhancedReport.overall_summary.priority_actions = Array.from(
+      new Set([...(enhancedReport.overall_summary.priority_actions || []), ...extras])
+    );
+  }
+
+  return enhancedReport;
+}
+
+function normalizeDrugName(name: string | null | undefined): string {
+  return (name || '').trim().toLowerCase();
+}
+
+function groupExtractedByDrug(
+  extracted: PrescriptionAnalysisReport['prescription_extraction']['extracted_drugs']
+): Map<string, typeof extracted> {
+  const map = new Map<string, typeof extracted>();
+  extracted.forEach((entry) => {
+    const key = normalizeDrugName(entry.matched_inn_name || entry.drug_name_as_written);
+    if (!map.has(key)) {
+      map.set(key, []);
+    }
+    map.get(key)!.push(entry);
+  });
+  return map;
+}
+
+function isActiveMedAlreadyPresent(drugKey: string, context: AnalysisContext): boolean {
+  return context.current_medications.some(
+    (med) => normalizeDrugName(med.inn_name) === drugKey && med.status === 'active'
+  );
+}
+
+function parseDoseToMg(dose: string | null | undefined): number | null {
+  if (!dose) return null;
+  const match = dose.toLowerCase().match(/([0-9]+\.?[0-9]*)\s*(mcg|mg|g)/);
+  if (!match) return null;
+  const value = parseFloat(match[1]);
+  const unit = match[2];
+  if (Number.isNaN(value)) return null;
+  if (unit === 'g') return value * 1000;
+  if (unit === 'mg') return value;
+  if (unit === 'mcg') return value / 1000;
+  return null;
+}
+
+function parseFrequencyPerDay(freq: string | null | undefined): number | null {
+  if (!freq) return null;
+  const cleaned = freq.toLowerCase();
+  const map: Record<string, number> = {
+    od: 1,
+    qd: 1,
+    daily: 1,
+    once: 1,
+    bid: 2,
+    'b.i.d': 2,
+    tid: 3,
+    't.i.d': 3,
+    qid: 4,
+    q4h: 6,
+    q6h: 4,
+    q8h: 3,
+    q12h: 2,
+    q24h: 1,
+    hs: 1,
+    qhs: 1,
+  };
+
+  if (map[cleaned] !== undefined) {
+    return map[cleaned];
+  }
+
+  const numericPerDay = cleaned.match(/(\d+)x\/?day/);
+  if (numericPerDay) {
+    return parseInt(numericPerDay[1], 10);
+  }
+
+  return null;
+}
+
+function escalateStatus(
+  current: 'clear' | 'warning' | 'critical',
+  incoming: 'clear' | 'warning' | 'critical'
+): 'clear' | 'warning' | 'critical' {
+  if (current === 'critical' || incoming === 'critical') return 'critical';
+  if (current === 'warning' || incoming === 'warning') return 'warning';
+  return 'clear';
+}
+
+function determineDoseStatus(
+  newFindings: PrescriptionAnalysisReport['check_4_dosage_validation']['findings']
+): 'clear' | 'warning' | 'critical' {
+  if (newFindings.some((f) => f.verdict === 'overdose')) return 'critical';
+  if (newFindings.length) return 'warning';
+  return 'clear';
 }

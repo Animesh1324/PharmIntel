@@ -87,7 +87,8 @@ interface AlternativeRow {
   is_biosimilar: number | boolean | null;
 }
 
-type DrugIdRow = { drug_id: number };
+// Placeholder reserved for future drug id mapping queries
+// type DrugIdRow = { drug_id: number };
 
 /**
  * Gather complete analysis context for a patient

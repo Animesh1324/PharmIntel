@@ -191,6 +191,18 @@ export async function verifyInteractionsWithRxNorm(
           };
 
           verifications.push(verification);
+
+          // Annotate the finding with RxNorm confirmation for transparency
+          const match = analysisReport.check_2_drug_interaction_alerts.findings.find((f) =>
+            isSamePair(f.drug_a, f.drug_b, drug1, drug2)
+          );
+
+          if (match) {
+            match.source = match.source ? `${match.source}; rxnorm-confirmed` : 'rxnorm-confirmed';
+            if (!match.management.toLowerCase().includes('rxnorm')) {
+              match.management = `${match.management} (RxNorm confirmed)`;
+            }
+          }
         }
       } catch (error) {
         logger.error(`Error verifying interaction ${drug1} + ${drug2}:`, { error });
@@ -205,13 +217,50 @@ export async function verifyInteractionsWithRxNorm(
     }
 
     return {
-      report: analysisReport,
+      report: normalizeInteractionStatuses(analysisReport),
       verifications,
     };
   } catch (error) {
     logger.error('Error verifying interactions with RxNorm:', { error });
     return { report: analysisReport, verifications: [] };
   }
+}
+
+function normalizeInteractionStatuses(report: PrescriptionAnalysisReport): PrescriptionAnalysisReport {
+  const hasCriticalRxNorm = report.check_2_drug_interaction_alerts.findings.some((f) =>
+    (f.source || '').includes('rxnorm') && (f.severity === 'contraindicated' || f.severity === 'major')
+  );
+
+  const hasWarnings = report.check_2_drug_interaction_alerts.findings.some((f) =>
+    (f.source || '').includes('rxnorm') && f.severity === 'moderate'
+  );
+
+  const updatedStatus = hasCriticalRxNorm
+    ? 'critical'
+    : hasWarnings
+      ? 'warning'
+      : report.check_2_drug_interaction_alerts.status;
+
+  const updatedReport: PrescriptionAnalysisReport = {
+    ...report,
+    check_2_drug_interaction_alerts: {
+      ...report.check_2_drug_interaction_alerts,
+      status: updatedStatus,
+    },
+  };
+
+  if (hasCriticalRxNorm) {
+    updatedReport.overall_summary.overall_status = 'DO_NOT_DISPENSE';
+  }
+
+  return updatedReport;
+}
+
+function isSamePair(a1: string, a2: string, b1: string, b2: string): boolean {
+  const normalize = (s: string) => (s || '').trim().toLowerCase();
+  const pairA = [normalize(a1), normalize(a2)].sort().join('|');
+  const pairB = [normalize(b1), normalize(b2)].sort().join('|');
+  return pairA === pairB;
 }
 
 /**
@@ -261,12 +310,14 @@ export async function enrichWithDailyMed(
           adverse_event: 'Boxed Warning',
           meddra_pt_code: null,
           is_shortage: false,
-          action_required: 'Review FDA boxed warning before dispensing',
+          action_required: 'DO NOT DISPENSE until prescriber reviews boxed warning',
           dailyMedInfo: info,
           source: 'fda_api',
         };
 
         enhancedCheck5.findings.push(boxedWarningFinding);
+        enhancedCheck5.status = 'critical';
+        analysisReport.overall_summary.overall_status = 'DO_NOT_DISPENSE';
       }
 
       // Update findings with DailyMed links
@@ -337,6 +388,8 @@ export async function enhanceAnalysisWithExternalAPIs(
     errors.push('Diet precaution enrichment failed: ' + (error as Error).message);
   }
 
+  enhancedReport = refreshOverallSummary(enhancedReport);
+
   return {
     report: enhancedReport,
     interactionVerifications,
@@ -356,3 +409,42 @@ export const analysisEnhancer = {
   enrichWithDailyMed,
   enhanceAnalysisWithExternalAPIs,
 };
+
+function refreshOverallSummary(report: PrescriptionAnalysisReport): PrescriptionAnalysisReport {
+  const checks = [
+    report.check_1_medication_history_conflicts,
+    report.check_2_drug_interaction_alerts,
+    report.check_3_risk_score,
+    report.check_4_dosage_validation,
+    report.check_5_recall_and_safety_alerts,
+  ];
+
+  const total = checks.reduce((sum, check) => sum + (check.findings?.length || 0), 0);
+  const critical = checks
+    .filter((check) => check.status === 'critical')
+    .reduce((sum, check) => sum + (check.findings?.length || 0), 0);
+  const warning = checks
+    .filter((check) => check.status === 'warning')
+    .reduce((sum, check) => sum + (check.findings?.length || 0), 0);
+
+  const hasCritical = checks.some((check) => check.status === 'critical');
+  const hasWarning = checks.some((check) => check.status === 'warning');
+
+  let overall = report.overall_summary.overall_status;
+  if (hasCritical) {
+    overall = 'DO_NOT_DISPENSE';
+  } else if (overall !== 'DO_NOT_DISPENSE' && hasWarning) {
+    overall = 'REQUIRES_REVIEW';
+  }
+
+  return {
+    ...report,
+    overall_summary: {
+      ...report.overall_summary,
+      total_flags_raised: total,
+      critical_flags: critical,
+      warning_flags: warning,
+      overall_status: overall,
+    },
+  };
+}

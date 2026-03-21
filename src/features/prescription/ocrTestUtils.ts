@@ -3,7 +3,6 @@
  * Use this to test prescription extraction with sample images
  */
 
-import { logger } from '../../utils/logger';
 import { extractPrescriptionData } from './ocrService';
 import type { PrescriptionExtractionResult } from './types/ocrTypes';
 
