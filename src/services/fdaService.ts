@@ -5,7 +5,8 @@
 
 import { logger } from '../utils/logger';
 
-const BASE_URL = 'https://api.fda.gov/drug';
+const FDA_API_KEY = import.meta.env['VITE_FDA_API_KEY']?.toString().trim() || undefined;
+const BASE_URL = (import.meta.env['VITE_FDA_API_URL']?.toString().trim() || 'https://api.fda.gov/drug').replace(/\/$/, '');
 
 // Typed OpenFDA response envelope
 interface FDAAPIResponse<T> {
@@ -430,7 +431,7 @@ class FDAService {
 }
 
 // Export singleton instance
-export const fdaService = new FDAService(process.env['VITE_FDA_API_KEY']);
+export const fdaService = new FDAService(FDA_API_KEY);
 
 // Export types and class
 export { FDAService };

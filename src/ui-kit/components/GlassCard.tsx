@@ -1,4 +1,4 @@
-import type { ElementType, HTMLAttributes, ReactNode } from 'react';
+import { memo, type ElementType, type HTMLAttributes, type ReactNode } from 'react';
 import styles from './GlassCard.module.css';
 
 type GlassCardElement = 'article' | 'aside' | 'div' | 'section';
@@ -33,7 +33,7 @@ const classNameMap = {
   },
 } as const;
 
-export function GlassCard({
+function GlassCardComponent({
   as = 'div',
   children,
   padding = 'md',
@@ -45,17 +45,7 @@ export function GlassCard({
   ...props
 }: GlassCardProps) {
   const Component = as as ElementType;
-  const classes = [
-    styles['root'],
-    classNameMap.padding[padding],
-    classNameMap.depth[depth],
-    classNameMap.tone[tone],
-    interactive ? styles['interactive'] : '',
-    glow ? styles['glow'] : '',
-    className || '',
-  ]
-    .filter(Boolean)
-    .join(' ');
+  const classes = `${styles['root']} ${classNameMap.padding[padding]} ${classNameMap.depth[depth]} ${classNameMap.tone[tone]} ${interactive ? styles['interactive'] : ''} ${glow ? styles['glow'] : ''} ${className || ''}`.trim();
 
   return (
     <Component className={classes} {...props}>
@@ -63,3 +53,5 @@ export function GlassCard({
     </Component>
   );
 }
+
+export const GlassCard = memo(GlassCardComponent);

@@ -1,5 +1,8 @@
 #!/usr/bin/env node
 
+// LEGACY VARIANT NOTICE:
+// Kept for compatibility/testing. Prefer the primary orchestrator workflow documented in repo guides.
+
 const Database = require('better-sqlite3');
 const fs = require('fs');
 const path = require('path');

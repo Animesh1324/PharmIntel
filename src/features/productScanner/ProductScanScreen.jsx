@@ -65,7 +65,7 @@ const heroEyebrowStyle = {
 
 const heroTitleStyle = {
   margin: 0,
-  color: colorSystem.light.textPrimary,
+  color: 'var(--text-primary, #112033)',
   fontSize: typographySystem.scale.display,
   lineHeight: 0.98,
   letterSpacing: typographySystem.tracking.tight,
@@ -74,7 +74,7 @@ const heroTitleStyle = {
 const heroCopyStyle = {
   margin: 0,
   maxWidth: 760,
-  color: colorSystem.light.textSecondary,
+  color: 'var(--text-secondary, #597088)',
   fontSize: typographySystem.scale.bodyLg,
   lineHeight: 1.75,
 };

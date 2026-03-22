@@ -17,9 +17,19 @@ export default function ProductBarcodeScanner({ onResult }) {
   }, []);
 
   async function handleScan() {
-    const result = await analyzeProductBarcode({ barcode, textHint: barcode });
-    setStatus(result.match ? 'Product identified from barcode.' : 'No exact barcode match found.');
-    onResult?.(result);
+    const candidate = String(barcode || '').trim();
+    if (!candidate) {
+      setStatus('Enter a barcode before analyzing.');
+      return;
+    }
+
+    try {
+      const result = await analyzeProductBarcode({ barcode: candidate, textHint: candidate });
+      setStatus(result.match ? 'Product identified from barcode.' : 'No exact barcode match found.');
+      onResult?.(result);
+    } catch (error) {
+      setStatus(error?.message || 'Barcode analysis failed. Try again.');
+    }
   }
 
   async function startCamera() {
@@ -159,7 +169,7 @@ export default function ProductBarcodeScanner({ onResult }) {
           }}
         />
       ) : null}
-      {status ? <p style={{ margin: 0, color: '#597088' }}>{status}</p> : null}
+      {status ? <p style={{ margin: 0, color: 'var(--text-secondary, #597088)' }}>{status}</p> : null}
     </div>
   );
 }

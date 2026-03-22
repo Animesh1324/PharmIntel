@@ -150,18 +150,6 @@ export async function analyzeProductVision({ imageDataUrl, textHint, labels = []
   // 3. Merge results
   const scanRecord = hints.map((hint) => getScanRecordByCode(hint)).find(Boolean) || null;
   const { batchNumber, expiryDate } = extractBatchAndExpiry([textHint, ...labels].join(' '));
-
-  return {
-    scanMode: 'vision',
-    match: matchedDrug || aiAnalysis?.identified_name,
-    aiAnalysis, // New field with rich data
-    confidence: aiAnalysis?.visual_authenticity_score || (matchedDrug ? 0.85 : 0.4),
-    scanRecord,
-    batchNumber: aiAnalysis?.batch_number || batchNumber,
-    expiryDate: aiAnalysis?.expiry_date || expiryDate,
-    tamperingDetected: aiAnalysis?.tampering_signs || false
-  };
-}
   const authenticity = evaluateAuthenticity({
     scanRecord,
     batchNumber,
@@ -171,12 +159,14 @@ export async function analyzeProductVision({ imageDataUrl, textHint, labels = []
 
   return {
     scanMode: 'vision',
+    match: matchedDrug || aiAnalysis?.identified_name,
     labels: hints,
-    confidence: matchedDrug ? 0.8 : 0.28,
+    aiAnalysis, // New field with rich data
+    confidence: aiAnalysis?.visual_authenticity_score || (matchedDrug ? 0.85 : 0.4),
     scanRecord,
-    batchNumber,
-    expiryDate,
+    batchNumber: aiAnalysis?.batch_number || batchNumber,
+    expiryDate: aiAnalysis?.expiry_date || expiryDate,
+    tamperingDetected: aiAnalysis?.tampering_signs || false,
     ...authenticity,
-    match: matchedDrug,
   };
 }

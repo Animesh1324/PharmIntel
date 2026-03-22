@@ -87,6 +87,9 @@ const MedicineSearchPage: React.FC = () => {
   const [showFilterPanel, setShowFilterPanel] = useState(false);
   const [showKeyboardHelp, setShowKeyboardHelp] = useState(false);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
+  const [favoriteMedicineIds, setFavoriteMedicineIds] = useState<Array<string | number>>(
+    () => (localStorageService.getFavorites ? localStorageService.getFavorites().map((f) => f.id) : [])
+  );
   const pageSize = 8;
 
   const {
@@ -160,6 +163,12 @@ const MedicineSearchPage: React.FC = () => {
     }
   }, [inputValue, items, loading]);
 
+  useEffect(() => {
+    if (inputValue.trim() && items && items.length > 0 && !loading) {
+      tracking.trackSearch(inputValue.length, items.length);
+    }
+  }, [inputValue, items, loading, tracking]);
+
   const searchTitle = useMemo(() => t('medicineSearch.title'), [t]);
 
   const filterChips: FilterChip[] = useMemo(() => {
@@ -216,6 +225,49 @@ const MedicineSearchPage: React.FC = () => {
     setSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'));
     setPage(1);
   }, []);
+
+  const displayMedicines = useMemo(
+    () =>
+      (items || []).map((m) => ({
+        ...m,
+        uses: m.uses ? (typeof m.uses === 'string' ? [m.uses] : m.uses) : undefined,
+        isTrending: m.isTrending,
+        reviewCount: generateDeterministicReviewCount(m.id, !!m.rating),
+        inStock: generateDeterministicStockStatus(m.id),
+        price: generateDeterministicPrice(m.id),
+      })),
+    [items]
+  );
+
+  const handleCardClick = useCallback(
+    (id: string | number) => {
+      tracking.trackInteraction('medicine_details_opened');
+      navigate(`/medicine/${id}`);
+    },
+    [navigate, tracking]
+  );
+
+  const handleCompare = useCallback(
+    (id: string | number) => {
+      localStorageService.createComparison([Number(id)]);
+      tracking.trackInteraction('comparison_created');
+    },
+    [tracking]
+  );
+
+  const handleAddFavorite = useCallback(
+    (id: string | number) => {
+      const med = items?.find((m) => m.id === id);
+      if (med) {
+        localStorageService.toggleFavorite(med);
+        tracking.trackInteraction('favorite_toggled');
+        setFavoriteMedicineIds(
+          localStorageService.getFavorites ? localStorageService.getFavorites().map((f) => f.id) : []
+        );
+      }
+    },
+    [items, tracking]
+  );
 
   useKeyboardShortcuts({
     onSearchFocus: () => {
@@ -442,12 +494,6 @@ const MedicineSearchPage: React.FC = () => {
 
       {renderState === RenderState.RESULTS && (
         <>
-          {(() => {
-            if (inputValue && items && items.length > 0) {
-              tracking.trackSearch(inputValue.length, items.length);
-            }
-            return null;
-          })()}
           <div className={styles['resultsPanel']}>
             <div className={styles['resultsPanelHeader']}>
               <div>
@@ -462,37 +508,12 @@ const MedicineSearchPage: React.FC = () => {
             </div>
 
             <MedicineCardGrid
-              medicines={
-                items?.map((m) => ({
-                  ...m,
-                  uses: m.uses ? (typeof m.uses === 'string' ? [m.uses] : m.uses) : undefined,
-                  isTrending: m.isTrending,
-                  reviewCount: generateDeterministicReviewCount(m.id, !!m.rating),
-                  inStock: generateDeterministicStockStatus(m.id),
-                  price: generateDeterministicPrice(m.id),
-                })) || []
-              }
+              medicines={displayMedicines}
               size="standard"
-              onCardClick={(id) => {
-                tracking.trackInteraction('medicine_details_opened');
-                navigate(`/medicine/${id}`);
-              }}
-              onCompare={(id) => {
-                localStorageService.createComparison([Number(id)]);
-                tracking.trackInteraction('comparison_created');
-              }}
-              onAddFavorite={(id) => {
-                const med = items?.find((m) => m.id === id);
-                if (med) {
-                  localStorageService.toggleFavorite(med);
-                  tracking.trackInteraction('favorite_toggled');
-                }
-              }}
-              favorites={
-                localStorageService.getFavorites
-                  ? localStorageService.getFavorites().map((f) => f.id)
-                  : []
-              }
+              onCardClick={handleCardClick}
+              onCompare={handleCompare}
+              onAddFavorite={handleAddFavorite}
+              favorites={favoriteMedicineIds}
             />
 
             <div className={styles['paginationWrapper']}>

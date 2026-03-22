@@ -1,3 +1,4 @@
+import React from 'react';
 import { MedicineImage } from './MedicineImage';
 import { RatingStars } from './Ratings';
 import styles from './MedicineCard.module.css';
@@ -135,6 +136,8 @@ export function MedicineCard({
   );
 }
 
+const MemoMedicineCard = React.memo(MedicineCard);
+
 interface MedicineCardGridProps {
   medicines: MedicineCardData[];
   size?: 'compact' | 'standard';
@@ -159,7 +162,7 @@ export function MedicineCardGrid({
       }`}
     >
       {medicines.map((medicine) => (
-        <MedicineCard
+        <MemoMedicineCard
           key={medicine.id}
           medicine={medicine}
           size={size}
@@ -246,7 +249,7 @@ export function MedicineList({
   return (
     <div className={styles['list']}>
       {medicines.map((medicine) => (
-        <MedicineCard
+        <MemoMedicineCard
           key={medicine.id}
           medicine={medicine}
           size="expanded"

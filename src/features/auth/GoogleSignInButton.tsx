@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { memo, useCallback, useEffect, useState } from 'react';
 import { useAuth } from './useAuth';
+import { warmupGoogleOAuthScript } from './googleOAuthLoader';
 import './GoogleSignInButton.css';
 
 interface GoogleSignInButtonProps {
@@ -7,15 +8,20 @@ interface GoogleSignInButtonProps {
   disabled?: boolean;
 }
 
-export const GoogleSignInButton: React.FC<GoogleSignInButtonProps> = ({
+const GoogleSignInButtonComponent: React.FC<GoogleSignInButtonProps> = ({
   variant = 'primary',
   disabled = false,
 }) => {
-  const { loginWithGoogle, loading } = useAuth();
+  const { loginWithGoogle } = useAuth();
   const [error, setError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [isRedirecting, setIsRedirecting] = useState(false);
 
-  const showToast = (message: string) => {
+  useEffect(() => {
+    void warmupGoogleOAuthScript();
+  }, []);
+
+  const showToast = useCallback((message: string) => {
     const appWindow = window as Window & {
       __AUSHADHIAI__?: {
         showToast?: (text: string) => void;
@@ -23,9 +29,10 @@ export const GoogleSignInButton: React.FC<GoogleSignInButtonProps> = ({
     };
 
     appWindow.__AUSHADHIAI__?.showToast?.(message);
-  };
+  }, []);
 
-  const handleGoogleSignIn = async () => {
+  const handleGoogleSignIn = useCallback(async () => {
+    setIsSubmitting(true);
     try {
       setError(null);
       setIsRedirecting(false);
@@ -42,11 +49,13 @@ export const GoogleSignInButton: React.FC<GoogleSignInButtonProps> = ({
       }
 
       showToast(message);
+    } finally {
+      setIsSubmitting(false);
     }
-  };
+  }, [loginWithGoogle, showToast]);
 
-  const busy = disabled || loading || isRedirecting;
-  const buttonLabel = loading
+  const busy = disabled || isSubmitting || isRedirecting;
+  const buttonLabel = isSubmitting
     ? 'Signing in...'
     : isRedirecting
       ? 'Continuing in browser...'
@@ -94,3 +103,5 @@ export const GoogleSignInButton: React.FC<GoogleSignInButtonProps> = ({
     </div>
   );
 };
+
+export const GoogleSignInButton = memo(GoogleSignInButtonComponent);

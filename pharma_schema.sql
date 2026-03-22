@@ -24,7 +24,7 @@
 --              DrugBank Vocabulary | https://go.drugbank.com/releases/latest
 -- =============================================================================
 
-CREATE TABLE medicine_master (
+CREATE TABLE IF NOT EXISTS medicine_master (
     drug_id         INTEGER PRIMARY KEY AUTOINCREMENT,
     rxcui           TEXT UNIQUE NOT NULL,           -- RxNorm Concept Unique Identifier
     ndc_code        TEXT UNIQUE,                    -- National Drug Code (11-digit)
@@ -44,9 +44,9 @@ CREATE TABLE medicine_master (
     updated_at      TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
-CREATE INDEX idx_medicine_atc      ON medicine_master(atc_code);
-CREATE INDEX idx_medicine_class    ON medicine_master(drug_class);
-CREATE INDEX idx_medicine_inn      ON medicine_master(inn_name);
+CREATE INDEX IF NOT EXISTS idx_medicine_atc      ON medicine_master(atc_code);
+CREATE INDEX IF NOT EXISTS idx_medicine_class    ON medicine_master(drug_class);
+CREATE INDEX IF NOT EXISTS idx_medicine_inn      ON medicine_master(inn_name);
 
 
 -- =============================================================================
@@ -54,7 +54,7 @@ CREATE INDEX idx_medicine_inn      ON medicine_master(inn_name);
 -- Detailed pharmacological and regulatory information per drug.
 -- =============================================================================
 
-CREATE TABLE drug_info (
+CREATE TABLE IF NOT EXISTS drug_info (
     info_id             INTEGER PRIMARY KEY AUTOINCREMENT,
     drug_id             INTEGER NOT NULL REFERENCES medicine_master(drug_id) ON DELETE CASCADE,
     mechanism_of_action TEXT,                       -- MOA description
@@ -72,14 +72,14 @@ CREATE TABLE drug_info (
     created_at          TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
-CREATE INDEX idx_drug_info_drug ON drug_info(drug_id);
+CREATE INDEX IF NOT EXISTS idx_drug_info_drug ON drug_info(drug_id);
 
 
 -- =============================================================================
 -- MODULE 3: BRAND/GENERIC MAPPING DB
 -- =============================================================================
 
-CREATE TABLE brand_generic_map (
+CREATE TABLE IF NOT EXISTS brand_generic_map (
     mapping_id          INTEGER PRIMARY KEY AUTOINCREMENT,
     drug_id             INTEGER NOT NULL REFERENCES medicine_master(drug_id) ON DELETE CASCADE,
     brand_name          TEXT NOT NULL,
@@ -96,16 +96,16 @@ CREATE TABLE brand_generic_map (
     created_at          TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
-CREATE INDEX idx_brand_drug    ON brand_generic_map(drug_id);
-CREATE INDEX idx_brand_name    ON brand_generic_map(brand_name COLLATE NOCASE);
-CREATE INDEX idx_te_code       ON brand_generic_map(te_code);
+CREATE INDEX IF NOT EXISTS idx_brand_drug    ON brand_generic_map(drug_id);
+CREATE INDEX IF NOT EXISTS idx_brand_name    ON brand_generic_map(brand_name COLLATE NOCASE);
+CREATE INDEX IF NOT EXISTS idx_te_code       ON brand_generic_map(te_code);
 
 
 -- =============================================================================
 -- MODULE 4: DOSAGE DB
 -- =============================================================================
 
-CREATE TABLE dosage (
+CREATE TABLE IF NOT EXISTS dosage (
     dosage_id           INTEGER PRIMARY KEY AUTOINCREMENT,
     drug_id             INTEGER NOT NULL REFERENCES medicine_master(drug_id) ON DELETE CASCADE,
     indication          TEXT NOT NULL,
@@ -126,16 +126,16 @@ CREATE TABLE dosage (
     created_at          TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
-CREATE INDEX idx_dosage_drug       ON dosage(drug_id);
-CREATE INDEX idx_dosage_population ON dosage(population);
-CREATE INDEX idx_dosage_indication ON dosage(indication);
+CREATE INDEX IF NOT EXISTS idx_dosage_drug       ON dosage(drug_id);
+CREATE INDEX IF NOT EXISTS idx_dosage_population ON dosage(population);
+CREATE INDEX IF NOT EXISTS idx_dosage_indication ON dosage(indication);
 
 
 -- =============================================================================
 -- MODULE 5: INTERACTIONS DB
 -- =============================================================================
 
-CREATE TABLE interactions (
+CREATE TABLE IF NOT EXISTS interactions (
     interaction_id      INTEGER PRIMARY KEY AUTOINCREMENT,
     drug_id_a           INTEGER NOT NULL REFERENCES medicine_master(drug_id) ON DELETE CASCADE,
     drug_id_b           INTEGER REFERENCES medicine_master(drug_id) ON DELETE SET NULL,
@@ -152,17 +152,17 @@ CREATE TABLE interactions (
     created_at          TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
-CREATE INDEX idx_interaction_a    ON interactions(drug_id_a);
-CREATE INDEX idx_interaction_b    ON interactions(drug_id_b);
-CREATE INDEX idx_interaction_sev  ON interactions(severity);
-CREATE INDEX idx_interaction_type ON interactions(interaction_type);
+CREATE INDEX IF NOT EXISTS idx_interaction_a    ON interactions(drug_id_a);
+CREATE INDEX IF NOT EXISTS idx_interaction_b    ON interactions(drug_id_b);
+CREATE INDEX IF NOT EXISTS idx_interaction_sev  ON interactions(severity);
+CREATE INDEX IF NOT EXISTS idx_interaction_type ON interactions(interaction_type);
 
 
 -- =============================================================================
 -- MODULE 6: PHARMACOKINETICS DB
 -- =============================================================================
 
-CREATE TABLE pharmacokinetics (
+CREATE TABLE IF NOT EXISTS pharmacokinetics (
     pk_id               INTEGER PRIMARY KEY AUTOINCREMENT,
     drug_id             INTEGER NOT NULL REFERENCES medicine_master(drug_id) ON DELETE CASCADE,
     bioavailability_pct REAL CHECK(bioavailability_pct BETWEEN 0 AND 100),
@@ -186,15 +186,15 @@ CREATE TABLE pharmacokinetics (
     created_at          TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
-CREATE INDEX idx_pk_drug       ON pharmacokinetics(drug_id);
-CREATE INDEX idx_pk_cyp        ON pharmacokinetics(cyp_substrate);
+CREATE INDEX IF NOT EXISTS idx_pk_drug       ON pharmacokinetics(drug_id);
+CREATE INDEX IF NOT EXISTS idx_pk_cyp        ON pharmacokinetics(cyp_substrate);
 
 
 -- =============================================================================
 -- MODULE 7: SAFETY DB
 -- =============================================================================
 
-CREATE TABLE safety (
+CREATE TABLE IF NOT EXISTS safety (
     safety_id           INTEGER PRIMARY KEY AUTOINCREMENT,
     drug_id             INTEGER NOT NULL REFERENCES medicine_master(drug_id) ON DELETE CASCADE,
     faers_report_id     TEXT,
@@ -215,17 +215,17 @@ CREATE TABLE safety (
     created_at          TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
-CREATE INDEX idx_safety_drug    ON safety(drug_id);
-CREATE INDEX idx_safety_event   ON safety(adverse_event);
-CREATE INDEX idx_safety_signal  ON safety(is_signal);
-CREATE INDEX idx_safety_meddra  ON safety(meddra_pt_code);
+CREATE INDEX IF NOT EXISTS idx_safety_drug    ON safety(drug_id);
+CREATE INDEX IF NOT EXISTS idx_safety_event   ON safety(adverse_event);
+CREATE INDEX IF NOT EXISTS idx_safety_signal  ON safety(is_signal);
+CREATE INDEX IF NOT EXISTS idx_safety_meddra  ON safety(meddra_pt_code);
 
 
 -- =============================================================================
 -- MODULE 8: RECALL DB
 -- =============================================================================
 
-CREATE TABLE recalls (
+CREATE TABLE IF NOT EXISTS recalls (
     recall_id           INTEGER PRIMARY KEY AUTOINCREMENT,
     drug_id             INTEGER REFERENCES medicine_master(drug_id) ON DELETE SET NULL,
     fda_recall_number   TEXT UNIQUE,
@@ -246,17 +246,17 @@ CREATE TABLE recalls (
     created_at          TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
-CREATE INDEX idx_recall_drug    ON recalls(drug_id);
-CREATE INDEX idx_recall_class   ON recalls(recall_class);
-CREATE INDEX idx_recall_status  ON recalls(status);
-CREATE INDEX idx_recall_date    ON recalls(recall_initiation);
+CREATE INDEX IF NOT EXISTS idx_recall_drug    ON recalls(drug_id);
+CREATE INDEX IF NOT EXISTS idx_recall_class   ON recalls(recall_class);
+CREATE INDEX IF NOT EXISTS idx_recall_status  ON recalls(status);
+CREATE INDEX IF NOT EXISTS idx_recall_date    ON recalls(recall_initiation);
 
 
 -- =============================================================================
 -- MODULE 9: PRICING DB
 -- =============================================================================
 
-CREATE TABLE pricing (
+CREATE TABLE IF NOT EXISTS pricing (
     price_id            INTEGER PRIMARY KEY AUTOINCREMENT,
     drug_id             INTEGER NOT NULL REFERENCES medicine_master(drug_id) ON DELETE CASCADE,
     brand_name          TEXT,
@@ -279,16 +279,17 @@ CREATE TABLE pricing (
     created_at          TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
-CREATE INDEX idx_pricing_drug    ON pricing(drug_id);
-CREATE INDEX idx_pricing_country ON pricing(country_code);
-CREATE INDEX idx_pricing_date    ON pricing(effective_date);
+CREATE INDEX IF NOT EXISTS idx_pricing_drug    ON pricing(drug_id);
+CREATE INDEX IF NOT EXISTS idx_pricing_country ON pricing(country_code);
+CREATE INDEX IF NOT EXISTS idx_pricing_date    ON pricing(effective_date);
+CREATE INDEX IF NOT EXISTS idx_pricing_drug_date ON pricing(drug_id, effective_date DESC);
 
 
 -- =============================================================================
 -- MODULE 10: PHARMA STANDARDS DB
 -- =============================================================================
 
-CREATE TABLE pharma_standards (
+CREATE TABLE IF NOT EXISTS pharma_standards (
     standard_id         INTEGER PRIMARY KEY AUTOINCREMENT,
     drug_id             INTEGER REFERENCES medicine_master(drug_id) ON DELETE SET NULL,
     standard_type       TEXT NOT NULL CHECK(standard_type IN ('ATC','DDD','ICH','USP','EP','JP','IP','BP','WHO-EML')),
@@ -305,16 +306,16 @@ CREATE TABLE pharma_standards (
     created_at          TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
-CREATE INDEX idx_standards_drug  ON pharma_standards(drug_id);
-CREATE INDEX idx_standards_type  ON pharma_standards(standard_type);
-CREATE INDEX idx_standards_atc   ON pharma_standards(code);
+CREATE INDEX IF NOT EXISTS idx_standards_drug  ON pharma_standards(drug_id);
+CREATE INDEX IF NOT EXISTS idx_standards_type  ON pharma_standards(standard_type);
+CREATE INDEX IF NOT EXISTS idx_standards_atc   ON pharma_standards(code);
 
 
 -- =============================================================================
 -- MODULE 11: PACKAGING DB
 -- =============================================================================
 
-CREATE TABLE packaging (
+CREATE TABLE IF NOT EXISTS packaging (
     packaging_id        INTEGER PRIMARY KEY AUTOINCREMENT,
     drug_id             INTEGER NOT NULL REFERENCES medicine_master(drug_id) ON DELETE CASCADE,
     ndc_code            TEXT NOT NULL,
@@ -337,17 +338,17 @@ CREATE TABLE packaging (
     created_at          TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
-CREATE INDEX idx_packaging_drug   ON packaging(drug_id);
-CREATE INDEX idx_packaging_ndc    ON packaging(ndc_code);
-CREATE INDEX idx_packaging_gtin   ON packaging(barcode_gtin);
-CREATE INDEX idx_packaging_imprint ON packaging(imprint_code);
+CREATE INDEX IF NOT EXISTS idx_packaging_drug   ON packaging(drug_id);
+CREATE INDEX IF NOT EXISTS idx_packaging_ndc    ON packaging(ndc_code);
+CREATE INDEX IF NOT EXISTS idx_packaging_gtin   ON packaging(barcode_gtin);
+CREATE INDEX IF NOT EXISTS idx_packaging_imprint ON packaging(imprint_code);
 
 
 -- =============================================================================
 -- MODULE 12: PRODUCT SCANNER DB
 -- =============================================================================
 
-CREATE TABLE product_scanner (
+CREATE TABLE IF NOT EXISTS product_scanner (
     scan_id             INTEGER PRIMARY KEY AUTOINCREMENT,
     packaging_id        INTEGER REFERENCES packaging(packaging_id) ON DELETE SET NULL,
     drug_id             INTEGER REFERENCES medicine_master(drug_id) ON DELETE SET NULL,
@@ -367,17 +368,18 @@ CREATE TABLE product_scanner (
     created_at          TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
-CREATE INDEX idx_scanner_drug     ON product_scanner(drug_id);
-CREATE INDEX idx_scanner_gtin     ON product_scanner(gtin_scanned);
-CREATE INDEX idx_scanner_status   ON product_scanner(verification_status);
-CREATE INDEX idx_scanner_ts       ON product_scanner(scan_timestamp);
+CREATE INDEX IF NOT EXISTS idx_scanner_drug     ON product_scanner(drug_id);
+CREATE INDEX IF NOT EXISTS idx_scanner_gtin     ON product_scanner(gtin_scanned);
+CREATE INDEX IF NOT EXISTS idx_scanner_status   ON product_scanner(verification_status);
+CREATE INDEX IF NOT EXISTS idx_scanner_ts       ON product_scanner(scan_timestamp);
+CREATE INDEX IF NOT EXISTS idx_scanner_drug_ts  ON product_scanner(drug_id, scan_timestamp DESC);
 
 
 -- =============================================================================
 -- MODULE 13: PRESCRIPTION DB
 -- =============================================================================
 
-CREATE TABLE patients (
+CREATE TABLE IF NOT EXISTS patients (
     patient_id          INTEGER PRIMARY KEY AUTOINCREMENT,
     external_mrn        TEXT UNIQUE,
     age_years           INTEGER,
@@ -393,7 +395,7 @@ CREATE TABLE patients (
     created_at          TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
-CREATE TABLE prescriptions (
+CREATE TABLE IF NOT EXISTS prescriptions (
     rx_id               INTEGER PRIMARY KEY AUTOINCREMENT,
     patient_id          INTEGER NOT NULL REFERENCES patients(patient_id) ON DELETE CASCADE,
     drug_id             INTEGER NOT NULL REFERENCES medicine_master(drug_id) ON DELETE RESTRICT,
@@ -418,18 +420,19 @@ CREATE TABLE prescriptions (
     created_at          TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
-CREATE INDEX idx_rx_patient  ON prescriptions(patient_id);
-CREATE INDEX idx_rx_drug     ON prescriptions(drug_id);
-CREATE INDEX idx_rx_date     ON prescriptions(rx_date);
-CREATE INDEX idx_rx_npi      ON prescriptions(prescriber_npi);
-CREATE INDEX idx_rx_icd10    ON prescriptions(diagnosis_icd10);
+CREATE INDEX IF NOT EXISTS idx_rx_patient  ON prescriptions(patient_id);
+CREATE INDEX IF NOT EXISTS idx_rx_drug     ON prescriptions(drug_id);
+CREATE INDEX IF NOT EXISTS idx_rx_date     ON prescriptions(rx_date);
+CREATE INDEX IF NOT EXISTS idx_rx_npi      ON prescriptions(prescriber_npi);
+CREATE INDEX IF NOT EXISTS idx_rx_icd10    ON prescriptions(diagnosis_icd10);
+CREATE INDEX IF NOT EXISTS idx_rx_patient_date ON prescriptions(patient_id, rx_date DESC);
 
 
 -- =============================================================================
 -- MODULE 14: HISTORY DB
 -- =============================================================================
 
-CREATE TABLE medication_history (
+CREATE TABLE IF NOT EXISTS medication_history (
     history_id          INTEGER PRIMARY KEY AUTOINCREMENT,
     patient_id          INTEGER NOT NULL REFERENCES patients(patient_id) ON DELETE CASCADE,
     rx_id               INTEGER REFERENCES prescriptions(rx_id) ON DELETE SET NULL,
@@ -445,17 +448,18 @@ CREATE TABLE medication_history (
     created_at          TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
-CREATE INDEX idx_history_patient ON medication_history(patient_id);
-CREATE INDEX idx_history_drug    ON medication_history(drug_id);
-CREATE INDEX idx_history_event   ON medication_history(event_type);
-CREATE INDEX idx_history_date    ON medication_history(event_date);
+CREATE INDEX IF NOT EXISTS idx_history_patient ON medication_history(patient_id);
+CREATE INDEX IF NOT EXISTS idx_history_drug    ON medication_history(drug_id);
+CREATE INDEX IF NOT EXISTS idx_history_event   ON medication_history(event_type);
+CREATE INDEX IF NOT EXISTS idx_history_date    ON medication_history(event_date);
+CREATE INDEX IF NOT EXISTS idx_history_patient_date ON medication_history(patient_id, event_date DESC);
 
 
 -- =============================================================================
 -- MODULE 15: RISK ENGINE DB
 -- =============================================================================
 
-CREATE TABLE risk_scores (
+CREATE TABLE IF NOT EXISTS risk_scores (
     risk_id             INTEGER PRIMARY KEY AUTOINCREMENT,
     patient_id          INTEGER NOT NULL REFERENCES patients(patient_id) ON DELETE CASCADE,
     drug_id             INTEGER REFERENCES medicine_master(drug_id) ON DELETE CASCADE,
@@ -475,17 +479,17 @@ CREATE TABLE risk_scores (
     created_at          TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
-CREATE INDEX idx_risk_patient  ON risk_scores(patient_id);
-CREATE INDEX idx_risk_drug     ON risk_scores(drug_id);
-CREATE INDEX idx_risk_level    ON risk_scores(risk_level);
-CREATE INDEX idx_risk_type     ON risk_scores(risk_type);
+CREATE INDEX IF NOT EXISTS idx_risk_patient  ON risk_scores(patient_id);
+CREATE INDEX IF NOT EXISTS idx_risk_drug     ON risk_scores(drug_id);
+CREATE INDEX IF NOT EXISTS idx_risk_level    ON risk_scores(risk_level);
+CREATE INDEX IF NOT EXISTS idx_risk_type     ON risk_scores(risk_type);
 
 
 -- =============================================================================
 -- MODULE 16: MONITORING DB
 -- =============================================================================
 
-CREATE TABLE monitoring (
+CREATE TABLE IF NOT EXISTS monitoring (
     monitor_id          INTEGER PRIMARY KEY AUTOINCREMENT,
     patient_id          INTEGER NOT NULL REFERENCES patients(patient_id) ON DELETE CASCADE,
     drug_id             INTEGER NOT NULL REFERENCES medicine_master(drug_id) ON DELETE CASCADE,
@@ -508,21 +512,22 @@ CREATE TABLE monitoring (
     created_at          TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
-CREATE INDEX idx_monitor_patient   ON monitoring(patient_id);
-CREATE INDEX idx_monitor_drug      ON monitoring(drug_id);
-CREATE INDEX idx_monitor_status    ON monitoring(status);
-CREATE INDEX idx_monitor_loinc     ON monitoring(loinc_code);
-CREATE INDEX idx_monitor_date      ON monitoring(sample_date);
+CREATE INDEX IF NOT EXISTS idx_monitor_patient   ON monitoring(patient_id);
+CREATE INDEX IF NOT EXISTS idx_monitor_drug      ON monitoring(drug_id);
+CREATE INDEX IF NOT EXISTS idx_monitor_status    ON monitoring(status);
+CREATE INDEX IF NOT EXISTS idx_monitor_loinc     ON monitoring(loinc_code);
+CREATE INDEX IF NOT EXISTS idx_monitor_date      ON monitoring(sample_date);
 
 
 -- =============================================================================
 -- MODULE 17: DISEASE MAPPING DB
 -- =============================================================================
 
-CREATE TABLE disease_mapping (
+CREATE TABLE IF NOT EXISTS disease_mapping (
     mapping_id          INTEGER PRIMARY KEY AUTOINCREMENT,
     drug_id             INTEGER NOT NULL REFERENCES medicine_master(drug_id) ON DELETE CASCADE,
-        ndc_code            TEXT NOT NULL,
+    icd10_code          TEXT,
+    ndc_code            TEXT NOT NULL,
     snomed_code         TEXT,
     mesh_descriptor     TEXT,
     indication_type     TEXT NOT NULL CHECK(indication_type IN ('approved','off-label','investigational','contraindicated')),
@@ -535,17 +540,17 @@ CREATE TABLE disease_mapping (
     created_at          TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
-CREATE INDEX idx_disease_drug    ON disease_mapping(drug_id);
-CREATE INDEX idx_disease_icd10   ON disease_mapping(icd10_code);
-CREATE INDEX idx_disease_snomed  ON disease_mapping(snomed_code);
-CREATE INDEX idx_disease_type    ON disease_mapping(indication_type);
+CREATE INDEX IF NOT EXISTS idx_disease_drug    ON disease_mapping(drug_id);
+CREATE INDEX IF NOT EXISTS idx_disease_icd10   ON disease_mapping(icd10_code);
+CREATE INDEX IF NOT EXISTS idx_disease_snomed  ON disease_mapping(snomed_code);
+CREATE INDEX IF NOT EXISTS idx_disease_type    ON disease_mapping(indication_type);
 
 
 -- =============================================================================
 -- MODULE 18: FOOD INTERACTION DB
 -- =============================================================================
 
-CREATE TABLE food_interactions (
+CREATE TABLE IF NOT EXISTS food_interactions (
     food_int_id         INTEGER PRIMARY KEY AUTOINCREMENT,
     drug_id             INTEGER NOT NULL REFERENCES medicine_master(drug_id) ON DELETE CASCADE,
     food_item           TEXT NOT NULL,
@@ -561,16 +566,16 @@ CREATE TABLE food_interactions (
     created_at          TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
-CREATE INDEX idx_food_int_drug     ON food_interactions(drug_id);
-CREATE INDEX idx_food_int_item     ON food_interactions(food_item);
-CREATE INDEX idx_food_int_severity ON food_interactions(severity);
+CREATE INDEX IF NOT EXISTS idx_food_int_drug     ON food_interactions(drug_id);
+CREATE INDEX IF NOT EXISTS idx_food_int_item     ON food_interactions(food_item);
+CREATE INDEX IF NOT EXISTS idx_food_int_severity ON food_interactions(severity);
 
 
 -- =============================================================================
 -- MODULE 19: HABIT RISK DB
 -- =============================================================================
 
-CREATE TABLE habit_risks (
+CREATE TABLE IF NOT EXISTS habit_risks (
     habit_id            INTEGER PRIMARY KEY AUTOINCREMENT,
     patient_id          INTEGER NOT NULL REFERENCES patients(patient_id) ON DELETE CASCADE,
     drug_id             INTEGER REFERENCES medicine_master(drug_id) ON DELETE SET NULL,
@@ -587,16 +592,16 @@ CREATE TABLE habit_risks (
     created_at          TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
-CREATE INDEX idx_habit_patient ON habit_risks(patient_id);
-CREATE INDEX idx_habit_drug    ON habit_risks(drug_id);
-CREATE INDEX idx_habit_type    ON habit_risks(habit_type);
+CREATE INDEX IF NOT EXISTS idx_habit_patient ON habit_risks(patient_id);
+CREATE INDEX IF NOT EXISTS idx_habit_drug    ON habit_risks(drug_id);
+CREATE INDEX IF NOT EXISTS idx_habit_type    ON habit_risks(habit_type);
 
 
 -- =============================================================================
 -- CROSS-REFERENCE & UTILITY TABLES
 -- =============================================================================
 
-CREATE TABLE pharmacogenomics (
+CREATE TABLE IF NOT EXISTS pharmacogenomics (
     pgx_id              INTEGER PRIMARY KEY AUTOINCREMENT,
     patient_id          INTEGER NOT NULL REFERENCES patients(patient_id) ON DELETE CASCADE,
     drug_id             INTEGER NOT NULL REFERENCES medicine_master(drug_id) ON DELETE CASCADE,
@@ -609,12 +614,12 @@ CREATE TABLE pharmacogenomics (
     created_at          TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
-CREATE INDEX idx_pgx_patient ON pharmacogenomics(patient_id);
-CREATE INDEX idx_pgx_drug    ON pharmacogenomics(drug_id);
-CREATE INDEX idx_pgx_gene    ON pharmacogenomics(gene_symbol);
+CREATE INDEX IF NOT EXISTS idx_pgx_patient ON pharmacogenomics(patient_id);
+CREATE INDEX IF NOT EXISTS idx_pgx_drug    ON pharmacogenomics(drug_id);
+CREATE INDEX IF NOT EXISTS idx_pgx_gene    ON pharmacogenomics(gene_symbol);
 
 
-CREATE TABLE audit_log (
+CREATE TABLE IF NOT EXISTS audit_log (
     log_id              INTEGER PRIMARY KEY AUTOINCREMENT,
     table_name          TEXT NOT NULL,
     record_id           INTEGER NOT NULL,
@@ -627,6 +632,6 @@ CREATE TABLE audit_log (
     session_id          TEXT
 );
 
-CREATE INDEX idx_audit_table  ON audit_log(table_name);
-CREATE INDEX idx_audit_time   ON audit_log(changed_at);
-CREATE INDEX idx_audit_action ON audit_log(action);
+CREATE INDEX IF NOT EXISTS idx_audit_table  ON audit_log(table_name);
+CREATE INDEX IF NOT EXISTS idx_audit_time   ON audit_log(changed_at);
+CREATE INDEX IF NOT EXISTS idx_audit_action ON audit_log(action);

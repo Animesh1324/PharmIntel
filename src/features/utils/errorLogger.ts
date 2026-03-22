@@ -41,9 +41,12 @@ class ErrorLogger {
     }
 
     // Log to console in development
-    if (process.env['NODE_ENV'] === 'development') {
-      const logMethod = level === 'error' ? logger.error : logger.warn;
-      logMethod(`[${context || 'App'}] ${message}`, metadata);
+    if (import.meta.env.DEV) {
+      if (level === 'error') {
+        logger.error(`[${context || 'App'}] ${message}`, metadata);
+      } else {
+        logger.warn(`[${context || 'App'}] ${message}`, metadata);
+      }
     }
   }
 

@@ -51,8 +51,26 @@ export function findDrugByName(name) {
 }
 
 export function findDrugByBarcode(barcode) {
+  const normalized = String(barcode || '').replace(/[^0-9A-Z-]/gi, '').trim();
+  if (!normalized) {
+    return null;
+  }
+
   return (
-    drugMasterDatabase.find((drug) => (drug.barcodePatterns || []).includes(String(barcode))) || null
+    drugMasterDatabase.find((drug) =>
+      (drug.barcodePatterns || []).some((pattern) => {
+        const normalizedPattern = String(pattern || '').replace(/[^0-9A-Z-]/gi, '').trim();
+        if (!normalizedPattern) {
+          return false;
+        }
+
+        return (
+          normalized === normalizedPattern ||
+          normalized.startsWith(normalizedPattern) ||
+          normalizedPattern.startsWith(normalized)
+        );
+      })
+    ) || null
   );
 }
 

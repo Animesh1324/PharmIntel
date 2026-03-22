@@ -23,7 +23,7 @@
   padding: 0 var(--ui-space-4) 0 60px;
   border: 1px solid var(--ui-surface-border);
   border-radius: var(--ui-radius-pill);
-  background: var(--ui-surface-frosted);
+  background: var(--ui-surface-panel);
   box-shadow: var(--ui-shadow-surface);
   -webkit-backdrop-filter: blur(var(--ui-blur-surface));
   backdrop-filter: blur(var(--ui-blur-surface));
@@ -101,7 +101,7 @@
   padding: 0 var(--ui-space-4);
   border: 1px solid var(--ui-surface-border);
   border-radius: var(--ui-radius-pill);
-  background: rgb(255 255 255 / 72%);
+  background: var(--ui-surface-panel);
   color: var(--ui-color-text-secondary);
   font-size: var(--ui-text-body-sm);
   font-weight: var(--ui-font-weight-semibold);
@@ -120,7 +120,7 @@
 }
 
 .clear:active {
-  background: rgb(255 255 255 / 86%);
+  background: var(--ui-surface-panel-strong);
   transform: translateY(0.5px);
 }
 
@@ -182,7 +182,7 @@
   padding: var(--ui-space-4);
   border: 1px solid transparent;
   border-radius: var(--ui-radius-md);
-  background: rgb(255 255 255 / 62%);
+  background: var(--ui-surface-panel);
   color: var(--ui-color-text-primary);
   cursor: pointer;
   transition:
@@ -194,12 +194,12 @@
 .suggestion:hover {
   transform: translateY(-1px);
   border-color: var(--ui-surface-border-strong);
-  background: rgb(255 255 255 / 80%);
+  background: var(--ui-surface-panel-strong);
 }
 
 .suggestion:active {
   transform: translateY(0);
-  background: rgb(255 255 255 / 86%);
+  background: var(--ui-surface-panel-strong);
 }
 
 .suggestion:focus-visible {
@@ -211,7 +211,7 @@
 .suggestionActive {
   border-color: var(--ui-surface-border-strong);
   box-shadow: var(--ui-shadow-sm), var(--ui-focus-ring);
-  background: rgb(255 255 255 / 86%);
+  background: var(--ui-surface-panel-strong);
   transform: translateY(-1px);
 }
 
@@ -248,8 +248,8 @@
 
 @media (width <=640px) {
   .shell {
-    min-height: 60px;
-    padding: 0 var(--ui-space-3) 0 52px;
+    min-height: 58px;
+    padding: 0 var(--ui-space-3) 0 50px;
     gap: var(--ui-space-2);
   }
 
@@ -268,7 +268,7 @@
   }
 
   .clear {
-    min-height: 44px;
+    min-height: 40px;
     padding: 0 var(--ui-space-3);
   }
 
@@ -279,16 +279,36 @@
   .suggestions {
     top: calc(100% + var(--ui-space-2));
   }
+
+  .suggestion {
+    min-height: 46px;
+    padding: var(--ui-space-3);
+  }
 }
 
 @media (width <=480px) {
   .shell {
-    min-height: 56px;
-    padding: 0 var(--ui-space-3) 0 48px;
+    min-height: 54px;
+    padding: 0 var(--ui-space-2) 0 46px;
   }
 
   .input {
     font-size: var(--ui-text-body-sm);
+  }
+
+  .clear {
+    min-height: 38px;
+    padding: 0 var(--ui-space-2);
+  }
+
+  .suggestion {
+    min-height: 44px;
+    padding: var(--ui-space-2) var(--ui-space-3);
+  }
+
+  .suggestionIcon {
+    width: 32px;
+    height: 32px;
   }
 }
 

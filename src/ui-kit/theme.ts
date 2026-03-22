@@ -1,4 +1,11 @@
+/**
+ * ========================================
+ * APPLE NIGHT MODE INSPIRED COLOR SYSTEM
+ * Separate dark and light palettes for premium clarity
+ * ========================================
+ */
 export const colorSystem = {
+  // ✅ LIGHT MODE - Keep existing light palette
   light: {
     background: '#f4f8fc',
     textPrimary: '#112033',
@@ -23,14 +30,45 @@ export const colorSystem = {
       500: '#24b99f',
     },
   },
+
+  // ✅ DARK MODE - NEW PREMIUM APPLE-STYLE PALETTE (SEPARATE & INDEPENDENT)
   dark: {
-    background: '#09131d',
-    textPrimary: '#eef7ff',
-    textSecondary: '#bfd0e2',
-    textTertiary: '#8ea5bb',
+    // Core backgrounds
+    background: '#0B0D10', // Deep pure-black grey (hero base)
+    surface: '#111418', // Primary surface layer
+    surfaceHover: '#181C20', // Surface hover state
+    card: '#14171B', // Card base
+    cardBorder: 'rgba(255,255,255,0.07)', // Subtle glass border
+
+    // Text colors - high contrast for readability
+    textPrimary: '#F2F5F7', // Primary text - bright white-ish
+    textSecondary: '#AAB0B7', // Secondary text - muted grey
+    textTertiary: '#7C828A', // Tertiary text - darker grey
+
+    // Accent colors
+    accent: '#4A90FF', // Apple-style bright blue
+    accentHover: '#357BFF', // Slightly darker blue on hover
+    accentDark: '#3366E6', // Dark blue for contrast
+
+    // Semantic colors
+    success: '#3DD68C', // Bright mint green
+    successDark: '#2AB870', // Darker mint for hover
+    warning: '#FFBF5A', // Warm golden orange
+    warningDark: '#E6A540', // Darker warning
+    error: '#FF6B6B', // Bright coral red
+    errorDark: '#E63946', // Darker red for hover
+
+    // Glass and transparency layers
+    glassLight: 'rgba(255,255,255,0.06)', // Light glass overlay
+    glassMedium: 'rgba(255,255,255,0.10)', // Medium glass
+    glassHeavy: 'rgba(255,255,255,0.15)', // Heavy glass
+
+    // Deprecated but keeping for compatibility
     panel: 'rgb(18 31 45 / 76%)',
     floating: 'linear-gradient(180deg, rgb(19 34 49 / 88%), rgb(13 24 36 / 80%))',
   },
+
+  // ✅ SEMANTIC COLORS (shared across modes via CSS variables)
   semantic: {
     success: '#1d9b72',
     warning: '#f0a640',
@@ -90,6 +128,7 @@ export const spacingScale = {
 } as const;
 
 export const shadowSystem = {
+  // ✅ LIGHT MODE SHADOWS (existing)
   xs: '0 2px 8px rgb(11 31 59 / 6%)',
   sm: '0 10px 26px rgb(20 54 98 / 9%)',
   md: '0 18px 40px rgb(18 52 95 / 12%)',
@@ -98,6 +137,15 @@ export const shadowSystem = {
   neoSm: '10px 10px 20px rgb(210 223 236 / 48%), -10px -10px 20px rgb(255 255 255 / 92%)',
   neoMd: '16px 16px 34px rgb(203 216 230 / 52%), -16px -16px 34px rgb(255 255 255 / 94%)',
   inset: 'inset 0 1px 0 rgb(255 255 255 / 76%), inset 0 -1px 0 rgb(152 180 208 / 12%)',
+
+  // ✅ NEW DARK MODE SHADOWS - Apple Night Mode inspired (premium depth)
+  darkXs: '0 1px 3px rgba(0,0,0,0.45)',
+  darkSm: '0 4px 12px rgba(0,0,0,0.55)',
+  darkMd: '0 8px 20px rgba(0,0,0,0.6)',
+  darkLg: '0 15px 25px rgba(0,0,0,0.7)',
+  darkXl: '0 20px 40px rgba(0,0,0,0.75)',
+  darkGlass: '0 8px 32px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.05)',
+  darkHero: 'inset 0 1px 0 rgba(255,255,255,0.15), 0 20px 60px rgba(0,0,0,0.85)',
 } as const;
 
 export const radiusTokens = {
@@ -123,6 +171,12 @@ export const motionCurveTokens = {
   swift: 'cubic-bezier(0.32, 0.72, 0, 1)',
 } as const;
 
+/**
+ * ========================================
+ * SURFACE & ELEVATION SYSTEM
+ * Light and dark surface definitions with proper glass effects
+ * ========================================
+ */
 export const surfaces = {
   light: {
     background: '#f4f8fc',
@@ -133,12 +187,16 @@ export const surfaces = {
     border: 'rgb(126 162 198 / 18%)',
   },
   dark: {
-    background: '#09131d',
-    panel: 'rgb(18 31 45 / 76%)',
-    panelStrong: 'rgb(19 34 49 / 90%)',
-    floating: 'linear-gradient(180deg, rgb(19 34 49 / 88%), rgb(13 24 36 / 80%))',
-    frosted: 'linear-gradient(180deg, rgb(17 31 46 / 82%), rgb(11 23 35 / 72%))',
-    border: 'rgb(148 186 225 / 14%)',
+    // ✅ NEW DARK MODE SURFACES - Apple Night Mode inspired
+    background: '#0B0D10', // Deep pure black base
+    panel: 'rgba(17,20,24,0.6)', // Dark glass surface
+    panelStrong: 'rgba(20,23,28,0.75)', // Stronger dark surface
+    floating: 'linear-gradient(180deg, rgba(17,20,24,0.8), rgba(11,13,16,0.7))', // Floating dark glass
+    frosted: 'linear-gradient(180deg, rgba(17,20,24,0.85), rgba(14,17,22,0.75))', // Frosted glass
+    border: 'rgba(255,255,255,0.07)', // Subtle white border
+    glassLight: 'rgba(255,255,255,0.05)',
+    glassMedium: 'rgba(255,255,255,0.08)',
+    glassHeavy: 'rgba(255,255,255,0.12)',
   },
   depth: {
     background: 0,
@@ -148,6 +206,7 @@ export const surfaces = {
 } as const;
 
 export const gradientTokens = {
+  // ✅ LIGHT MODE GRADIENTS (existing)
   blueToMint: 'linear-gradient(135deg, #6cc8ff 0%, #40a7ff 46%, #5ad2bc 100%)',
   softGlow:
     'radial-gradient(circle at top, rgb(255 255 255 / 86%), transparent 36%), linear-gradient(180deg, rgb(247 251 255 / 96%), rgb(236 245 252 / 92%))',
@@ -155,6 +214,17 @@ export const gradientTokens = {
   panel: 'linear-gradient(180deg, rgb(255 255 255 / 88%), rgb(242 248 253 / 78%))',
   success: 'linear-gradient(135deg, #5fdab8 0%, #2bb7a5 100%)',
   danger: 'linear-gradient(135deg, #f59ba2 0%, #df5b67 100%)',
+
+  // ✅ NEW DARK MODE GRADIENTS - Apple Night Mode inspired
+  darkHeroGradient: 'linear-gradient(145deg, #0B0D10, #111418, #0A0C0F)', // Deep hero base
+  darkCardGlassGradient: 'rgba(255,255,255,0.05)', // Glass card overlay
+  darkButtonGradient: 'linear-gradient(90deg, #4A90FF, #357BFF)', // Bright button blue
+  darkButtonHoverGradient: 'linear-gradient(90deg, #357BFF, #254ABF)', // Darker on hover
+  darkSuccessGradient: 'linear-gradient(135deg, #3DD68C, #2AB870)', // Bright green gradient
+  darkWarningGradient: 'linear-gradient(135deg, #FFBF5A, #E6A540)', // Gold gradient
+  darkErrorGradient: 'linear-gradient(135deg, #FF6B6B, #E63946)', // Red gradient
+  darkAccentGradient: 'linear-gradient(135deg, #4A90FF, #00D9FF)', // Blue to cyan
+  darkCardSurface: 'linear-gradient(135deg, rgba(17,20,24,0.8), rgba(14,17,22,0.6))', // Card surface
 } as const;
 
 export const animationPresets = {

@@ -3,10 +3,18 @@ import { normalizeText } from '../../utils/formatUtils.js';
 import { searchDrugs } from '../drugEngine/DrugInfoEngine.js';
 
 function scoreMatch(prescriptionMedicine, drug) {
-  const baseName = normalizeText(prescriptionMedicine.name);
+  const baseName = normalizeText(prescriptionMedicine?.name || '');
+  if (!baseName) {
+    return 0;
+  }
+
   const candidates = [drug.genericName, ...(drug.brandNames || []), ...(drug.aliases || [])]
     .map((item) => normalizeText(item))
     .filter(Boolean);
+
+  if (candidates.length === 0) {
+    return 0;
+  }
 
   if (candidates.includes(baseName)) {
     return 0.98;
@@ -23,8 +31,14 @@ export function mapPrescriptionMedicines(parsedMedicines = []) {
   const mappedMedicines = [];
   const unmatchedMedicines = [];
 
-  parsedMedicines.forEach((medicine) => {
-    const candidates = searchDrugs(medicine.name);
+  (Array.isArray(parsedMedicines) ? parsedMedicines : []).forEach((medicine) => {
+    const medicineName = String(medicine?.name || '').trim();
+    if (!medicineName) {
+      unmatchedMedicines.push(medicine);
+      return;
+    }
+
+    const candidates = searchDrugs(medicineName);
     const topMatch = candidates[0];
 
     if (!topMatch) {
@@ -32,7 +46,7 @@ export function mapPrescriptionMedicines(parsedMedicines = []) {
       return;
     }
 
-    const confidence = scoreMatch(medicine, topMatch);
+    const confidence = Math.max(0.01, scoreMatch(medicine, topMatch));
     mappedMedicines.push(
       createMedicineModel(topMatch, {
         drugId: topMatch.id,

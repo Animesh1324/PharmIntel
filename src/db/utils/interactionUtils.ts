@@ -16,6 +16,10 @@ export interface InteractionCache {
 const interactionStore: Map<string, DrugInteraction> = new Map();
 const interactionCache: Map<string, InteractionCache> = new Map();
 
+function getCacheKey(medicineIDs: string[]): string {
+  return [...medicineIDs].sort().join('|');
+}
+
 // ============================================
 // 1. INTERACTION STORAGE & RETRIEVAL
 // ============================================
@@ -230,7 +234,7 @@ export function cacheInteractionCheck(
   medicineIDs: string[],
   result: InteractionCache
 ): void {
-  const key = medicineIDs.sort().join('|');
+  const key = getCacheKey(medicineIDs);
   interactionCache.set(key, {
     ...result,
     cachedAt: new Date().toISOString(),
@@ -241,7 +245,7 @@ export function cacheInteractionCheck(
  * Get cached interaction check
  */
 export function getCachedInteractionCheck(medicineIDs: string[]): InteractionCache | undefined {
-  const key = medicineIDs.sort().join('|');
+  const key = getCacheKey(medicineIDs);
   const cached = interactionCache.get(key);
 
   // Invalidate cache if older than 24 hours
@@ -260,10 +264,11 @@ export function getCachedInteractionCheck(medicineIDs: string[]): InteractionCac
  * Invalidate interaction cache for a pair
  */
 export function invalidateInteractionCache(medicine1ID: string, medicine2ID: string): void {
-  const pattern = [medicine1ID, medicine2ID].sort().join('|');
-  
+  const targets = new Set([medicine1ID, medicine2ID]);
+
   for (const [key] of interactionCache) {
-    if (key.includes(pattern)) {
+    const meds = key.split('|');
+    if (meds.some((med) => targets.has(med))) {
       interactionCache.delete(key);
     }
   }

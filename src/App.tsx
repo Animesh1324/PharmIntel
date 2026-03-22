@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import AppLayout from './app/AppLayout';
@@ -9,8 +9,7 @@ import InstallPrompt from './features/pwa/InstallPrompt';
 import OfflineIndicator from './features/pwa/OfflineIndicator';
 import FeedbackModal from './features/feedback/FeedbackModal';
 import UpdateNotificationBanner from './features/update-notification/UpdateNotificationBanner';
-import { healthCheckService } from './features/services/healthCheckService';
-import { errorLogger } from '@/features/services';
+import { errorLogger } from './features/services/errorLogger';
 
 const TOAST_DURATION = 2600;
 
@@ -18,7 +17,7 @@ type PharmaIntelGlobal = {
   openFeedback: () => void;
   closeFeedback: () => void;
   showToast: (message: string) => void;
-  getHealthStatus: () => ReturnType<typeof healthCheckService.getLastHealthCheck>;
+  getHealthStatus: () => unknown;
 };
 
 /**
@@ -52,12 +51,23 @@ const App: React.FC = () => {
     }, TOAST_DURATION);
   }, []);
 
-  const dismissToast = () => {
+  const dismissToast = React.useCallback(() => {
     clearToastTimeout();
     setToastVisible(false);
-  };
+  }, []);
+
+  const routeElements = useMemo(
+    () =>
+      routes.map((route) => (
+        <Route key={route.path} path={route.path} element={route.element} />
+      )),
+    []
+  );
 
   useEffect(() => {
+    let unsubscribeHealthCheck: (() => void) | undefined;
+    let getHealthStatus = () => null as unknown;
+
     const handleLanguageChanged = (lng: string) => {
       const tForLang = i18n.getFixedT(lng);
       const languageName = tForLang(
@@ -68,18 +78,32 @@ const App: React.FC = () => {
 
     i18n.on('languageChanged', handleLanguageChanged);
 
-    // Initialize health check service
-    const unsubscribeHealthCheck = healthCheckService.onHealthCheckUpdate((result) => {
-      if (result.status !== 'healthy') {
-        errorLogger.logInfo(`Health check: ${result.status}`, {
-          metadata: {
-            status: result.status,
-            timestamp: result.timestamp,
-            details: result.details || {},
-          },
-        });
-      }
-    });
+    const initializeHealthCheck = async () => {
+      const { healthCheckService } = await import('./features/services/healthCheckService');
+      getHealthStatus = () => healthCheckService.getLastHealthCheck();
+
+      unsubscribeHealthCheck = healthCheckService.onHealthCheckUpdate((result) => {
+        if (result.status !== 'healthy') {
+          errorLogger.logInfo(`Health check: ${result.status}`, {
+            metadata: {
+              status: result.status,
+              timestamp: result.timestamp,
+              details: result.details || {},
+            },
+          });
+        }
+      });
+    };
+
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(() => {
+        void initializeHealthCheck();
+      });
+    } else {
+      globalThis.setTimeout(() => {
+        void initializeHealthCheck();
+      }, 0);
+    }
 
     // Capture unhandled promise rejections
     const handleUnhandledRejection = (event: PromiseRejectionEvent) => {
@@ -93,14 +117,14 @@ const App: React.FC = () => {
       openFeedback: () => setFeedbackModalOpen(true),
       closeFeedback: () => setFeedbackModalOpen(false),
       showToast,
-      getHealthStatus: () => healthCheckService.getLastHealthCheck(),
+      getHealthStatus: () => getHealthStatus(),
     };
     appWindow.__AUSHADHIAI__ = globalApi;
     appWindow.__PHARMAINTEL__ = globalApi;
 
     return () => {
       i18n.off('languageChanged', handleLanguageChanged);
-      unsubscribeHealthCheck();
+      unsubscribeHealthCheck?.();
       window.removeEventListener('unhandledrejection', handleUnhandledRejection);
       clearToastTimeout();
     };
@@ -115,9 +139,7 @@ const App: React.FC = () => {
             {/* All routes render within AppLayout for consistent header and layout */}
             <Route element={<AppLayout />}>
               {/* Map all routes from the centralized routes configuration */}
-              {routes.map((route) => (
-                <Route key={route.path} path={route.path} element={route.element} />
-              ))}
+              {routeElements}
             </Route>
           </Routes>
         </Router>

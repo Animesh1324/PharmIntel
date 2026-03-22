@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import styles from './MedicineImage.module.css';
 
 interface MedicineImageProps {
@@ -60,6 +60,8 @@ export function MedicineImage({
             data-src={imageUrl}
             alt={medicineName}
             className={`${styles['image']} ${isLoaded ? styles['loaded'] : ''}`}
+            loading="lazy"
+            decoding="async"
             onLoad={handleLoad}
             onError={handleError}
           />
@@ -71,6 +73,8 @@ export function MedicineImage({
     </div>
   );
 }
+
+const MemoMedicineImage = React.memo(MedicineImage);
 
 interface MedicineImageGridProps {
   medicines: Array<{
@@ -93,7 +97,7 @@ export function MedicineImageGrid({
     <div className={styles['grid']}>
       {displayMedicines.map((med) => (
         <div key={med.id} className={styles['gridItem']}>
-          <MedicineImage medicineName={med.name} imageUrl={med.imageUrl} size={size} />
+          <MemoMedicineImage medicineName={med.name} imageUrl={med.imageUrl} size={size} />
           <span className={styles['gridLabel']}>{med.name}</span>
         </div>
       ))}

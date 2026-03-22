@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { memo, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import PageWrapper from '../../shared/PageWrapper';
 import mockMedicinesData from '../../shared/data/mockMedicines.json';
@@ -283,4 +283,4 @@ const HomePage: React.FC = () => {
   );
 };
 
-export default HomePage;
+export default memo(HomePage);

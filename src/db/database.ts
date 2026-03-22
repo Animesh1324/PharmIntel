@@ -7,6 +7,25 @@ import Database from 'better-sqlite3';
 import { logger } from '../utils/logger';
 
 let db: Database.Database | null = null;
+const statementCache = new Map<string, Database.Statement>();
+const MAX_CACHED_STATEMENTS = 250;
+
+function getPreparedStatement(database: Database.Database, sql: string): Database.Statement {
+  const cached = statementCache.get(sql);
+  if (cached) {
+    return cached;
+  }
+
+  const stmt = database.prepare(sql);
+  if (statementCache.size >= MAX_CACHED_STATEMENTS) {
+    const firstKey = statementCache.keys().next().value;
+    if (firstKey) {
+      statementCache.delete(firstKey);
+    }
+  }
+  statementCache.set(sql, stmt);
+  return stmt;
+}
 
 /**
  * Get or create database connection
@@ -88,6 +107,7 @@ export function verifyCoreSchema(): {
 export function closeDatabase(): void {
   if (db) {
     try {
+      statementCache.clear();
       db.close();
       db = null;
       logger.info('✅ Database connection closed');
@@ -103,7 +123,7 @@ export function closeDatabase(): void {
 export function query<T = any>(sql: string, params: any[] = []): T[] {
   const database = getDatabase();
   try {
-    const stmt = database.prepare(sql);
+    const stmt = getPreparedStatement(database, sql);
     return stmt.all(...params) as T[];
   } catch (error) {
     logger.error('❌ Query error:', { error, sql, params });
@@ -117,7 +137,7 @@ export function query<T = any>(sql: string, params: any[] = []): T[] {
 export function queryOne<T = any>(sql: string, params: any[] = []): T | null {
   const database = getDatabase();
   try {
-    const stmt = database.prepare(sql);
+    const stmt = getPreparedStatement(database, sql);
     return (stmt.get(...params) as T) || null;
   } catch (error) {
     logger.error('❌ Query error:', { error, sql, params });
@@ -131,7 +151,7 @@ export function queryOne<T = any>(sql: string, params: any[] = []): T | null {
 export function execute(sql: string, params: any[] = []): Database.RunResult {
   const database = getDatabase();
   try {
-    const stmt = database.prepare(sql);
+    const stmt = getPreparedStatement(database, sql);
     return stmt.run(...params);
   } catch (error) {
     logger.error('❌ Execute error:', { error, sql, params });

@@ -50,8 +50,6 @@ export function Tabs({
               disabled={item.disabled}
               onClick={() => onValueChange(item.id)}
               role="tab"
-              {/* eslint-disable-next-line jsx-a11y/aria-proptypes */}
-              aria-selected={isActive}
               type="button"
             >
               {item.icon}

@@ -12,6 +12,7 @@
   border-radius: calc(var(--ui-radius-xl) + 4px);
   background: var(--ui-surface-floating);
   box-shadow: var(--ui-shadow-floating);
+  -webkit-backdrop-filter: blur(var(--ui-blur-floating));
   backdrop-filter: blur(var(--ui-blur-floating));
 }
 
@@ -52,7 +53,7 @@
 
 .active {
   color: var(--ui-color-text-primary);
-  background: rgb(255 255 255 / 72%);
+  background: var(--ui-surface-panel);
   border-color: var(--ui-surface-border);
   box-shadow: var(--ui-shadow-sm);
 }
@@ -98,4 +99,27 @@
   font-size: var(--ui-text-caption);
   font-weight: var(--ui-font-weight-bold);
   box-shadow: 0 10px 16px rgb(223 91 103 / 18%);
+}
+
+@media (width <=640px) {
+  .shell {
+    padding: var(--ui-space-2);
+    border-radius: var(--ui-radius-xl);
+  }
+
+  .list {
+    grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+    gap: var(--ui-space-1);
+  }
+
+  .item {
+    min-height: 64px;
+    gap: var(--ui-space-1);
+    padding: var(--ui-space-2) var(--ui-space-1);
+  }
+
+  .iconBubble {
+    width: 36px;
+    height: 36px;
+  }
 }

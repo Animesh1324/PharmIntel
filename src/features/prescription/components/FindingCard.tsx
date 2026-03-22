@@ -2,9 +2,7 @@
  * FindingCard Component
  * Displays a single risk finding with details and actions
  */
-/* eslint-disable @typescript-eslint/no-explicit-any */
 
-import React from 'react';
 // @ts-expect-error - JS module
 import { GlassCard } from '../../../ui/index.js';
 import styles from './FindingCard.module.css';
@@ -31,44 +29,44 @@ export default function FindingCard({
 }: FindingCardProps) {
   const severityConfig = getSeverityConfig(severity);
   const severityClass = {
-    critical: styles.severityCritical,
-    warning: styles.severityWarning,
-    info: styles.severityInfo,
-    clear: styles.severityClear,
-  }[severity] || styles.severityInfo;
+    critical: styles['severityCritical'],
+    warning: styles['severityWarning'],
+    info: styles['severityInfo'],
+    clear: styles['severityClear'],
+  }[severity] || styles['severityInfo'];
 
   return (
-    <GlassCard className={`${styles.card} ${severityClass}`}>
-      <div className={styles.header}>
-        <div className={styles.icon}>{severityConfig.icon}</div>
-        <div className={styles.headerText}>
-          <h4 className={styles.title}>{title}</h4>
-          <span className={styles.badge}>{severityConfig.label}</span>
+    <GlassCard className={`${styles['card']} ${severityClass}`}>
+      <div className={styles['header']}>
+        <div className={styles['icon']}>{severityConfig.icon}</div>
+        <div className={styles['headerText']}>
+          <h4 className={styles['title']}>{title}</h4>
+          <span className={styles['badge']}>{severityConfig.label}</span>
         </div>
       </div>
 
-      <p className={styles.detail}>{detail}</p>
+      <p className={styles['detail']}>{detail}</p>
 
       {metadata && metadata.length > 0 && (
-        <div className={styles.metadata}>
+        <div className={styles['metadata']}>
           {metadata.map((item, index) => (
-            <div key={index} className={styles.metadataItem}>
-              <span className={styles.metadataLabel}>{item.label}:</span>
-              <span className={styles.metadataValue}>{item.value}</span>
+            <div key={index} className={styles['metadataItem']}>
+              <span className={styles['metadataLabel']}>{item.label}:</span>
+              <span className={styles['metadataValue']}>{item.value}</span>
             </div>
           ))}
         </div>
       )}
 
       {recommendation && (
-        <div className={styles.recommendation}>
-          <strong className={styles.recommendationTitle}>Recommendation:</strong>
-          <p className={styles.recommendationText}>{recommendation}</p>
+        <div className={styles['recommendation']}>
+          <strong className={styles['recommendationTitle']}>Recommendation:</strong>
+          <p className={styles['recommendationText']}>{recommendation}</p>
         </div>
       )}
 
       {action && (
-        <button onClick={action.onClick} className={styles.actionButton}>
+        <button onClick={action.onClick} className={styles['actionButton']}>
           {action.label}
         </button>
       )}

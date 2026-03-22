@@ -9,24 +9,36 @@ export default function ProductDetailScreen({ result }) {
     return null;
   }
 
+  const isStructuredProduct = typeof product === 'object' && product !== null;
+  const aiName = result?.aiAnalysis?.identified_name;
+  const displayName = isStructuredProduct
+    ? product.brandNames?.[0] || product.genericName
+    : aiName || String(product);
+
   const authenticityPercent = Math.round((result.authenticityScore || 0) * 100);
 
   return (
     <GlassCard glow={true} floating={true}>
       <span style={eyebrowStyle}>Product detail</span>
-      <h3 style={titleStyle}>{product.brandNames?.[0] || product.genericName}</h3>
+      <h3 style={titleStyle}>{displayName}</h3>
       <p style={metaStyle}>
-        {product.genericName} | {product.therapyClass} | {product.manufacturer}
+        {isStructuredProduct
+          ? `${product.genericName} | ${product.therapyClass} | ${product.manufacturer}`
+          : `AI-identified package${result?.aiAnalysis?.strength ? ` | ${result.aiAnalysis.strength}` : ''}`}
       </p>
       <div style={{ display: 'grid', gap: 10 }}>
-        <strong style={{ color: colorSystem.light.textPrimary }}>Strengths</strong>
-        <p style={metaStyle}>{(product.strengths || []).join(', ')}</p>
-        <strong style={{ color: colorSystem.light.textPrimary }}>Safety</strong>
-        <p style={metaStyle}>{(product.sideEffects?.common || []).join(', ')}</p>
-        <strong style={{ color: colorSystem.light.textPrimary }}>Pricing</strong>
-        <p style={metaStyle}>
-          1MG {formatCurrency(product.pricing?.oneMg || 0)} | Apollo {formatCurrency(product.pricing?.apollo || 0)} | NPPA {formatCurrency(product.pricing?.nppaCeiling || 0)}
-        </p>
+        {isStructuredProduct ? (
+          <>
+            <strong style={{ color: colorSystem.light.textPrimary }}>Strengths</strong>
+            <p style={metaStyle}>{(product.strengths || []).join(', ')}</p>
+            <strong style={{ color: colorSystem.light.textPrimary }}>Safety</strong>
+            <p style={metaStyle}>{(product.sideEffects?.common || []).join(', ')}</p>
+            <strong style={{ color: colorSystem.light.textPrimary }}>Pricing</strong>
+            <p style={metaStyle}>
+              1MG {formatCurrency(product.pricing?.oneMg || 0)} | Apollo {formatCurrency(product.pricing?.apollo || 0)} | NPPA {formatCurrency(product.pricing?.nppaCeiling || 0)}
+            </p>
+          </>
+        ) : null}
         <strong style={{ color: colorSystem.light.textPrimary }}>Authenticity signal</strong>
         <p style={metaStyle}>
           {result.authenticityLabel || 'review-needed'} ({authenticityPercent}%)
@@ -41,10 +53,14 @@ export default function ProductDetailScreen({ result }) {
             </p>
           </>
         ) : null}
-        <strong style={{ color: colorSystem.light.textPrimary }}>Registration</strong>
-        <p style={metaStyle}>
-          IP {product.registrations?.IP ? 'Yes' : 'No'} | USP {product.registrations?.USP ? 'Yes' : 'No'} | BP {product.registrations?.BP ? 'Yes' : 'No'} | EP {product.registrations?.EP ? 'Yes' : 'No'}
-        </p>
+        {isStructuredProduct ? (
+          <>
+            <strong style={{ color: colorSystem.light.textPrimary }}>Registration</strong>
+            <p style={metaStyle}>
+              IP {product.registrations?.IP ? 'Yes' : 'No'} | USP {product.registrations?.USP ? 'Yes' : 'No'} | BP {product.registrations?.BP ? 'Yes' : 'No'} | EP {product.registrations?.EP ? 'Yes' : 'No'}
+            </p>
+          </>
+        ) : null}
       </div>
     </GlassCard>
   );

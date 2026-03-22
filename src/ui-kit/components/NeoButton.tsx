@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import { memo, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import styles from './NeoButton.module.css';
 
 type NeoButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
@@ -14,7 +14,7 @@ export interface NeoButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> 
   fullWidth?: boolean;
 }
 
-export function NeoButton({
+function NeoButtonComponent({
   children,
   variant = 'primary',
   size = 'md',
@@ -28,16 +28,7 @@ export function NeoButton({
   ...props
 }: NeoButtonProps) {
   const isDisabled = disabled || loading;
-  const classes = [
-    styles['root'],
-    styles[variant],
-    styles[size],
-    fullWidth ? styles['fullWidth'] : '',
-    isDisabled ? styles['disabled'] : '',
-    className || '',
-  ]
-    .filter(Boolean)
-    .join(' ');
+  const classes = `${styles['root']} ${styles[variant]} ${styles[size]} ${fullWidth ? styles['fullWidth'] : ''} ${isDisabled ? styles['disabled'] : ''} ${className || ''}`.trim();
 
   return (
     <button className={classes} disabled={isDisabled} type={type} {...props}>
@@ -49,3 +40,5 @@ export function NeoButton({
     </button>
   );
 }
+
+export const NeoButton = memo(NeoButtonComponent);

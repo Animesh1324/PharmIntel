@@ -242,7 +242,7 @@ IMPORTANT: Return ONLY the JSON object. Do not include any explanatory text befo
   private parseJsonContent(content: string): unknown {
     const trimmed = content.trim();
     const fenceMatch = trimmed.match(/```json\s*([\s\S]*?)\s*```/i);
-    const payload = fenceMatch ? fenceMatch[1] : trimmed;
+    const payload = fenceMatch?.[1] ?? trimmed;
     return JSON.parse(payload);
   }
 }
@@ -386,10 +386,13 @@ function applyDeterministicSafetyGuards(
 
   // Duplicate therapy: same drug repeated in extraction or overlapping with active meds
   for (const [drugKey, entries] of extractedByDrug.entries()) {
+    const firstEntry = entries[0];
+    if (!firstEntry) continue;
+
     if (entries.length > 1 || isActiveMedAlreadyPresent(drugKey, context)) {
       if (!normalizedExistingConflicts.has(`duplicate:${drugKey}`)) {
         duplicateFindings.push({
-          drug_name: entries[0].drug_name_as_written,
+          drug_name: firstEntry.drug_name_as_written,
           conflict_type: 'duplicate',
           detail: entries.length > 1
             ? 'Same drug appears multiple times in the prescription'
@@ -404,7 +407,8 @@ function applyDeterministicSafetyGuards(
 
   // Dose anomalies: conflicting dose/frequency entries or very high aggregate daily dose
   for (const [_drugKey, entries] of extractedByDrug.entries()) {
-    if (entries.length < 1) continue;
+    const firstEntry = entries[0];
+    if (!firstEntry) continue;
 
     const perDayDoses = entries
       .map((entry) => ({
@@ -423,7 +427,7 @@ function applyDeterministicSafetyGuards(
 
     if (hasConflictingInstructions || exceedsGenericGuardrail) {
       doseFindings.push({
-        drug_name: entries[0].drug_name_as_written,
+        drug_name: firstEntry.drug_name_as_written,
         prescribed_dose: entries.map((e) => e.dose).join(' / '),
         prescribed_frequency: entries.map((e) => e.frequency).join(' / '),
         standard_dose_range: 'Unknown — requires pharmacist verification',
@@ -508,8 +512,10 @@ function parseDoseToMg(dose: string | null | undefined): number | null {
   if (!dose) return null;
   const match = dose.toLowerCase().match(/([0-9]+\.?[0-9]*)\s*(mcg|mg|g)/);
   if (!match) return null;
-  const value = parseFloat(match[1]);
+  const rawValue = match[1];
   const unit = match[2];
+  if (!rawValue || !unit) return null;
+  const value = parseFloat(rawValue);
   if (Number.isNaN(value)) return null;
   if (unit === 'g') return value * 1000;
   if (unit === 'mg') return value;
@@ -545,7 +551,9 @@ function parseFrequencyPerDay(freq: string | null | undefined): number | null {
 
   const numericPerDay = cleaned.match(/(\d+)x\/?day/);
   if (numericPerDay) {
-    return parseInt(numericPerDay[1], 10);
+    const rawPerDay = numericPerDay[1];
+    if (!rawPerDay) return null;
+    return parseInt(rawPerDay, 10);
   }
 
   return null;

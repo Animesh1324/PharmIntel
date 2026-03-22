@@ -62,4 +62,4 @@ const SearchSuggestions: React.FC<SearchSuggestionsProps> = ({
   );
 };
 
-export default SearchSuggestions;
+export default React.memo(SearchSuggestions);

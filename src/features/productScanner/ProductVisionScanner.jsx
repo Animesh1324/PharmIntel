@@ -11,15 +11,19 @@ export default function ProductVisionScanner({ onResult }) {
       return;
     }
 
-    const imageDataUrl = await fileToDataUrl(file);
-    const result = await analyzeProductVision({
-      imageDataUrl,
-      textHint: file.name,
-      labels: [file.name],
-    });
+    try {
+      const imageDataUrl = await fileToDataUrl(file);
+      const result = await analyzeProductVision({
+        imageDataUrl,
+        textHint: file.name,
+        labels: [file.name],
+      });
 
-    setStatus(result.match ? 'Product identified from image cues.' : 'Vision scan needs manual review.');
-    onResult?.({ ...result, previewUrl: imageDataUrl });
+      setStatus(result.match ? 'Product identified from image cues.' : 'Vision scan needs manual review.');
+      onResult?.({ ...result, previewUrl: imageDataUrl });
+    } catch (error) {
+      setStatus(error?.message || 'Vision scan failed. Try another image.');
+    }
   }
 
   return (
@@ -27,7 +31,7 @@ export default function ProductVisionScanner({ onResult }) {
       <UploadButton accept="image/*" onSelect={handleImage}>
         Upload product image
       </UploadButton>
-      {status ? <p style={{ margin: 0, color: '#597088' }}>{status}</p> : null}
+      {status ? <p style={{ margin: 0, color: 'var(--text-secondary, #597088)' }}>{status}</p> : null}
     </div>
   );
 }

@@ -1,8 +1,7 @@
 import { buildMockContext, buildMockReport } from '../src/features/prescription/aiAnalysisTestUtils';
-import { analyzePrescription } from '../src/features/prescription/aiAnalysisService';
 
 async function main() {
-  const context = buildMockContext();
+  const _context = buildMockContext();
 
   // Uncomment to hit live model via proxy (ensure VITE_OPENAI_PROXY_URL configured):
   // const live = await analyzePrescription(context);

@@ -1,5 +1,8 @@
 #!/usr/bin/env node
 
+// LEGACY VARIANT NOTICE:
+// Kept for compatibility/testing. Prefer the primary orchestrator workflow documented in repo guides.
+
 import Database from 'better-sqlite3';
 import fs from 'fs';
 import path from 'path';

@@ -9,7 +9,7 @@ import {
   Timestamp,
   writeBatch,
 } from 'firebase/firestore';
-import { db, auth } from '../../config/firebase';
+import { auth, getDb } from '../../config/firebase';
 import type { FavoriteMedicine, SavedComparison } from './localStorageService';
 import { localStorageService } from './localStorageService';
 import { logger } from '../../utils/logger';
@@ -21,6 +21,10 @@ import { logger } from '../../utils/logger';
  */
 class FirebaseUserDataService {
   private unsubscribers: { favorites?: () => void; comparisons?: () => void } = {};
+
+  private get db() {
+    return getDb();
+  }
 
   /**
    * Check if user is authenticated
@@ -52,7 +56,7 @@ class FirebaseUserDataService {
     if (!userId) return;
 
     try {
-      const favoritesRef = doc(db, `users/${userId}/favorites/${medicine.id}`);
+      const favoritesRef = doc(this.db, `users/${userId}/favorites/${medicine.id}`);
       await setDoc(favoritesRef, {
         ...medicine,
         addedAt: medicine.addedAt || Timestamp.now(),
@@ -76,7 +80,7 @@ class FirebaseUserDataService {
     if (!userId) return;
 
     try {
-      const favoritesRef = doc(db, `users/${userId}/favorites/${medicineId}`);
+      const favoritesRef = doc(this.db, `users/${userId}/favorites/${medicineId}`);
       await deleteDoc(favoritesRef);
     } catch (error) {
       logger.error('Error removing favorite from Firebase:', { error });
@@ -96,7 +100,7 @@ class FirebaseUserDataService {
     if (!userId) return [];
 
     try {
-      const favoritesRef = collection(db, `users/${userId}/favorites`);
+      const favoritesRef = collection(this.db, `users/${userId}/favorites`);
       const snapshot = await getDocs(favoritesRef);
       return snapshot.docs.map((doc) => {
         const data = doc.data();
@@ -125,10 +129,10 @@ class FirebaseUserDataService {
 
     try {
       const localFavorites = localStorageService.getFavorites();
-      const batch = writeBatch(db);
+      const batch = writeBatch(this.db);
 
       localFavorites.forEach((favorite) => {
-        const ref = doc(db, `users/${userId}/favorites/${favorite.id}`);
+        const ref = doc(this.db, `users/${userId}/favorites/${favorite.id}`);
         batch.set(ref, {
           ...favorite,
           addedAt: favorite.addedAt || Timestamp.now(),
@@ -156,7 +160,7 @@ class FirebaseUserDataService {
     if (!userId) return () => {};
 
     try {
-      const favoritesRef = collection(db, `users/${userId}/favorites`);
+      const favoritesRef = collection(this.db, `users/${userId}/favorites`);
       const unsubscribe = onSnapshot(
         favoritesRef,
         (snapshot) => {
@@ -199,7 +203,7 @@ class FirebaseUserDataService {
     if (!userId) return;
 
     try {
-      const comparisonRef = doc(db, `users/${userId}/comparisons/${comparison.id}`);
+      const comparisonRef = doc(this.db, `users/${userId}/comparisons/${comparison.id}`);
       await setDoc(comparisonRef, {
         ...comparison,
         createdAt: comparison.createdAt || Timestamp.now(),
@@ -223,7 +227,7 @@ class FirebaseUserDataService {
     if (!userId) return;
 
     try {
-      const comparisonRef = doc(db, `users/${userId}/comparisons/${comparisonId}`);
+      const comparisonRef = doc(this.db, `users/${userId}/comparisons/${comparisonId}`);
       await updateDoc(comparisonRef, {
         ...updates,
         updatedAt: Timestamp.now(),
@@ -246,7 +250,7 @@ class FirebaseUserDataService {
     if (!userId) return;
 
     try {
-      const comparisonRef = doc(db, `users/${userId}/comparisons/${comparisonId}`);
+      const comparisonRef = doc(this.db, `users/${userId}/comparisons/${comparisonId}`);
       await deleteDoc(comparisonRef);
     } catch (error) {
       logger.error('Error removing comparison from Firebase:', { error });
@@ -266,7 +270,7 @@ class FirebaseUserDataService {
     if (!userId) return [];
 
     try {
-      const comparisonsRef = collection(db, `users/${userId}/comparisons`);
+      const comparisonsRef = collection(this.db, `users/${userId}/comparisons`);
       const snapshot = await getDocs(comparisonsRef);
       return snapshot.docs.map((doc) => {
         const data = doc.data();
@@ -295,10 +299,10 @@ class FirebaseUserDataService {
 
     try {
       const localComparisons = localStorageService.getComparisons();
-      const batch = writeBatch(db);
+      const batch = writeBatch(this.db);
 
       localComparisons.forEach((comparison) => {
-        const ref = doc(db, `users/${userId}/comparisons/${comparison.id}`);
+        const ref = doc(this.db, `users/${userId}/comparisons/${comparison.id}`);
         batch.set(ref, {
           ...comparison,
           createdAt: comparison.createdAt || Timestamp.now(),
@@ -326,7 +330,7 @@ class FirebaseUserDataService {
     if (!userId) return () => {};
 
     try {
-      const comparisonsRef = collection(db, `users/${userId}/comparisons`);
+      const comparisonsRef = collection(this.db, `users/${userId}/comparisons`);
       const unsubscribe = onSnapshot(
         comparisonsRef,
         (snapshot) => {

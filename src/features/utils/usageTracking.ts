@@ -54,7 +54,7 @@ class UsageTracker {
       this.events = this.events.slice(-this.maxEvents);
     }
 
-    if (process.env['NODE_ENV'] === 'development') {
+    if (import.meta.env.DEV) {
       logger.info(`[Usage] ${eventType}: ${featureName}`, metadata);
     }
   }

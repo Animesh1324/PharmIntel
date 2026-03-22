@@ -1,18 +1,42 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
 import PageWrapper from '../../shared/PageWrapper';
 import { GlassCard, NeoButton } from '../../ui-kit';
 import { useAuth } from './useAuth';
 import { GoogleSignInButton } from './GoogleSignInButton';
-import { passkeyLoginService } from './passkeyLoginService';
 import styles from './AuthPage.module.css';
 import { logger } from '../../utils/logger';
+
+const trustBadges = ['Encrypted access', 'Session persistence', 'Medical-grade privacy'];
+const trustPanels = [
+  {
+    label: 'Access',
+    title: 'Secure clinical workspace',
+    text: 'Resume your dashboard with protected access, calm hierarchy, and trusted healthcare cues.',
+    meta: 'WHO-style trust indicators',
+  },
+  {
+    label: 'Signal quality',
+    title: 'Fast path to medicine intelligence',
+    text: 'Jump back into search, analytics, comparisons, and recommendations without friction.',
+    meta: 'Optimized for daily review',
+  },
+] as const;
+
+let passkeyServicePromise: Promise<typeof import('./passkeyLoginService')> | null = null;
+const loadPasskeyService = async () => {
+  if (!passkeyServicePromise) {
+    passkeyServicePromise = import('./passkeyLoginService');
+  }
+
+  return passkeyServicePromise;
+};
 
 const LoginPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { login, loginWithPasskey, isAuthenticated, loading: authLoading, error: authError } = useAuth();
+  const { login, loginWithPasskey, isAuthenticated, error: authError } = useAuth();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -23,16 +47,19 @@ const LoginPage: React.FC = () => {
   const [rememberForPasskey, setRememberForPasskey] = useState(true);
   const [passkeyAvailable, setPasskeyAvailable] = useState(false);
   const [progress, setProgress] = useState(0);
-  const progressClass =
-    progress >= 100
-      ? styles['progressValue100']
-      : progress >= 74
-        ? styles['progressValue74']
-        : progress >= 42
-          ? styles['progressValue42']
-          : progress >= 14
-            ? styles['progressValue14']
-            : styles['progressValue0'];
+  const progressClass = useMemo(
+    () =>
+      progress >= 100
+        ? styles['progressValue100']
+        : progress >= 74
+          ? styles['progressValue74']
+          : progress >= 42
+            ? styles['progressValue42']
+            : progress >= 14
+              ? styles['progressValue14']
+              : styles['progressValue0'],
+    [progress]
+  );
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -41,10 +68,16 @@ const LoginPage: React.FC = () => {
   }, [isAuthenticated, navigate]);
 
   useEffect(() => {
-    setPasskeyAvailable(passkeyLoginService.isSupported() && passkeyLoginService.isEnabledForDevice());
+    loadPasskeyService()
+      .then(({ passkeyLoginService }) => {
+        setPasskeyAvailable(passkeyLoginService.isSupported() && passkeyLoginService.isEnabledForDevice());
+      })
+      .catch((err) => {
+        logger.error('Failed to load passkey service:', { err });
+      });
   }, []);
 
-  const handleSubmit = async (event: React.FormEvent) => {
+  const handleSubmit = useCallback(async (event: React.FormEvent) => {
     event.preventDefault();
     setError(null);
 
@@ -65,6 +98,7 @@ const LoginPage: React.FC = () => {
       await login(email, password);
       setProgress(74);
 
+      const { passkeyLoginService } = await loadPasskeyService();
       if (rememberForPasskey) {
         try {
           await passkeyLoginService.registerForDevice(email);
@@ -77,7 +111,6 @@ const LoginPage: React.FC = () => {
         setPasskeyAvailable(false);
       }
 
-      navigate('/dashboard');
     } catch (err: unknown) {
       const errorMessage = err instanceof Error ? err.message : t('auth.errors.loginFailed');
       setError(errorMessage);
@@ -87,13 +120,14 @@ const LoginPage: React.FC = () => {
       window.setTimeout(() => setProgress(0), 300);
       setLoading(false);
     }
-  };
+  }, [email, login, rememberForPasskey, password, t]);
 
-  const handlePasskeyLogin = async () => {
+  const handlePasskeyLogin = useCallback(async () => {
     setError(null);
     setPasskeyLoading(true);
 
     try {
+      const { passkeyLoginService } = await loadPasskeyService();
       const authResult = await passkeyLoginService.authenticateForDevice();
 
       if (!authResult) {
@@ -102,7 +136,6 @@ const LoginPage: React.FC = () => {
       }
 
       await loginWithPasskey(authResult.user);
-      navigate('/dashboard');
     } catch (err: unknown) {
       const errorMessage = err instanceof Error ? err.message : t('auth.errors.loginFailed');
       setError(errorMessage);
@@ -110,24 +143,16 @@ const LoginPage: React.FC = () => {
     } finally {
       setPasskeyLoading(false);
     }
-  };
+  }, [loginWithPasskey, t]);
 
   const errorMessage = error || authError?.message || null;
-  const trustBadges = ['Encrypted access', 'Session persistence', 'Medical-grade privacy'];
-  const trustPanels = [
-    {
-      label: 'Access',
-      title: 'Secure clinical workspace',
-      text: 'Resume your dashboard with protected access, calm hierarchy, and trusted healthcare cues.',
-      meta: 'WHO-style trust indicators',
-    },
-    {
-      label: 'Signal quality',
-      title: 'Fast path to medicine intelligence',
-      text: 'Jump back into search, analytics, comparisons, and recommendations without friction.',
-      meta: 'Optimized for daily review',
-    },
-  ];
+  const togglePasswordVisibility = useCallback(() => {
+    setShowPassword((current) => !current);
+  }, []);
+
+  const onRememberPasskeyChange = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
+    setRememberForPasskey(event.target.checked);
+  }, []);
 
   return (
     <PageWrapper fullWidth>
@@ -196,7 +221,7 @@ const LoginPage: React.FC = () => {
               ) : null}
 
               <div aria-live="polite">
-                <GoogleSignInButton disabled={loading || authLoading || passkeyLoading} />
+                <GoogleSignInButton disabled={loading || passkeyLoading} />
               </div>
 
               <div className={styles['authDivider']}>
@@ -218,7 +243,7 @@ const LoginPage: React.FC = () => {
                     onChange={(event) => setEmail(event.target.value)}
                     placeholder={t('auth.emailPlaceholder')}
                     autoComplete="email"
-                    disabled={loading || authLoading}
+                    disabled={loading}
                     required
                   />
                 </div>
@@ -236,15 +261,15 @@ const LoginPage: React.FC = () => {
                       onChange={(event) => setPassword(event.target.value)}
                       placeholder={t('auth.passwordPlaceholder')}
                       autoComplete="current-password"
-                      disabled={loading || authLoading}
+                      disabled={loading}
                       required
                     />
                     <button
                       type="button"
                       className={styles['toggleButton']}
-                      onClick={() => setShowPassword((current) => !current)}
+                      onClick={togglePasswordVisibility}
                       aria-label={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}
-                      disabled={loading || authLoading}
+                      disabled={loading}
                     >
                       {showPassword ? 'Hide' : 'Show'}
                     </button>
@@ -253,14 +278,14 @@ const LoginPage: React.FC = () => {
 
                 <NeoButton
                   className={styles['submit']}
-                  disabled={loading || authLoading || passkeyLoading}
+                  disabled={loading || passkeyLoading}
                   fullWidth={true}
-                  loading={loading || authLoading}
+                  loading={loading}
                   size="lg"
                   type="submit"
                   variant="primary"
                 >
-                  {loading || authLoading ? t('auth.login.signingIn') : t('auth.login.signIn')}
+                  {loading ? t('auth.login.signingIn') : t('auth.login.signIn')}
                 </NeoButton>
 
                 <label className={styles['checkboxRow']} htmlFor="remember-passkey">
@@ -269,8 +294,8 @@ const LoginPage: React.FC = () => {
                     className={styles['checkbox']}
                     type="checkbox"
                     checked={rememberForPasskey}
-                    onChange={(event) => setRememberForPasskey(event.target.checked)}
-                    disabled={loading || authLoading || passkeyLoading}
+                    onChange={onRememberPasskeyChange}
+                    disabled={loading || passkeyLoading}
                   />
                   <span>{t('auth.passkey.enableAfterLogin')}</span>
                 </label>
@@ -278,7 +303,7 @@ const LoginPage: React.FC = () => {
                 {passkeyAvailable ? (
                   <NeoButton
                     className={styles['faceIdButton']}
-                    disabled={loading || authLoading || passkeyLoading}
+                    disabled={loading || passkeyLoading}
                     fullWidth={true}
                     loading={passkeyLoading}
                     size="lg"

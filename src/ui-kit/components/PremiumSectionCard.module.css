@@ -1,6 +1,6 @@
 .root {
   display: grid;
-  gap: 12px;
+  gap: var(--ui-space-3);
   min-height: 224px;
 }
 
@@ -23,3 +23,19 @@
   margin: 0;
 }
 
+@media (width <=640px) {
+  .root {
+    gap: var(--ui-space-2);
+    min-height: 196px;
+  }
+
+  .icon {
+    width: 40px;
+    border-radius: 12px;
+    font-size: 1.2rem;
+  }
+
+  .title {
+    font-size: clamp(1.05rem, 4.2vw, 1.25rem);
+  }
+}

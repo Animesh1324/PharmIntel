@@ -6,15 +6,18 @@
  * ✅ Injects UI Kit theme tokens into React context
  */
 
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback, useMemo } from 'react';
 import { pharmaUIKitTheme } from '../../ui-kit/theme';
 import { ThemeContext, type ThemeContextValue, type ThemeMode, type ResolvedTheme } from './themeContext';
 import { logger } from '../../utils/logger';
-
-const THEME_STORAGE_KEY = 'pharmaintel-theme';
-const THEME_ATTRIBUTE = 'data-theme';
-const UI_THEME_ATTRIBUTE = 'data-ui-theme';
-const RESOLVED_THEME_ATTRIBUTE = 'data-color-scheme';
+import {
+  RESOLVED_THEME_ATTRIBUTE,
+  THEME_ATTRIBUTE,
+  THEME_STORAGE_KEY,
+  UI_THEME_ATTRIBUTE,
+  getCssColorScheme,
+  getMetaThemeColor,
+} from './themeTokens';
 
 /**
  * Gets system theme preference
@@ -60,15 +63,12 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     root.setAttribute(THEME_ATTRIBUTE, resolved);
     root.setAttribute(UI_THEME_ATTRIBUTE, resolved);
     root.setAttribute(RESOLVED_THEME_ATTRIBUTE, resolved);
-    document.body.style.colorScheme = resolved;
+    document.body.style.colorScheme = getCssColorScheme(resolved);
     
     // Also update color-scheme meta tag for browser UI
     const metaThemeColor = document.querySelector('meta[name="theme-color"]');
     if (metaThemeColor) {
-      metaThemeColor.setAttribute(
-        'content',
-        resolved === 'dark' ? '#09131d' : '#f4f8fc'
-      );
+      metaThemeColor.setAttribute('content', getMetaThemeColor(resolved));
     }
   }, []);
 
@@ -113,13 +113,16 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     applyTheme(resolvedTheme);
   }, [applyTheme, resolvedTheme]);
 
-  const value: ThemeContextValue = {
-    theme,
-    resolvedTheme,
-    setTheme,
-    toggleTheme,
-    uiKitTheme: pharmaUIKitTheme,
-  };
+  const value: ThemeContextValue = useMemo(
+    () => ({
+      theme,
+      resolvedTheme,
+      setTheme,
+      toggleTheme,
+      uiKitTheme: pharmaUIKitTheme,
+    }),
+    [theme, resolvedTheme, setTheme, toggleTheme]
+  );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 };

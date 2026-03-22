@@ -11,19 +11,9 @@ import {
   onAuthStateChanged,
   setPersistence,
   browserLocalPersistence,
-  signInWithPopup,
-  signInWithRedirect,
-  getRedirectResult,
-  browserPopupRedirectResolver,
   type UserCredential,
 } from 'firebase/auth';
-import {
-  doc,
-  setDoc,
-  getDoc,
-  updateDoc,
-} from 'firebase/firestore';
-import { auth, db, googleAuthProvider } from '../../config/firebase';
+import { auth, getDb, googleAuthProvider } from '../../config/firebase';
 import { logger } from '../../utils/logger';
 
 interface StoredUserProfile {
@@ -80,13 +70,33 @@ export interface AuthContextType {
 }
 
 class FirebaseAuthService {
+  private persistencePromise: Promise<void> | null = null;
+
+  private async ensureAuthPersistence(): Promise<void> {
+    if (!this.persistencePromise) {
+      this.persistencePromise = setPersistence(auth, browserLocalPersistence);
+    }
+
+    await this.persistencePromise;
+  }
+
+  private async getFirestoreHelpers() {
+    const firestore = await import('firebase/firestore');
+    return {
+      db: getDb(),
+      doc: firestore.doc,
+      getDoc: firestore.getDoc,
+      setDoc: firestore.setDoc,
+      updateDoc: firestore.updateDoc,
+    };
+  }
+
   /**
    * Sign up with email and password
    */
   async signup(email: string, password: string, displayName: string): Promise<User> {
     try {
-      // Enable persistence
-      await setPersistence(auth, browserLocalPersistence);
+      await this.ensureAuthPersistence();
 
       // Create user account
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
@@ -109,6 +119,7 @@ class FirebaseAuthService {
         },
       };
 
+      const { db, doc, setDoc } = await this.getFirestoreHelpers();
       await setDoc(doc(db, 'users', firebaseUser.uid), {
         ...userProfile,
         createdAt: new Date().getTime(),
@@ -125,14 +136,14 @@ class FirebaseAuthService {
    */
   async signin(email: string, password: string): Promise<User> {
     try {
-      // Enable persistence
-      await setPersistence(auth, browserLocalPersistence);
+      await this.ensureAuthPersistence();
 
       // Sign in user
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
       const { user: firebaseUser } = userCredential;
 
       // Update last login timestamp with merge fallback if profile does not exist yet
+      const { db, doc, setDoc } = await this.getFirestoreHelpers();
       await setDoc(
         doc(db, 'users', firebaseUser.uid),
         {
@@ -146,11 +157,7 @@ class FirebaseAuthService {
 
       // Get user profile
       const userProfile = await this.getUserProfile(firebaseUser.uid);
-      if (!userProfile) {
-        throw new Error('User profile not found');
-      }
-
-      return userProfile;
+      return userProfile || this.mapFirebaseUser(firebaseUser);
     } catch (error) {
       throw this.handleError(error);
     }
@@ -161,18 +168,9 @@ class FirebaseAuthService {
    */
   async signInWithGoogle(): Promise<User> {
     try {
-      // Enable persistence
-      await setPersistence(auth, browserLocalPersistence);
-      const userCredential = await signInWithPopup(auth, googleAuthProvider, browserPopupRedirectResolver)
-        .catch(async (error) => {
-          const firebaseError = error as FirebaseLikeError;
-          if (this.shouldFallbackToRedirect(firebaseError)) {
-            await signInWithRedirect(auth, googleAuthProvider);
-            throw new Error('Redirect sign-in started. Complete sign-in in the opened tab.');
-          }
-
-          throw error;
-        });
+      await this.ensureAuthPersistence();
+      const { signInWithGooglePopupOrRedirect } = await import('./googleAuthAsync');
+      const userCredential = await signInWithGooglePopupOrRedirect(auth, googleAuthProvider);
 
       return this.upsertUserProfile(userCredential);
     } catch (error) {
@@ -185,7 +183,8 @@ class FirebaseAuthService {
    */
   async finalizeGoogleRedirectSignIn(): Promise<User | null> {
     try {
-      const credential = await getRedirectResult(auth, browserPopupRedirectResolver);
+      const { finalizeGoogleRedirect } = await import('./googleAuthAsync');
+      const credential = await finalizeGoogleRedirect(auth);
       if (!credential) {
         return null;
       }
@@ -220,6 +219,7 @@ class FirebaseAuthService {
    */
   async getUserProfile(uid: string): Promise<User | null> {
     try {
+      const { db, doc, getDoc } = await this.getFirestoreHelpers();
       const docSnap = await getDoc(doc(db, 'users', uid));
       if (!docSnap.exists()) return null;
 
@@ -242,22 +242,43 @@ class FirebaseAuthService {
    * Listen to auth state changes
    */
   onAuthStateChange(callback: (user: User | null) => void): () => void {
-    return onAuthStateChanged(auth, async (firebaseUser) => {
+    return onAuthStateChanged(auth, (firebaseUser) => {
       if (firebaseUser) {
-        const userProfile = await this.getUserProfile(firebaseUser.uid);
-        callback(userProfile);
+        callback(this.mapFirebaseUser(firebaseUser));
+
+        void this.getUserProfile(firebaseUser.uid)
+          .then((userProfile) => {
+            if (userProfile) {
+              callback(userProfile);
+            }
+          })
+          .catch((error) => {
+            logger.error('Error fetching auth state profile:', { error });
+          });
       } else {
         callback(null);
       }
     });
   }
 
-  private shouldFallbackToRedirect(error: FirebaseLikeError): boolean {
-    return error.code === 'auth/popup-blocked' || error.code === 'auth/operation-not-supported-in-this-environment';
+  private mapFirebaseUser(firebaseUser: import('firebase/auth').User): User {
+    return {
+      id: firebaseUser.uid,
+      email: firebaseUser.email || '',
+      name: firebaseUser.displayName || firebaseUser.email || 'User',
+      avatar: firebaseUser.photoURL || undefined,
+      createdAt: new Date(),
+      preferences: {
+        language: 'en',
+        theme: 'light',
+        notifications: true,
+      },
+    };
   }
 
   private async upsertUserProfile(userCredential: UserCredential): Promise<User> {
     const { user: firebaseUser } = userCredential;
+    const { db, doc, setDoc, updateDoc } = await this.getFirestoreHelpers();
 
     let userProfile = await this.getUserProfile(firebaseUser.uid);
 

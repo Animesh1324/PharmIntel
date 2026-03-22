@@ -160,38 +160,148 @@
 [data-theme='dark'] {
   color-scheme: dark;
 
-  --ui-color-text-primary: #f5f7fa;
-  --ui-color-text-secondary: #c5c7cc;
-  --ui-color-text-tertiary: #a8aab0;
-  --ui-color-text-inverse: #0f1419;
-  --ui-color-outline-strong: rgb(96 165 250 / 22%);
-  --ui-color-indicator-trust: #6aaeff;
-  --ui-color-indicator-accent: #2fd4ef;
-  --ui-color-indicator-neutral: #a6adba;
-  --ui-layer-background: radial-gradient(circle at 18% 32%, rgb(88 146 255 / 18%), transparent 34%),
-    radial-gradient(circle at 82% 78%, rgb(68 211 196 / 14%), transparent 32%),
-    linear-gradient(180deg, #0d1118 0%, #101824 100%);
-  --ui-surface-background: #0d1118;
-  --ui-surface-panel: rgb(22 30 44 / 82%);
-  --ui-surface-panel-strong: rgb(28 36 52 / 90%);
-  --ui-surface-floating: linear-gradient(180deg, rgb(26 38 54 / 88%), rgb(16 24 36 / 78%));
-  --ui-surface-frosted: linear-gradient(180deg, rgb(24 35 50 / 80%), rgb(16 24 36 / 70%));
-  --ui-surface-neomorphic: linear-gradient(180deg, rgb(26 38 54 / 92%), rgb(14 20 30 / 90%));
-  --ui-surface-border: rgb(156 196 240 / 14%);
-  --ui-surface-border-strong: rgb(156 196 240 / 24%);
-  --ui-surface-divider: rgb(156 196 240 / 10%);
-  --ui-surface-glow: rgb(118 186 255 / 18%);
-  --ui-shadow-xs: 0 2px 6px rgb(0 0 0 / 28%);
-  --ui-shadow-sm: 0 8px 18px rgb(0 0 0 / 32%);
-  --ui-shadow-md: 0 14px 34px rgb(0 0 0 / 40%);
-  --ui-shadow-lg: 0 24px 58px rgb(0 0 0 / 48%);
-  --ui-shadow-xl: 0 36px 86px rgb(0 0 0 / 56%);
-  --ui-shadow-neo-sm: 8px 8px 16px rgb(0 0 0 / 40%), -8px -8px 16px rgb(44 60 86 / 20%);
-  --ui-shadow-neo-md: 12px 12px 28px rgb(0 0 0 / 46%), -12px -12px 28px rgb(50 68 96 / 22%);
-  --ui-shadow-inset: inset 1px 1px 0 rgb(255 255 255 / 5%), inset -1px -1px 0 rgb(0 0 0 / 24%);
-  --ui-shadow-glass: 0 12px 40px rgb(0 0 0 / 38%), inset 1px 1px 0 rgb(255 255 255 / 6%);
-  --ui-focus-ring: 0 0 0 4px rgb(118 186 255 / 18%);
+  /* ✅ NEW APPLE NIGHT MODE COLOR PALETTE - PREMIUM DARK MODE */
+  /* Colors are now completely independent from light mode */
+  --ui-color-text-primary: #F2F5F7;
+  /* Bright white-ish primary text */
+  --ui-color-text-secondary: #AAB0B7;
+  /* Muted grey secondary text */
+  --ui-color-text-tertiary: #7C828A;
+  /* Darker grey tertiary text */
+  --ui-color-text-inverse: #0B0D10;
+  /* Dark text for light surfaces */
+
+  /* Accent colors - Apple blue style */
+  --ui-color-accent-primary: #4A90FF;
+  /* Apple-style bright blue */
+  --ui-color-accent-hover: #357BFF;
+  /* Darker blue on hover */
+  --ui-color-accent-dark: #3366E6;
+  /* Even darker for strong contrast */
+
+  /* Semantic colors - premium bright palette */
+  --ui-color-success: #3DD68C;
+  /* Bright mint green */
+  --ui-color-success-dark: #2AB870;
+  /* Darker mint for hover */
+  --ui-color-warning: #FFBF5A;
+  /* Warm golden orange */
+  --ui-color-warning-dark: #E6A540;
+  /* Darker warning */
+  --ui-color-danger: #FF6B6B;
+  /* Bright coral red */
+  --ui-color-danger-dark: #E63946;
+  /* Darker red for hover */
+  --ui-color-info: #4A90FF;
+  /* Same as accent */
+  --ui-color-outline-strong: rgba(74, 144, 255, 0.22);
+  /* Blue outline */
+  --ui-color-indicator-trust: #4A90FF;
+  /* Bright blue */
+  --ui-color-indicator-accent: #00D9FF;
+  /* Bright cyan */
+  --ui-color-indicator-neutral: #9AA0A8;
+  /* Neutral grey */
+
+  /* Glass and transparency - Apple Night Mode inspired */
+  --ui-glass-light: rgba(255, 255, 255, 0.05);
+  /* Light glass */
+  --ui-glass-medium: rgba(255, 255, 255, 0.08);
+  /* Medium glass */
+  --ui-glass-heavy: rgba(255, 255, 255, 0.12);
+  /* Heavy glass */
+
+  /* Surfaces - Deep pure black with glass effects */
+  --ui-layer-background: linear-gradient(180deg, #0B0D10 0%, #111418 50%, #0A0C0F 100%);
+  /* Hero gradient */
+  --ui-surface-background: #0B0D10;
+  /* Deep black background */
+  --ui-surface-panel: rgba(17, 20, 24, 0.60);
+  /* Dark glass panel */
+  --ui-surface-panel-strong: rgba(20, 23, 28, 0.75);
+  /* Stronger dark surface */
+  --ui-surface-floating: linear-gradient(180deg, rgba(17, 20, 24, 0.8), rgba(11, 13, 16, 0.7));
+  /* Floating dark glass */
+  --ui-surface-frosted: linear-gradient(180deg, rgba(17, 20, 24, 0.85), rgba(14, 17, 22, 0.75));
+  /* Frosted glass */
+  --ui-surface-neomorphic: linear-gradient(180deg, rgba(20, 23, 28, 0.9), rgba(14, 17, 22, 0.85));
+  /* Neomorphic surface */
+  --ui-surface-border: rgba(255, 255, 255, 0.07);
+  /* Subtle white border */
+  --ui-surface-border-strong: rgba(255, 255, 255, 0.12);
+  /* Stronger border */
+  --ui-surface-divider: rgba(255, 255, 255, 0.05);
+  /* Divider line */
+  --ui-surface-glow: rgba(74, 144, 255, 0.15);
+  /* Blue glow */
+  --ui-blur-surface: 18px;
+  /* Glass blur */
+  --ui-blur-floating: 25px;
+  /* Floating blur - higher for depth */
+
+  /* Shadows - Apple Night Mode premium depth */
+  --ui-shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.45);
+  /* Minimal shadow */
+  --ui-shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.55);
+  /* Small shadow */
+  --ui-shadow-md: 0 8px 20px rgba(0, 0, 0, 0.60);
+  /* Medium shadow */
+  --ui-shadow-lg: 0 15px 25px rgba(0, 0, 0, 0.70);
+  /* Large shadow */
+  --ui-shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.75);
+  /* Extra large shadow */
+  --ui-shadow-neo-sm: 8px 8px 16px rgba(0, 0, 0, 0.40), -8px -8px 16px rgba(44, 60, 86, 0.20);
+  /* Neo shadow */
+  --ui-shadow-neo-md: 12px 12px 28px rgba(0, 0, 0, 0.46), -12px -12px 28px rgba(50, 68, 96, 0.22);
+  /* Neo shadow */
+  --ui-shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset -1px -1px 0 rgba(0, 0, 0, 0.24);
+  /* Inset */
+  --ui-shadow-surface: var(--ui-shadow-md), var(--ui-shadow-inset);
+  /* Surface shadow */
+  --ui-shadow-floating: var(--ui-shadow-lg), var(--ui-shadow-inset);
+  /* Floating shadow */
+  --ui-shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.80), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  /* Glass shadow */
+  --ui-shadow-hero: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 20px 60px rgba(0, 0, 0, 0.85);
+  /* Hero shadow */
+
+  /* Gradients - Apple Night Mode inspired */
+  --ui-gradient-hero: linear-gradient(145deg, #0B0D10, #111418, #0A0C0F);
+  /* Deep hero linear */
+  --ui-gradient-card-glass: rgba(255, 255, 255, 0.05);
+  /* Card glass overlay */
+  --ui-gradient-button-primary: linear-gradient(90deg, #4A90FF, #357BFF);
+  /* Bright button */
+  --ui-gradient-button-hover: linear-gradient(90deg, #357BFF, #254ABF);
+  /* Darker button */
+  --ui-gradient-success: linear-gradient(135deg, #3DD68C, #2AB870);
+  /* Green gradient */
+  --ui-gradient-danger: linear-gradient(135deg, #FF6B6B, #E63946);
+  /* Red gradient */
+  --ui-gradient-warning: linear-gradient(135deg, #FFBF5A, #E6A540);
+  /* Orange gradient */
+  --ui-gradient-accent: linear-gradient(135deg, #4A90FF, #00D9FF);
+  /* Blue to cyan */
+  --ui-gradient-card-surface: linear-gradient(135deg, rgba(17, 20, 24, 0.8), rgba(14, 17, 22, 0.6));
+  /* Card surface */
+  --ui-gradient-blue-mint: linear-gradient(135deg, #4A90FF, #00D9FF);
+  /* Blue to cyan */
+  --ui-gradient-soft-glow: radial-gradient(circle at center, rgba(74, 144, 255, 0.15), transparent 60%);
+  /* Soft glow */
+  --ui-gradient-dark-mode: linear-gradient(180deg, #0B0D10 0%, #111418 48%, #0A0C0F 100%);
+  /* Dark mode hero */
+  --ui-gradient-panel: rgba(17, 20, 24, 0.7);
+  /* Panel gradient */
+  --ui-gradient-accent-glow: radial-gradient(circle at center, rgba(74, 144, 255, 0.20), transparent 62%);
+  /* Accent glow */
+  --ui-gradient-button-secondary: linear-gradient(135deg, #00D9FF, #4A90FF);
+  /* Cyan to blue */
+
+  /* Focus and outline */
+  --ui-focus-ring: 0 0 0 4px rgba(74, 144, 255, 0.22);
+  /* Blue focus ring */
 }
+
 
 [data-contrast='high'] {
   --ui-surface-border: rgb(6 54 119 / 42%);
@@ -203,10 +313,17 @@
 }
 
 [data-theme='dark'][data-contrast='high'] {
-  --ui-surface-border: rgb(155 196 241 / 34%);
-  --ui-surface-border-strong: rgb(155 196 241 / 56%);
-  --ui-color-text-secondary: #d2e5f9;
-  --ui-color-text-tertiary: #bdd2e8;
+  /* Apple Night Mode with high contrast enhancement */
+  --ui-surface-border: rgba(255, 255, 255, 0.18);
+  /* Much higher contrast */
+  --ui-surface-border-strong: rgba(255, 255, 255, 0.28);
+  /* Even stronger */
+  --ui-color-text-secondary: #E0E4E8;
+  /* Much lighter secondary text */
+  --ui-color-text-tertiary: #C4CAD2;
+  /* Much lighter tertiary text */
+  --ui-focus-ring: 0 0 0 4px rgba(74, 144, 255, 0.35);
+  /* More visible focus ring */
 }
 
 [data-text-size='large'] {

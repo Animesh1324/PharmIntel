@@ -5,7 +5,6 @@
  */
 
 import React, { useEffect, useState } from 'react';
-import { isDatabaseInitialized } from '../../db/init';
 import LoadingPlaceholder from '../../shared/LoadingPlaceholder';
 import styles from './DatabaseLoader.module.css';
 import { logger } from '../../utils/logger';
@@ -25,6 +24,8 @@ export const DatabaseLoader: React.FC<DatabaseLoaderProps> = ({ children }) => {
   useEffect(() => {
     const initDb = async () => {
       try {
+        const { isDatabaseInitialized } = await import('../../db/init');
+
         // Wait for database initialization promise stored on window
         const win = window as WindowWithDbInit;
         const promise = win.__databaseInitPromise;

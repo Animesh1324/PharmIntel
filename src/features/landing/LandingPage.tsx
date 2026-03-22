@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { memo, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { GlassCard, NeoButton } from '../../ui-kit';
 import styles from './LandingPage.module.css';
@@ -124,5 +124,5 @@ const LandingPage: React.FC = () => {
   );
 };
 
-export default LandingPage;
+export default memo(LandingPage);
 

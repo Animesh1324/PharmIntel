@@ -18,6 +18,9 @@ try {
   
   // Remove existing database if it exists
   if (fs.existsSync(dbPath)) {
+    const backupPath = `${dbPath}.bak-${Date.now()}`;
+    fs.copyFileSync(dbPath, backupPath);
+    console.log(`💾 Backup created: ${backupPath}`);
     console.log('🗑️  Removing existing database...');
     fs.unlinkSync(dbPath);
   }

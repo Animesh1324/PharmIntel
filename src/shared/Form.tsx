@@ -1,4 +1,4 @@
-import React, { type InputHTMLAttributes, type ReactNode } from 'react';
+import React, { memo, type InputHTMLAttributes, type ReactNode } from 'react';
 
 export interface FormFieldProps {
   label?: string;
@@ -19,7 +19,7 @@ export interface FormInputProps extends InputHTMLAttributes<HTMLInputElement> {
  * Form Field Wrapper Component
  * Handles label, error messages, and hint text
  */
-export const FormField: React.FC<FormFieldProps> = ({
+const FormFieldComponent: React.FC<FormFieldProps> = ({
   label,
   error,
   hint,
@@ -41,19 +41,20 @@ export const FormField: React.FC<FormFieldProps> = ({
   );
 };
 
+export const FormField = memo(FormFieldComponent);
+
 /**
  * Form Input Component
  * Combines input with label and error handling
  */
-export const FormInput = React.forwardRef<HTMLInputElement, FormInputProps>(
+const FormInputComponent = React.forwardRef<HTMLInputElement, FormInputProps>(
   ({ label, error, hint, isRequired, className, ...props }, ref) => {
+    const inputClasses = `form-input ${error ? 'form-input--error' : ''} ${className || ''}`.trim();
     return (
       <FormField label={label} error={error} hint={hint} isRequired={isRequired}>
         <input
           ref={ref}
-          className={`form-input ${error ? 'form-input--error' : ''} ${className || ''}`}
-          {/* eslint-disable-next-line jsx-a11y/aria-proptypes */}
-          aria-invalid={Boolean(error)}
+          className={inputClasses}
           aria-describedby={error ? `${props.id}-error` : hint ? `${props.id}-hint` : undefined}
           {...props}
         />
@@ -62,7 +63,9 @@ export const FormInput = React.forwardRef<HTMLInputElement, FormInputProps>(
   }
 );
 
-FormInput.displayName = 'FormInput';
+FormInputComponent.displayName = 'FormInput';
+
+export const FormInput = memo(FormInputComponent);
 
 /**
  * Form Wrapper Component
@@ -72,14 +75,17 @@ export interface FormProps extends React.FormHTMLAttributes<HTMLFormElement> {
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
 }
 
-export const Form: React.FC<FormProps> = ({ className, children, ...props }) => {
+const FormComponent: React.FC<FormProps> = ({ className, children, ...props }) => {
+  const formClasses = `form ${className || ''}`.trim();
   return (
-    <form className={`form ${className || ''}`} {...props}>
+    <form className={formClasses} {...props}>
       {children}
     </form>
   );
 };
 
-Form.displayName = 'Form';
+FormComponent.displayName = 'Form';
+
+export const Form = memo(FormComponent);
 
 export default Form;

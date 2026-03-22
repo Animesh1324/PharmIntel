@@ -2,9 +2,25 @@ import React, { useState, useEffect } from 'react';
 import type { User, AuthContextType } from './authService';
 import { firebaseAuthService } from './authService';
 import { AuthContext } from './AuthContextValue';
-import { firebaseUserDataService } from '../ai-insights/firebaseUserDataService';
-import { passkeyLoginService } from './passkeyLoginService';
 import { logger } from '../../utils/logger';
+
+let passkeyServicePromise: Promise<typeof import('./passkeyLoginService')> | null = null;
+const loadPasskeyService = async () => {
+  if (!passkeyServicePromise) {
+    passkeyServicePromise = import('./passkeyLoginService');
+  }
+
+  return passkeyServicePromise;
+};
+
+let userDataSyncServicePromise: Promise<typeof import('../ai-insights/firebaseUserDataService')> | null = null;
+const loadUserDataSyncService = async () => {
+  if (!userDataSyncServicePromise) {
+    userDataSyncServicePromise = import('../ai-insights/firebaseUserDataService');
+  }
+
+  return userDataSyncServicePromise;
+};
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
@@ -14,6 +30,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   // Listen to Firebase auth state changes
   useEffect(() => {
     let disposed = false;
+    const initTimeoutId = globalThis.setTimeout(() => {
+      if (!disposed) {
+        setLoading(false);
+      }
+    }, 4000);
 
     firebaseAuthService
       .finalizeGoogleRedirectSignIn()
@@ -35,8 +56,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return;
       }
 
-      passkeyLoginService
-        .getActiveSessionUser()
+      loadPasskeyService()
+        .then(({ passkeyLoginService }) => passkeyLoginService.getActiveSessionUser())
         .then((sessionUser) => {
           if (sessionUser) {
             setUser({
@@ -63,25 +84,29 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     return () => {
       disposed = true;
+      globalThis.clearTimeout(initTimeoutId);
       unsubscribe();
     };
   }, []);
 
-  // Sync user data to Firebase when user changes
+  // Sync user data only after authentication, so login screens stay light.
   useEffect(() => {
     if (user) {
-      // User logged in - sync all local data to Firebase
-      firebaseUserDataService.syncAllDataOnLogin().catch((err) => {
-        logger.error('Failed to sync data on login:', { err });
-      });
+      loadUserDataSyncService()
+        .then(({ firebaseUserDataService }) => firebaseUserDataService.syncAllDataOnLogin())
+        .catch((err) => {
+          logger.error('Failed to sync data on login:', { err });
+        });
     } else {
-      // User logged out - unsubscribe from listeners
-      firebaseUserDataService.unsubscribeAll();
+      loadUserDataSyncService()
+        .then(({ firebaseUserDataService }) => firebaseUserDataService.unsubscribeAll())
+        .catch(() => {
+          // Ignore teardown race during startup.
+        });
     }
   }, [user]);
 
   const login = async (email: string, password: string) => {
-    setLoading(true);
     setError(null);
     try {
       const userData = await firebaseAuthService.signin(email, password);
@@ -90,13 +115,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const error = err instanceof Error ? err : new Error('Login failed');
       setError(error);
       throw error;
-    } finally {
-      setLoading(false);
     }
   };
 
   const signup = async (email: string, password: string, name: string) => {
-    setLoading(true);
     setError(null);
     try {
       const userData = await firebaseAuthService.signup(email, password, name);
@@ -105,8 +127,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const error = err instanceof Error ? err : new Error('Signup failed');
       setError(error);
       throw error;
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -116,7 +136,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     name: string;
     createdAt: string;
   }) => {
-    setLoading(true);
     setError(null);
     try {
       const userData: User = {
@@ -130,13 +149,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const error = err instanceof Error ? err : new Error('Passkey login failed');
       setError(error);
       throw error;
-    } finally {
-      setLoading(false);
     }
   };
 
   const loginWithGoogle = async () => {
-    setLoading(true);
     setError(null);
     try {
       const userData = await firebaseAuthService.signInWithGoogle();
@@ -145,8 +161,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const error = err instanceof Error ? err : new Error('Google sign-in failed');
       setError(error);
       throw error;
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -154,6 +168,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setLoading(true);
     setError(null);
     try {
+      const { passkeyLoginService } = await loadPasskeyService();
       await passkeyLoginService.logoutSession();
       await firebaseAuthService.signout();
       setUser(null);

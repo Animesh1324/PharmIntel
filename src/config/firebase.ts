@@ -21,6 +21,27 @@ const firebaseMessagingSenderId = readEnv('VITE_FIREBASE_MESSAGING_SENDER_ID');
 const firebaseAppId = readEnv('VITE_FIREBASE_APP_ID');
 const firebaseMeasurementId = readEnv('VITE_FIREBASE_MEASUREMENT_ID');
 
+type FirebaseSingletonCache = {
+  app?: FirebaseApp;
+  auth?: Auth;
+  db?: Firestore;
+  googleProvider?: GoogleAuthProvider;
+  authEmulatorConnected?: boolean;
+  firestoreEmulatorConnected?: boolean;
+};
+
+const FIREBASE_SINGLETON_KEY = '__pharmaintelFirebaseSingleton__';
+
+const getSingletonCache = (): FirebaseSingletonCache => {
+  const globalScope = globalThis as typeof globalThis & { [FIREBASE_SINGLETON_KEY]?: FirebaseSingletonCache };
+
+  if (!globalScope[FIREBASE_SINGLETON_KEY]) {
+    globalScope[FIREBASE_SINGLETON_KEY] = {};
+  }
+
+  return globalScope[FIREBASE_SINGLETON_KEY] as FirebaseSingletonCache;
+};
+
 // Validate Firebase configuration
 const requiredEnvVars = [
   { key: 'VITE_FIREBASE_API_KEY', value: firebaseApiKey },
@@ -34,7 +55,7 @@ const missingVars = requiredEnvVars.filter(({ value }) => !value || value.includ
 const authDomainLooksValid =
   firebaseAuthDomain.endsWith('.firebaseapp.com') || firebaseAuthDomain.endsWith('.web.app');
 
-if (import.meta.env.PROD && (missingVars.length > 0 || !authDomainLooksValid)) {
+if (missingVars.length > 0 || !authDomainLooksValid) {
   const errorMessage = `
 🔥 Firebase Configuration Error 🔥
 
@@ -47,6 +68,15 @@ Check your environment configuration and restart the server.
 `;
   logger.error(errorMessage);
   throw new Error('Firebase configuration is invalid. Check environment variables.');
+}
+
+if (import.meta.env.DEV && typeof window !== 'undefined') {
+  const host = window.location.hostname;
+  if (host === 'localhost' || host === '127.0.0.1') {
+    logger.info(
+      'Firebase auth running on localhost. If login fails, add this origin in Firebase Console > Authentication > Settings > Authorized domains.'
+    );
+  }
 }
 
 const firebaseConfig = {
@@ -63,7 +93,12 @@ if (import.meta.env.DEV) {
   logger.debug('Firebase init config', { projectId: firebaseProjectId, authDomain: firebaseAuthDomain });
 }
 
-const app: FirebaseApp = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
+const singleton = getSingletonCache();
+
+const app: FirebaseApp =
+  singleton.app ??
+  (getApps().length > 0 ? getApp() : initializeApp(firebaseConfig));
+singleton.app = app;
 if (import.meta.env.DEV) {
   logger.debug('Firebase initialized', { projectId: firebaseProjectId });
 }
@@ -71,30 +106,59 @@ if (import.meta.env.DEV) {
 setLogLevel(import.meta.env.DEV ? 'debug' : 'error');
 
 // Initialize Firebase Authentication
-export const auth: Auth = getAuth(app);
+export const auth: Auth = singleton.auth ?? getAuth(app);
+singleton.auth = auth;
 
 // Reuse a single Google provider instance with explicit scopes.
-export const googleAuthProvider = new GoogleAuthProvider();
-googleAuthProvider.setCustomParameters({
-  prompt: 'select_account',
-});
-googleAuthProvider.addScope('email');
-googleAuthProvider.addScope('profile');
+export const googleAuthProvider =
+  singleton.googleProvider ??
+  (() => {
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({
+      prompt: 'select_account',
+    });
+    provider.addScope('email');
+    provider.addScope('profile');
+    singleton.googleProvider = provider;
+    return provider;
+  })();
 
-// Initialize Firestore
-export const db: Firestore = initializeFirestore(app, {
-  ignoreUndefinedProperties: true,
-});
+function connectEmulatorsIfEnabled(): void {
+  if (import.meta.env.DEV && import.meta.env['VITE_FIREBASE_USE_EMULATORS'] === 'true') {
+    try {
+      if (!singleton.authEmulatorConnected) {
+        connectAuthEmulator(auth, 'http://localhost:9099', { disableWarnings: true });
+        singleton.authEmulatorConnected = true;
+      }
 
-// Use emulators in development only when explicitly enabled.
-if (import.meta.env.DEV && import.meta.env['VITE_FIREBASE_USE_EMULATORS'] === 'true') {
-  try {
-    connectAuthEmulator(auth, 'http://localhost:9099', { disableWarnings: true });
-    connectFirestoreEmulator(db, 'localhost', 8080);
-    logger.info('Connected to Firebase emulators');
-  } catch {
-    // Emulator already connected - silently ignore
+      logger.info('Connected auth emulator');
+    } catch {
+      // Emulator already connected - silently ignore
+    }
   }
+}
+
+connectEmulatorsIfEnabled();
+
+export function getDb(): Firestore {
+  if (!singleton.db) {
+    singleton.db = initializeFirestore(app, {
+      ignoreUndefinedProperties: true,
+    });
+
+    if (import.meta.env.DEV && import.meta.env['VITE_FIREBASE_USE_EMULATORS'] === 'true') {
+      try {
+        if (!singleton.firestoreEmulatorConnected) {
+          connectFirestoreEmulator(singleton.db, 'localhost', 8080);
+          singleton.firestoreEmulatorConnected = true;
+        }
+      } catch {
+        // Emulator already connected - silently ignore
+      }
+    }
+  }
+
+  return singleton.db;
 }
 
 export default app;

@@ -1,5 +1,3 @@
-import { OpenAI } from 'openai';
-
 // Gemini 3 Pro - Enhanced OCR Service
 // Handles: Preprocessing -> OCR -> Structured Extraction -> Confidence Scoring
 
@@ -51,7 +49,9 @@ export class PharmaOCRService {
       return this.parseAIResponse(completion);
     } catch (error) {
       console.error('OCR Service Failed:', error);
-      throw new Error('Failed to analyze prescription. Please try a clearer image.');
+      throw new Error('Failed to analyze prescription. Please try a clearer image.', {
+        cause: error,
+      });
     }
   }
 
@@ -62,6 +62,7 @@ export class PharmaOCRService {
   }
 
   private async callVisionModel(imageBase64: string): Promise<string> {
+    void imageBase64;
     // This would connect to your backend or OpenAI Proxy
     // Simulating a structured response for development if API is not set
     
@@ -86,7 +87,7 @@ export class PharmaOCRService {
         confidence: 0.92, // Mock score
         extractedData: data
       };
-    } catch (e) {
+    } catch {
       return {
         rawText: jsonString,
         confidence: 0.0,

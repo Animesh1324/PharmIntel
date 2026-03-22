@@ -173,6 +173,9 @@ class DailyMedService {
       }
 
       const data = response.data?.[0];
+      if (!data) {
+        return null;
+      }
 
       // Process packaging information
       const packaging = data.packaging?.map((p) => ({

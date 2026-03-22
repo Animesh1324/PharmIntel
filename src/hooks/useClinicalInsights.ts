@@ -1,8 +1,8 @@
 import { clinicalEngine } from '../services/intelligence';
-import { Medicine } from '../services/intelligence';
+import type { Medicine, PatientProfile } from '../services/intelligence';
 
 // Use this hook in components to get real-time clinical analysis
-export const useClinicalInsights = (medicines: Medicine[], patientProfile: any) => {
+export const useClinicalInsights = (medicines: Medicine[], patientProfile: PatientProfile) => {
   try {
     const analysis = clinicalEngine.analyzeSafety(medicines, patientProfile);
     return {

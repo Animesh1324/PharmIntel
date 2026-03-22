@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
 import PageWrapper from '../../shared/PageWrapper';
@@ -7,6 +7,27 @@ import { useAuth } from './useAuth';
 import { GoogleSignInButton } from './GoogleSignInButton';
 import styles from './AuthPage.module.css';
 import { logger } from '../../utils/logger';
+
+const trustBadges = [
+  'Protected by Firebase auth',
+  'Private user profile',
+  'Adaptive light and dark mode',
+] as const;
+
+const trustPanels = [
+  {
+    label: 'Onboarding',
+    title: 'Set up your workspace in minutes',
+    text: 'Create an account once and keep your medicine comparisons, analytics, and saved flows in one calm environment.',
+    meta: 'Structured for daily teams',
+  },
+  {
+    label: 'Trust',
+    title: 'Clear signals from first login',
+    text: 'The interface uses premium spacing, readable hierarchy, and familiar clinical blue cues for fast orientation.',
+    meta: 'Accessibility-first defaults',
+  },
+] as const;
 
 const SignupPage: React.FC = () => {
   const { t } = useTranslation();
@@ -28,7 +49,7 @@ const SignupPage: React.FC = () => {
     }
   }, [isAuthenticated, navigate]);
 
-  const handleSubmit = async (event: React.FormEvent) => {
+  const handleSubmit = useCallback(async (event: React.FormEvent) => {
     event.preventDefault();
     setError(null);
 
@@ -73,56 +94,54 @@ const SignupPage: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [confirmPassword, displayName, email, navigate, password, signup, t]);
 
   const errorMessage = error || authError?.message || null;
-  const passwordsMatch = password === confirmPassword && password.length > 0;
-  const passwordMeetsLength = password.length >= 6;
-  const confirmStateClass =
-    confirmPassword.length > 0
-      ? passwordsMatch
-        ? styles['inputValid']
-        : styles['inputInvalid']
-      : '';
-  const trustBadges = [
-    'Protected by Firebase auth',
-    'Private user profile',
-    'Adaptive light and dark mode',
-  ];
-  const trustPanels = [
-    {
-      label: 'Onboarding',
-      title: 'Set up your workspace in minutes',
-      text: 'Create an account once and keep your medicine comparisons, analytics, and saved flows in one calm environment.',
-      meta: 'Structured for daily teams',
-    },
-    {
-      label: 'Trust',
-      title: 'Clear signals from first login',
-      text: 'The interface uses premium spacing, readable hierarchy, and familiar clinical blue cues for fast orientation.',
-      meta: 'Accessibility-first defaults',
-    },
-  ];
-  const passwordStatus = [
-    {
-      label: t('auth.errors.weakPassword'),
-      stateClass: passwordMeetsLength ? styles['helperItemValid'] : styles['helperItemInvalid'],
-    },
-    {
-      label:
-        confirmPassword.length > 0
-          ? passwordsMatch
-            ? 'Passwords match'
-            : t('auth.errors.passwordMismatch')
-          : 'Confirm your password to validate the account setup.',
-      stateClass:
-        confirmPassword.length === 0
-          ? ''
-          : passwordsMatch
-            ? styles['helperItemValid']
-            : styles['helperItemInvalid'],
-    },
-  ];
+  const passwordsMatch = useMemo(
+    () => password === confirmPassword && password.length > 0,
+    [confirmPassword, password]
+  );
+  const passwordMeetsLength = useMemo(() => password.length >= 6, [password.length]);
+  const confirmStateClass = useMemo(
+    () =>
+      confirmPassword.length > 0
+        ? passwordsMatch
+          ? styles['inputValid']
+          : styles['inputInvalid']
+        : '',
+    [confirmPassword.length, passwordsMatch]
+  );
+  const passwordStatus = useMemo(
+    () => [
+      {
+        label: t('auth.errors.weakPassword'),
+        stateClass: passwordMeetsLength ? styles['helperItemValid'] : styles['helperItemInvalid'],
+      },
+      {
+        label:
+          confirmPassword.length > 0
+            ? passwordsMatch
+              ? 'Passwords match'
+              : t('auth.errors.passwordMismatch')
+            : 'Confirm your password to validate the account setup.',
+        stateClass:
+          confirmPassword.length === 0
+            ? ''
+            : passwordsMatch
+              ? styles['helperItemValid']
+              : styles['helperItemInvalid'],
+      },
+    ],
+    [confirmPassword.length, passwordMeetsLength, passwordsMatch, t]
+  );
+
+  const togglePasswordVisibility = useCallback(() => {
+    setShowPassword((current) => !current);
+  }, []);
+
+  const toggleConfirmPasswordVisibility = useCallback(() => {
+    setShowConfirmPassword((current) => !current);
+  }, []);
 
   return (
     <PageWrapper fullWidth>
@@ -246,7 +265,7 @@ const SignupPage: React.FC = () => {
                     <button
                       type="button"
                       className={styles['toggleButton']}
-                      onClick={() => setShowPassword((current) => !current)}
+                      onClick={togglePasswordVisibility}
                       aria-label={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}
                       disabled={loading || authLoading}
                     >
@@ -275,7 +294,7 @@ const SignupPage: React.FC = () => {
                     <button
                       type="button"
                       className={styles['toggleButton']}
-                      onClick={() => setShowConfirmPassword((current) => !current)}
+                      onClick={toggleConfirmPasswordVisibility}
                       aria-label={showConfirmPassword ? t('auth.hidePassword') : t('auth.showPassword')}
                       disabled={loading || authLoading}
                     >

@@ -11,6 +11,7 @@ const mockData = JSON.parse(
 export default defineConfig({
   resolve: {
     alias: {
+      'better-sqlite3': path.resolve(__dirname, 'src/shims/better-sqlite3.ts'),
       '@': path.resolve(__dirname, 'src'),
       '@components': path.resolve(__dirname, 'src/shared'),
       '@features': path.resolve(__dirname, 'src/features'),
@@ -203,7 +204,8 @@ export default defineConfig({
   ],
   build: {
     target: 'esnext',
-    minify: 'terser',
+    minify: 'esbuild',
+    cssMinify: 'esbuild',
     rollupOptions: {
       input: {
         main: path.resolve(__dirname, 'index.html'),
@@ -219,6 +221,46 @@ export default defineConfig({
             if (id.includes('react') || id.includes('react-dom') || id.includes('react-router') || id.includes('i18next')) {
               return 'vendor';
             }
+
+            if (
+              id.includes('node_modules/@firebase/auth') ||
+              id.includes('node_modules/firebase/auth')
+            ) {
+              return 'vendor-firebase-auth';
+            }
+
+            if (
+              id.includes('node_modules/@firebase/firestore') ||
+              id.includes('node_modules/firebase/firestore')
+            ) {
+              return 'vendor-firebase-db';
+            }
+
+            if (
+              id.includes('node_modules/@firebase/') ||
+              id.includes('/firebase/') ||
+              id.includes('node_modules/firebase')
+            ) {
+              return 'vendor-firebase-core';
+            }
+
+            if (
+              id.includes('node_modules/openai') ||
+              id.includes('node_modules/jspdf') ||
+              id.includes('node_modules/html2canvas') ||
+              id.includes('node_modules/html5-qrcode')
+            ) {
+              return 'vendor-heavy';
+            }
+
+            if (id.includes('node_modules/@simplewebauthn')) {
+              return 'vendor-auth';
+            }
+
+            if (id.includes('node_modules/uuid') || id.includes('node_modules/dompurify')) {
+              return 'vendor-utils';
+            }
+
             return 'vendor-other';
           }
           if (id.includes('features/utils')) {

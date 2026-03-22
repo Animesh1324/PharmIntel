@@ -242,6 +242,19 @@ export interface PrescriptionAnalysisReport {
   check_7_lifestyle_optimization: Check7LifestylePlan;
   check_8_clinical_monitoring: Check8ClinicalMonitoring;
 
+  // Optional enrichments from enhancer/post-processing layers
+  monitoring_recommendations?: MonitoringRecommendations;
+  diet_precaution_engine?: {
+    per_medicine: unknown[];
+    aggregated: {
+      summary: string;
+      avoidFoods: string[];
+      recommendedFoods: string[];
+      hydrationAdvice?: string[];
+      lifestylePrecautions?: string[];
+    };
+  };
+
   overall_summary: OverallSummary;
 }
 

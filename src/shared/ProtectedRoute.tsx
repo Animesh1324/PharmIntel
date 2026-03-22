@@ -21,7 +21,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ component: Component })
     return <LoadingPlaceholder />;
   }
 
-  return isAuthenticated ? <Component /> : <Navigate to="/landing" replace />;
+  return isAuthenticated ? <Component /> : <Navigate to="/login" replace />;
 };
 
 export default ProtectedRoute;

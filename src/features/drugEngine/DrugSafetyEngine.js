@@ -37,10 +37,13 @@ function frequencyFactor(frequency = '') {
 export function analyzeDrugSafety({ mappedMedicines = [], patientProfile = {}, history = [] } = {}) {
   const alerts = [];
   const activeTherapyClasses = new Map();
-  const foodPrecautions = buildPrescriptionFoodPrecautions(mappedMedicines);
+  const safeMedicines = Array.isArray(mappedMedicines) ? mappedMedicines : [];
+  const safeHistory = Array.isArray(history) ? history : [];
+  const normalizedProfile = patientProfile && typeof patientProfile === 'object' ? patientProfile : {};
+  const foodPrecautions = buildPrescriptionFoodPrecautions(safeMedicines);
   let overdoseRiskFlags = 0;
 
-  mappedMedicines.forEach((medicine) => {
+  safeMedicines.forEach((medicine) => {
     const drug = getDrugById(medicine.drugId || medicine.id);
     if (!drug) {
       return;
@@ -49,7 +52,7 @@ export function analyzeDrugSafety({ mappedMedicines = [], patientProfile = {}, h
     const therapyClass = drug.therapyClass || 'Unknown';
     activeTherapyClasses.set(therapyClass, [...(activeTherapyClasses.get(therapyClass) || []), drug.genericName]);
 
-    const allergyConflict = (patientProfile.allergies || []).some((allergy) =>
+    const allergyConflict = (normalizedProfile.allergies || []).some((allergy) =>
       drug.contraindications?.some((item) => item.toLowerCase().includes(String(allergy).toLowerCase()))
     );
 
@@ -62,7 +65,7 @@ export function analyzeDrugSafety({ mappedMedicines = [], patientProfile = {}, h
       });
     }
 
-    if (patientProfile.age >= 65 && drug.sideEffects?.serious?.length) {
+    if ((Number(normalizedProfile.age) || 0) >= 65 && drug.sideEffects?.serious?.length) {
       alerts.push({
         type: 'geriatric',
         severity: 'moderate',
@@ -71,7 +74,7 @@ export function analyzeDrugSafety({ mappedMedicines = [], patientProfile = {}, h
       });
     }
 
-    if (patientProfile.isPregnant && drug.contraindications?.some((item) => String(item).toLowerCase().includes('pregnan'))) {
+    if (Boolean(normalizedProfile.isPregnant) && drug.contraindications?.some((item) => String(item).toLowerCase().includes('pregnan'))) {
       alerts.push({
         type: 'pregnancy',
         severity: 'high',
@@ -104,7 +107,7 @@ export function analyzeDrugSafety({ mappedMedicines = [], patientProfile = {}, h
     }
   });
 
-  const interactions = checkDrugInteractions(mappedMedicines);
+  const interactions = checkDrugInteractions(safeMedicines) || [];
   interactions.forEach((interaction) => {
     alerts.push({
       type: 'interaction',
@@ -114,7 +117,7 @@ export function analyzeDrugSafety({ mappedMedicines = [], patientProfile = {}, h
     });
   });
 
-  const adherenceRisk = history.length >= 3 ? 12 : 0;
+  const adherenceRisk = safeHistory.length >= 3 ? 12 : 0;
   const foodRisk = foodPrecautions.perMedicine.reduce((sum, item) => {
     const hasAlcoholWarning = String(item.guidance.alcoholWarning || '').toLowerCase().includes('avoid');
     return sum + (hasAlcoholWarning ? 4 : 1);

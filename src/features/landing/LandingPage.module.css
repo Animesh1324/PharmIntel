@@ -11,9 +11,8 @@
   background:
     radial-gradient(circle at 14% 18%, rgb(118 186 255 / 30%), transparent 40%),
     radial-gradient(circle at 82% 22%, rgb(86 226 206 / 22%), transparent 42%),
-    radial-gradient(circle at 48% 62%, rgb(255 255 255 / 16%), transparent 48%),
     linear-gradient(160deg, #0f1d2d 0%, #132a44 42%, #194a6a 100%);
-  box-shadow: var(--shadow-xl);
+  box-shadow: var(--shadow-md);
 }
 
 .ambient {
@@ -23,7 +22,7 @@
     radial-gradient(circle at 46% 34%, rgb(255 255 255 / 20%), transparent 42%),
     radial-gradient(circle at 30% 70%, rgb(140 214 255 / 22%), transparent 44%),
     radial-gradient(circle at 72% 68%, rgb(73 216 203 / 18%), transparent 46%);
-  filter: blur(10px);
+  filter: blur(6px);
   animation: pulse 4s ease-in-out infinite;
 }
 
@@ -60,7 +59,7 @@
   display: grid;
   place-items: center;
   -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(8px);
 }
 
 .cross {
@@ -132,6 +131,8 @@
 .capabilitySection {
   display: grid;
   gap: 20px;
+  content-visibility: auto;
+  contain-intrinsic-size: 720px;
 }
 
 .sectionHeader h2 {
@@ -178,6 +179,7 @@
 }
 
 @keyframes pulse {
+
   0%,
   100% {
     opacity: 0.62;
@@ -189,6 +191,7 @@
 }
 
 @keyframes float {
+
   0%,
   100% {
     transform: translateY(0);
@@ -199,7 +202,7 @@
   }
 }
 
-@media (width <= 800px) {
+@media (width <=800px) {
   .actions {
     grid-template-columns: 1fr;
   }
@@ -208,4 +211,3 @@
     grid-template-columns: 1fr;
   }
 }
-

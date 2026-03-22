@@ -1,4 +1,7 @@
 import React, { useEffect, useState } from 'react';
+// LEGACY FILE NOTICE:
+// This file is intentionally kept for reference/backward comparison.
+// Active implementation is `PrescriptionUploadScreen.jsx` in the same folder.
 import { analyzePrescription, getPrescriptionHistory, savePrescriptionAnalysis, uploadPrescription } from '../../api/index.js';
 import { GlassCard, NeoButton } from '../../ui/index.js';
 import PrescriptionCamera from './PrescriptionCamera.jsx';

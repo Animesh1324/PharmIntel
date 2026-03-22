@@ -81,17 +81,6 @@ class OpenAIProxyClient {
   }
 
   /**
-   * Analyze image (Specific alias for vision tasks)
-   */
-  async analyzeImage(params: {
-    model: string;
-    messages: Array<{ role: string; content: string | Array<{ type: string; text?: string; image_url?: { url: string } }> }>;
-    max_tokens?: number;
-  }) {
-    return this.makeRequest('chat/completions', params);
-  }
-
-  /**
    * Transcribe audio (for OCR from images)
    */
   async createTranscription(params: {

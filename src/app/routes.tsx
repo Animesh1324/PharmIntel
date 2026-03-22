@@ -3,22 +3,23 @@ import { lazy } from 'react';
 import type { RouteObject } from 'react-router-dom';
 import LazyLoad from '../shared/LazyLoad';
 import ProtectedRoute from '../shared/ProtectedRoute';
+import DatabaseLoader from '../features/db/DatabaseLoader';
 
 // Eager imports for critical pages
-import HomePage from '../features/home/HomePage';
 import NotFoundPage from '../features/not-found/NotFoundPage';
-import LoginPage from '../features/auth/LoginPage';
-import SignupPage from '../features/auth/SignupPage';
 import PasskeyManagementPage from '../features/auth/PasskeyManagementPage';
 import PrivacyPolicyPage from '../features/legal/PrivacyPolicyPage';
 import TermsOfServicePage from '../features/legal/TermsOfServicePage';
 import SplashScreen from '../screens/SplashScreen.jsx';
 import LandingPage from '../features/landing/LandingPage';
-import DashboardPage from '../features/dashboard/DashboardPage';
-import ArticlesScreen from '../features/articles/ArticlesScreen';
-import ArticleDetailScreen from '../features/articles/ArticleDetailScreen';
 
 // Lazy imports for better code splitting
+const LoginPage = lazy(() => import('../features/auth/LoginPage'));
+const SignupPage = lazy(() => import('../features/auth/SignupPage'));
+const HomePage = lazy(() => import('../features/home/HomePage'));
+const DashboardPage = lazy(() => import('../features/dashboard/DashboardPage'));
+const ArticlesScreen = lazy(() => import('../features/articles/ArticlesScreen'));
+const ArticleDetailScreen = lazy(() => import('../features/articles/ArticleDetailScreen'));
 const MedicinesPage = lazy(() => import('../features/medicines/MedicinesPage'));
 const MedicineSearchPage = lazy(() => import('../features/medicine-search/MedicineSearchPage'));
 const MedicineDetailsPage = lazy(() => import('../features/medicine-details/MedicineDetailsPage'));
@@ -37,7 +38,13 @@ const ProductScanScreen = lazy(() => import('../features/productScanner/ProductS
  * Helper component to create protected lazy-loaded routes
  */
 const ProtectedLazyRoute: React.FC<{ component: React.ComponentType }> = ({ component: Component }) => (
-  <ProtectedRoute component={() => <LazyLoad component={Component} />} />
+  <ProtectedRoute
+    component={() => (
+      <DatabaseLoader>
+        <LazyLoad component={Component} />
+      </DatabaseLoader>
+    )}
+  />
 );
 
 /**
@@ -58,11 +65,11 @@ export const routes: RouteObject[] = [
   },
   {
     path: '/login',
-    element: <LoginPage />,
+    element: <LazyLoad component={LoginPage} />,
   },
   {
     path: '/signup',
-    element: <SignupPage />,
+    element: <LazyLoad component={SignupPage} />,
   },
   {
     path: '/account/passkeys',
@@ -78,11 +85,11 @@ export const routes: RouteObject[] = [
   },
   {
     path: '/articles',
-    element: <ArticlesScreen />,
+    element: <LazyLoad component={ArticlesScreen} />,
   },
   {
     path: '/articles/:articleId',
-    element: <ArticleDetailScreen />,
+    element: <LazyLoad component={ArticleDetailScreen} />,
   },
 
   // Protected routes (require authentication)

@@ -52,7 +52,6 @@ export class PrescriptionOCRService {
         return this.callVisionAPI(base64Image, file.type, attempt);
       }, 2);
 
-    /* eslint-disable @typescript-eslint/no-explicit-any */
       // Post-process and validate results
       return this.postProcessResults(extractionResult);
 
@@ -89,7 +88,6 @@ export class PrescriptionOCRService {
   private async fileToBase64(file: File): Promise<string> {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
-      reader.readAsDataURL(file);
       reader.onload = () => {
         const result = reader.result as string;
         if (!result) {
@@ -105,6 +103,7 @@ export class PrescriptionOCRService {
         resolve(base64);
       };
       reader.onerror = (error) => reject(error);
+      reader.readAsDataURL(file);
     });
   }
 
@@ -114,7 +113,7 @@ export class PrescriptionOCRService {
   private async callVisionAPI(
     base64Image: string,
     mimeType: string,
-    attempt: number
+    _attempt: number
   ): Promise<PrescriptionExtractionResult> {
     const systemPrompt = `You are Gemini 3 Pro Medical Vision, an expert clinical AI for Indian Healthcare. 
 Your task is to extract prescription details with 100% accuracy and provide clinical reasoning.
@@ -172,9 +171,10 @@ CRITICAL RULES:
 }`;
 
     try {
-      const response = await this.withTimeout(
-        // @ts-ignore
-        openaiProxy.analyzeImage({
+      const response = await this.withTimeout<{
+        choices: Array<{ message?: { content?: string } }>;
+      }>(
+        (openaiProxy.analyzeImage({
           model: this.config.model!,
           messages: [
             { role: 'system', content: systemPrompt },
@@ -192,7 +192,7 @@ CRITICAL RULES:
             },
           ],
           max_tokens: this.config.maxTokens,
-        }),
+        }) as Promise<{ choices: Array<{ message?: { content?: string } }> }>),
         REQUEST_TIMEOUT_MS
       );
 
@@ -232,12 +232,13 @@ CRITICAL RULES:
     } catch (error) {
       // Handle API errors
       const err = error as Error;
+      const isTimeout = (err.message || '').toLowerCase().includes('timed out');
       // Let retry wrapper decide if we should attempt again
       throw {
         code: 'API_ERROR',
         message: `OpenAI API error: ${err.message || 'Unknown error'}`,
         details: error,
-        retryable: true,
+        retryable: !isTimeout,
       } as OCRError;
     }
   }
@@ -250,6 +251,9 @@ CRITICAL RULES:
   ): PrescriptionExtractionResult {
     result.warnings = result.warnings || [];
 
+    const fallbackConfidence =
+      result.confidence === 'high' ? 92 : result.confidence === 'medium' ? 78 : 60;
+
     // Validate required fields
     if (!result.extracted_drugs || !Array.isArray(result.extracted_drugs)) {
       result.extracted_drugs = [];
@@ -261,10 +265,18 @@ CRITICAL RULES:
     result.extracted_drugs = result.extracted_drugs.map((drug) => ({
       ...drug,
       drug_name_as_written: drug.drug_name_as_written?.trim() || 'UNREADABLE',
-      dose: drug.dose?.trim() || 'Not specified',
+      dose:
+        drug.dose?.trim() ||
+        ((drug as unknown as { strength?: string }).strength?.trim() ?? 'Not specified'),
       frequency: this.normalizeFrequency(drug.frequency),
       route: this.normalizeRoute(drug.route),
-      confidence: Math.max(0, Math.min(100, drug.confidence || 0)),
+      prescriber_note:
+        drug.prescriber_note?.trim() ||
+        ((drug as unknown as { instructions?: string }).instructions?.trim() ?? null),
+      confidence: Math.max(
+        0,
+        Math.min(100, typeof drug.confidence === 'number' ? drug.confidence : fallbackConfidence)
+      ),
     }));
 
     // Calculate overall confidence
@@ -351,7 +363,7 @@ CRITICAL RULES:
   private parseJsonContent(content: string): unknown {
     const trimmed = content.trim();
     const fenceMatch = trimmed.match(/```json\s*([\s\S]*?)\s*```/i);
-    const payload = fenceMatch ? fenceMatch[1] : trimmed;
+    const payload = fenceMatch?.[1] ?? trimmed;
     return JSON.parse(payload);
   }
 

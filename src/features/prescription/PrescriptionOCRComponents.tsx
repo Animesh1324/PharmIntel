@@ -11,13 +11,20 @@ interface PrescriptionOCRProcessorProps {
   file: File;
   onComplete: (result: PrescriptionExtractionResult) => void;
   onError: (error: Error) => void;
+  onApprove?: () => void;
+  onEdit?: () => void;
+  onCancel?: () => void;
 }
 
 export const PrescriptionOCRProcessor: React.FC<PrescriptionOCRProcessorProps> = ({
   file,
   onComplete,
   onError,
+  onApprove,
+  onEdit,
+  onCancel,
 }) => {
+  const [result, setResult] = useState<PrescriptionExtractionResult | null>(null);
   const [, setIsProcessing] = useState(false);
   const [, setProgress] = useState(0);
 
@@ -36,6 +43,7 @@ export const PrescriptionOCRProcessor: React.FC<PrescriptionOCRProcessorProps> =
 
       clearInterval(progressInterval);
       setProgress(100);
+      setResult(result);
 
       // Call completion callback
       setTimeout(() => {
@@ -53,10 +61,20 @@ export const PrescriptionOCRProcessor: React.FC<PrescriptionOCRProcessorProps> =
     processFile();
   }, [processFile]);
 
+  if (!result) {
+    return (
+      <div className="extraction-results">
+        <div className="results-header">
+          <h3>Processing prescription...</h3>
+        </div>
+      </div>
+    );
+  }
+
   const getStatusBadge = () => {
     const badges = {
-      completed: { label: 'Completed', className: 'badge-success' },
-      processing: { label: 'Processing', className: 'badge-warning' },
+      success: { label: 'Completed', className: 'badge-success' },
+      partial: { label: 'Partial', className: 'badge-warning' },
       failed: { label: 'Failed', className: 'badge-error' },
     };
     return badges[result.status];

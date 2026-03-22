@@ -2,6 +2,9 @@ import Database from 'better-sqlite3';
 import fs from 'fs';
 import path from 'path';
 
+// SPECIALIZED VARIANT NOTICE:
+// This script targets Indian-context extensions and should be run intentionally.
+
 // GEMINI 3 PRO - IMPORT ORCHESTRATOR V3
 // Handles: Indian Context, Clinical Rules, Substitutes, Regulatory Data
 
