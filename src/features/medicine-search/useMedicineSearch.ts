@@ -45,6 +45,64 @@ export interface SearchFilterParams {
   trending?: boolean;
 }
 
+export async function searchMedicinesAPI(
+  query: string,
+  page: number,
+  pageSize: number,
+  sortBy: string,
+  sortOrder: string,
+  filterParams?: SearchFilterParams,
+  signal?: AbortSignal
+): Promise<MedicineSearchResult> {
+  const params = new URLSearchParams({
+    query,
+    page: String(page),
+    pageSize: String(pageSize),
+    sortBy,
+    sortOrder,
+  });
+
+  if (filterParams) {
+    (filterParams.segments || []).forEach((segment) => params.append('segment', segment));
+    (filterParams.categories || []).forEach((category) => params.append('category', category));
+    (filterParams.manufacturers || []).forEach((manufacturer) =>
+      params.append('manufacturer', manufacturer)
+    );
+    if (filterParams.trending === true) {
+      params.set('trending', 'true');
+    }
+  }
+
+  const response = await fetch(`/api/medicines?${params.toString()}`, {
+    signal,
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error(
+      `Search failed with status ${response.status}. ${response.statusText || 'Please try again.'}`
+    );
+  }
+
+  const data = (await response.json()) as MedicineSearchResult;
+  if (!data || typeof data !== 'object') {
+    throw new Error('Invalid response format from server');
+  }
+
+  return {
+    items: Array.isArray(data.items) ? data.items : [],
+    page: data.page ?? page,
+    pageSize: data.pageSize ?? pageSize,
+    total: typeof data.total === 'number' ? data.total : 0,
+    totalPages: typeof data.totalPages === 'number' ? data.totalPages : 1,
+    sortBy: data.sortBy,
+    sortOrder: data.sortOrder,
+  };
+}
+
 /**
  * Hook for searching medicines
  * Handles debouncing, pagination, sorting, filtering, and error states
@@ -83,104 +141,53 @@ export function useMedicineSearch(
   useEffect(() => {
     const controller = new AbortController();
 
-    // Debounce timer for smoother UX
-    const timer = window.setTimeout(() => {
-      // Handle empty query - don't fetch, just reset state
-      if (normalizedQuery === '') {
-        setResult((prev) => ({ 
-          ...prev, 
-          items: [], 
-          total: 0, 
-          totalPages: 1, 
-          page: 1 
-        }));
-        setLoading(false);
-        setError(null);
-        return;
-      }
-
-      setLoading(true);
+    // Require at least 3 characters before searching.
+    if (normalizedQuery.length <= 2) {
+      setLoading(false);
       setError(null);
+      setResult((prev) => ({
+        ...prev,
+        items: [],
+        total: 0,
+        totalPages: 1,
+      }));
+      return () => {
+        controller.abort();
+      };
+    }
 
-      // Build query parameters with proper encoding
-      const params = new URLSearchParams({
-        query: normalizedQuery,
-        page: String(page),
-        pageSize: String(pageSize),
-        sortBy: normalizedSortBy,
-        sortOrder: normalizedSortOrder,
+    setLoading(true);
+    setError(null);
+
+    searchMedicinesAPI(
+      normalizedQuery,
+      page,
+      pageSize,
+      normalizedSortBy,
+      normalizedSortOrder,
+      filterParams,
+      controller.signal
+    )
+      .then((data) => {
+        setResult(data);
+      })
+      .catch((err) => {
+        if (err?.name === 'AbortError') {
+          return;
+        }
+
+        const errorMessage =
+          err instanceof Error
+            ? err.message
+            : 'An unknown error occurred while searching. Please try again.';
+
+        setError(new Error(errorMessage));
+      })
+      .finally(() => {
+        setLoading(false);
       });
 
-      // Add filter parameters
-      if (filterParams) {
-        if (filterParams.segments && filterParams.segments.length > 0) {
-          filterParams.segments.forEach((segment) => params.append('segment', segment));
-        }
-        if (filterParams.categories && filterParams.categories.length > 0) {
-          filterParams.categories.forEach((category) => params.append('category', category));
-        }
-        if (filterParams.manufacturers && filterParams.manufacturers.length > 0) {
-          filterParams.manufacturers.forEach((manufacturer) => params.append('manufacturer', manufacturer));
-        }
-        if (filterParams.trending === true) {
-          params.set('trending', 'true');
-        }
-      }
-
-      fetch(
-        `/api/medicines?${params.toString()}`,
-        {
-          signal: controller.signal,
-          method: 'GET',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-        }
-      )
-        .then((res) => {
-          if (!res.ok) {
-            throw new Error(
-              `Search failed with status ${res.status}. ${res.statusText || 'Please try again.'}`
-            );
-          }
-          return res.json();
-        })
-        .then((data: MedicineSearchResult) => {
-          // Validate response structure
-          if (!data || typeof data !== 'object') {
-            throw new Error('Invalid response format from server');
-          }
-          setResult({
-            items: Array.isArray(data.items) ? data.items : [],
-            page: data.page ?? page,
-            pageSize: data.pageSize ?? pageSize,
-            total: typeof data.total === 'number' ? data.total : 0,
-            totalPages: typeof data.totalPages === 'number' ? data.totalPages : 1,
-            sortBy: data.sortBy,
-            sortOrder: data.sortOrder,
-          });
-        })
-        .catch((err) => {
-          // Don't set error if request was aborted
-          if (err.name === 'AbortError') {
-            return;
-          }
-
-          const errorMessage = err instanceof Error 
-            ? err.message 
-            : 'An unknown error occurred while searching. Please try again.';
-          
-          setError(new Error(errorMessage));
-          // Reset results on error
-          setResult((prev) => ({ ...prev, items: [], total: 0, totalPages: 1 }));
-        })
-        .finally(() => {
-          setLoading(false);
-        });
-    }, 250); // 250ms debounce delay
-
     return () => {
-      window.clearTimeout(timer);
       controller.abort();
     };
   }, [normalizedQuery, page, pageSize, normalizedSortBy, normalizedSortOrder, filterParams]);

@@ -60,17 +60,17 @@
 
 .approveButton {
     background: var(--semantic-success, #16a34a);
-    color: #fff;
+    color: var(--ui-color-white);
 }
 
 .rejectButton {
     background: var(--semantic-danger, #dc2626);
-    color: #fff;
+    color: var(--ui-color-white);
 }
 
 .editButton {
     background: var(--brand-primary, #2563eb);
-    color: #fff;
+    color: var(--ui-color-white);
 }
 
 .dietCard {

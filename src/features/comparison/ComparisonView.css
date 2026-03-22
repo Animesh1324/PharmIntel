@@ -260,7 +260,7 @@
 .favorite-btn.active {
   border-color: transparent;
   background: linear-gradient(135deg, #f08ab2 0%, #db5c8f 100%);
-  color: #fff;
+  color: var(--ui-color-white);
 }
 
 .remove-btn {
@@ -314,3 +314,4 @@
     display: none;
   }
 }
+

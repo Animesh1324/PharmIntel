@@ -14,7 +14,7 @@ export default function Logo({
     size = 'md',
     showWordmark = true,
     className = '',
-    alt = 'PharmaIntel',
+    alt = 'AushadhiAI',
 }) {
     const { resolvedTheme } = useThemeContext();
     const logoSrc = resolvedTheme === 'dark' ? logoDark : logoLight;

@@ -78,8 +78,8 @@ export const Footer: React.FC<FooterProps> = ({ onFeedbackClick }) => {
             <h3 className="footer-section-title">{t('footer.contact', 'Contact')}</h3>
             <ul className="footer-links">
               <li>
-                <a href="mailto:support@pharmaintel.com">
-                  {t('footer.email', 'support@pharmaintel.com')}
+                <a href="mailto:support@aushadhiai.com">
+                  {t('footer.email', 'support@aushadhiai.com')}
                 </a>
               </li>
               <li className="footer-version">

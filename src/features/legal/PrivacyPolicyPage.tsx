@@ -171,7 +171,7 @@ export const PrivacyPolicyPage: React.FC = () => {
             contact us at:
           </p>
           <p>
-            <strong>Email:</strong> privacy@pharmaintel.com
+            <strong>Email:</strong> privacy@aushadhiai.com
             <br />
             <strong>Address:</strong> AushadhiAI Support, India
           </p>

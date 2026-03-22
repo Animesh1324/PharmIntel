@@ -47,26 +47,26 @@ const STYLES: Record<string, React.CSSProperties> = {
   title: {
     fontSize: '24px',
     fontWeight: 'bold',
-    color: '#1f2937',
+    color: 'var(--text-primary)',
   },
   subtitle: {
     fontSize: '14px',
-    color: '#6b7280',
+    color: 'var(--text-secondary)',
     marginTop: '4px',
   },
   emptyState: {
     textAlign: 'center',
     padding: '40px 20px',
-    backgroundColor: '#f9fafb',
+    backgroundColor: 'var(--surface-secondary)',
     borderRadius: '8px',
-    border: '1px dashed #d1d5db',
+    border: '1px dashed var(--border-soft)',
   },
   emptyIcon: {
     fontSize: '48px',
     marginBottom: '16px',
   },
   emptyText: {
-    color: '#6b7280',
+    color: 'var(--text-secondary)',
     marginBottom: '12px',
   },
   comparisonsList: {
@@ -76,42 +76,42 @@ const STYLES: Record<string, React.CSSProperties> = {
     marginBottom: '20px',
   },
   comparisonCard: {
-    backgroundColor: 'white',
-    border: '1px solid #d1d5db',
+    backgroundColor: 'var(--surface-tertiary)',
+    border: '1px solid var(--border-soft)',
     borderRadius: '8px',
     padding: '16px',
     cursor: 'pointer',
     transition: 'all 0.2s ease',
   },
   comparisonCardHover: {
-    boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
-    borderColor: '#3b82f6',
+    boxShadow: 'var(--shadow-md)',
+    borderColor: 'var(--accent)',
   },
   comparisonName: {
     fontSize: '16px',
     fontWeight: 'bold',
-    color: '#1f2937',
+    color: 'var(--text-primary)',
     marginBottom: '8px',
   },
   medicineCount: {
     fontSize: '12px',
-    color: '#6b7280',
+    color: 'var(--text-secondary)',
     marginBottom: '12px',
   },
   medicineList: {
     fontSize: '12px',
-    color: '#374151',
+    color: 'var(--text-primary)',
     marginBottom: '12px',
     maxHeight: '60px',
     overflowY: 'auto',
   },
   medicineItem: {
     padding: '4px 0',
-    borderBottom: '1px solid #f3f4f6',
+    borderBottom: '1px solid var(--border-soft)',
   },
   notes: {
     fontSize: '12px',
-    color: '#6b7280',
+    color: 'var(--text-secondary)',
     fontStyle: 'italic',
     marginBottom: '12px',
     maxHeight: '40px',
@@ -119,7 +119,7 @@ const STYLES: Record<string, React.CSSProperties> = {
   },
   timestamp: {
     fontSize: '11px',
-    color: '#9ca3af',
+    color: 'var(--text-tertiary)',
     marginBottom: '12px',
   },
   actions: {
@@ -129,22 +129,22 @@ const STYLES: Record<string, React.CSSProperties> = {
   button: {
     padding: '6px 12px',
     borderRadius: '4px',
-    border: '1px solid #d1d5db',
-    backgroundColor: 'white',
+    border: '1px solid var(--border-soft)',
+    backgroundColor: 'var(--surface-secondary)',
     cursor: 'pointer',
     fontSize: '12px',
     fontWeight: '500',
   },
   loadButton: {
-    backgroundColor: '#3b82f6',
+    backgroundColor: 'var(--accent)',
     color: 'white',
-    borderColor: '#3b82f6',
+    borderColor: 'var(--accent)',
     flex: 1,
   },
   deleteButton: {
-    backgroundColor: '#ef4444',
+    backgroundColor: 'var(--danger)',
     color: 'white',
-    borderColor: '#ef4444',
+    borderColor: 'var(--danger)',
     padding: '6px 12px',
   },
   detailView: {
@@ -159,12 +159,12 @@ const STYLES: Record<string, React.CSSProperties> = {
   detailTitle: {
     fontSize: '18px',
     fontWeight: 'bold',
-    color: '#1f2937',
+    color: 'var(--text-primary)',
   },
   backButton: {
     padding: '8px 16px',
-    backgroundColor: '#f3f4f6',
-    border: '1px solid #d1d5db',
+    backgroundColor: 'var(--surface-secondary)',
+    border: '1px solid var(--border-soft)',
     borderRadius: '4px',
     cursor: 'pointer',
     fontSize: '14px',
@@ -173,14 +173,16 @@ const STYLES: Record<string, React.CSSProperties> = {
     width: '100%',
     padding: '12px',
     borderRadius: '4px',
-    border: '1px solid #d1d5db',
+    border: '1px solid var(--border-soft)',
     fontSize: '14px',
     marginBottom: '12px',
     fontFamily: 'inherit',
+    backgroundColor: 'var(--surface-secondary)',
+    color: 'var(--text-primary)',
   },
   saveNotesButton: {
     padding: '8px 16px',
-    backgroundColor: '#10b981',
+    backgroundColor: 'var(--success)',
     color: 'white',
     border: 'none',
     borderRadius: '4px',
@@ -319,7 +321,7 @@ const SavedComparisons: React.FC<SavedComparisonsProps> = ({ allMedicines }) => 
         <div style={STYLES['emptyState']}>
           <div style={STYLES['emptyIcon']}>📊</div>
           <p style={STYLES['emptyText']}>No saved comparisons yet</p>
-          <small style={{ color: '#9ca3af' }}>
+          <small style={{ color: 'var(--text-tertiary)' }}>
             Create a comparison from the medicine search to save it here
           </small>
         </div>

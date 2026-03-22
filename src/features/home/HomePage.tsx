@@ -23,10 +23,34 @@ interface MarketShareSegment {
   color: string;
 }
 
+interface PieSlice {
+  id: string;
+  color: string;
+  length: number;
+  offset: number;
+}
+
 const MARKET_COLORS = ['#4ea8ff', '#7bc8ff', '#6cc6a6', '#f0a640', '#db5c8f'];
 const FALLBACK_MARKET_COLOR = '#4ea8ff';
 
 const medicines = mockMedicinesData as DashboardMedicine[];
+
+function getLegendSwatchClass(color: string): string {
+  switch ((color || '').toLowerCase()) {
+    case '#4ea8ff':
+      return styles['legendSwatchBlue'] || '';
+    case '#7bc8ff':
+      return styles['legendSwatchSky'] || '';
+    case '#6cc6a6':
+      return styles['legendSwatchMint'] || '';
+    case '#f0a640':
+      return styles['legendSwatchAmber'] || '';
+    case '#db5c8f':
+      return styles['legendSwatchRose'] || '';
+    default:
+      return styles['legendSwatchBlue'] || '';
+  }
+}
 
 const HomePage: React.FC = () => {
   const dashboard = useMemo(() => {
@@ -65,18 +89,6 @@ const HomePage: React.FC = () => {
         color: resolveMarketColor(MARKET_COLORS.length - 1),
       });
     }
-
-    const marketShareGradient = (() => {
-      let start = 0;
-      return `conic-gradient(${marketShareSegments
-        .map((segment) => {
-          const end = start + segment.share;
-          const slice = `${segment.color} ${start}% ${end}%`;
-          start = end;
-          return slice;
-        })
-        .join(', ')})`;
-    })();
 
     const rxCount = medicines.filter((medicine) => medicine.segment === 'Rx').length;
     const averageRating =
@@ -117,7 +129,6 @@ const HomePage: React.FC = () => {
     return {
       metrics,
       marketShareSegments,
-      marketShareGradient,
       trendingMedicines,
       totalMedicines,
       leadingCategory,
@@ -126,6 +137,22 @@ const HomePage: React.FC = () => {
       rxCount,
     };
   }, []);
+
+  const pieSlices = useMemo<PieSlice[]>(() => {
+    return (dashboard.marketShareSegments || []).map((segment, index, allSegments) => {
+      const length = Math.max(0, Math.min(100, Number(segment?.share) || 0));
+      const start = allSegments
+        .slice(0, index)
+        .reduce((sum, current) => sum + Math.max(0, Math.min(100, Number(current?.share) || 0)), 0);
+      const slice: PieSlice = {
+        id: `${segment?.label || 'segment'}-${index}`,
+        color: segment?.color || FALLBACK_MARKET_COLOR,
+        length,
+        offset: 25 - start,
+      };
+      return slice;
+    });
+  }, [dashboard.marketShareSegments]);
 
   return (
     <PageWrapper fullWidth>
@@ -173,11 +200,10 @@ const HomePage: React.FC = () => {
         </section>
 
         <section className={styles['metricsGrid']} aria-label="Dashboard metrics">
-          {dashboard.metrics.map((metric, index) => (
+          {dashboard.metrics.map((metric) => (
             <article
               key={metric.label}
               className={styles['metricCard']}
-              style={{ animationDelay: `${index * 80}ms` }}
             >
               <span className={styles['metricLabel']}>{metric.label}</span>
               <strong className={styles['metricValue']}>{metric.value}</strong>
@@ -202,10 +228,23 @@ const HomePage: React.FC = () => {
               <div className={styles['pieShell']}>
                 <div
                   className={styles['pieChart']}
-                  style={{ background: dashboard.marketShareGradient }}
                   role="img"
                   aria-label="Pie chart showing manufacturer market share"
                 >
+                  <svg className={styles['pieSvg']} viewBox="0 0 42 42" aria-hidden="true">
+                    {pieSlices.map((slice) => (
+                      <circle
+                        key={slice.id}
+                        className={styles['pieSlice']}
+                        cx="21"
+                        cy="21"
+                        r="15.915"
+                        stroke={slice.color}
+                        strokeDasharray={`${slice.length} ${100 - slice.length}`}
+                        strokeDashoffset={slice.offset}
+                      />
+                    ))}
+                  </svg>
                   <div className={styles['pieCenter']}>
                     <span className={styles['pieCenterLabel']}>Leader</span>
                     <strong className={styles['pieCenterValue']}>
@@ -218,11 +257,7 @@ const HomePage: React.FC = () => {
               <div className={styles['legend']}>
                 {dashboard.marketShareSegments.map((segment) => (
                   <div key={segment.label} className={styles['legendItem']}>
-                    <span
-                      className={styles['legendSwatch']}
-                      style={{ backgroundColor: segment.color }}
-                      aria-hidden="true"
-                    />
+                    <span className={`${styles['legendSwatch']} ${getLegendSwatchClass(segment.color)}`} aria-hidden="true" />
                     <div className={styles['legendCopy']}>
                       <span className={styles['legendLabel']}>{segment.label}</span>
                       <span className={styles['legendMeta']}>
@@ -250,11 +285,10 @@ const HomePage: React.FC = () => {
             </div>
 
             <div className={styles['trendingGrid']}>
-              {dashboard.trendingMedicines.map((medicine, index) => (
+              {dashboard.trendingMedicines.map((medicine) => (
                 <article
                   key={medicine.id}
                   className={styles['trendingCard']}
-                  style={{ animationDelay: `${120 + index * 90}ms` }}
                 >
                   <div className={styles['trendingTop']}>
                     <span className={styles['trendingBadge']}>Trending</span>

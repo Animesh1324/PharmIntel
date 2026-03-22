@@ -4,11 +4,12 @@
     max-width: 1200px;
     margin: 0 auto;
     padding: 24px;
-    background: #f5f7fa;
+    background: var(--surface-tertiary);
 }
 
 .section {
-    background: white;
+    background: var(--surface-primary);
+    border: 1px solid var(--border-soft);
     border-radius: 12px;
     padding: 24px;
     margin-bottom: 20px;
@@ -53,11 +54,11 @@
     input,
     select {
         padding: 10px 12px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--border-soft);
         border-radius: 6px;
         font-size: 14px;
         color: #1e293b;
-        background: white;
+        background: var(--surface-secondary);
         transition: all 0.2s;
 
         &:focus {
@@ -67,7 +68,7 @@
         }
 
         &:hover {
-            border-color: #cbd5e1;
+            border-color: var(--border-strong);
         }
     }
 
@@ -107,7 +108,7 @@
 
 .validateBtn {
     background: #0ea5e9;
-    color: white;
+    color: var(--ui-color-white);
     width: 100%;
 
     &:hover {
@@ -122,14 +123,14 @@
 }
 
 .exportBtn {
-    background: #f1f5f9;
+    background: var(--surface-secondary);
     color: #1e293b;
     width: 100%;
     margin-top: 8px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--border-soft);
 
     &:hover {
-        background: #e2e8f0;
+        background: var(--surface-tertiary);
     }
 }
 
@@ -138,7 +139,7 @@
     background: linear-gradient(135deg, #fafbfc 0%, #f1f5f9 100%);
     border-radius: 8px;
     padding: 16px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--border-soft);
 }
 
 .statusBox {
@@ -146,10 +147,10 @@
     align-items: center;
     gap: 16px;
     padding: 16px;
-    background: white;
+    background: var(--surface-secondary);
     border-radius: 6px;
     margin-bottom: 16px;
-    border: 2px solid #e2e8f0;
+    border: 1px solid var(--border-soft);
 }
 
 .statusIndicator {
@@ -195,7 +196,7 @@
 .scoreBar {
     width: 150px;
     height: 8px;
-    background: #e2e8f0;
+    background: var(--border-soft);
     border-radius: 4px;
     overflow: hidden;
 }
@@ -213,11 +214,11 @@
     border: none;
     border-radius: 999px;
     overflow: hidden;
-    background: #e2e8f0;
+    background: var(--border-soft);
 }
 
 .scoreProgress::-webkit-progress-bar {
-    background: #e2e8f0;
+    background: var(--border-soft);
     border-radius: 999px;
 }
 
@@ -257,7 +258,7 @@
 .alertsBox {
     margin-bottom: 16px;
     padding: 12px;
-    background: white;
+    background: var(--surface-secondary);
     border-radius: 6px;
 
     h4 {
@@ -268,7 +269,7 @@
 .alert {
     padding: 12px;
     margin-bottom: 8px;
-    background: #f8f9fa;
+    background: var(--surface-tertiary);
     border-left: 4px solid var(--alert-color, #64748b);
     border-radius: 4px;
     font-size: 13px;
@@ -313,7 +314,7 @@
 /* Recommendations */
 .recommendationsBox {
     padding: 12px;
-    background: white;
+    background: var(--surface-secondary);
     border-radius: 6px;
     margin-bottom: 16px;
 
@@ -378,9 +379,9 @@
     justify-content: space-between;
     align-items: center;
     padding: 12px;
-    background: #f8fafc;
+    background: var(--surface-tertiary);
     border-radius: 6px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--border-soft);
 
     strong {
         font-weight: 600;
@@ -390,12 +391,12 @@
 
     span {
         padding: 4px 8px;
-        background: white;
+        background: var(--surface-secondary);
         border-radius: 4px;
         font-size: 13px;
         font-weight: 600;
         color: #1e293b;
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--border-soft);
     }
 }
 

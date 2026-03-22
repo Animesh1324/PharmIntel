@@ -23,7 +23,7 @@ export default function SplashScreen() {
     return (
         <section
             className={`pi-splash pi-splash--${resolvedTheme}`}
-            aria-label="PharmaIntel Splash Screen"
+            aria-label="AushadhiAI Splash Screen"
         >
             <div className="pi-splash__veil" />
             <div className="pi-splash__core">

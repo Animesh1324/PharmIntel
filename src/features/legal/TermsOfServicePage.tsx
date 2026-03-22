@@ -203,7 +203,7 @@ export const TermsOfServicePage: React.FC = () => {
             If you have any questions about these Terms of Service, please contact us at:
           </p>
           <p>
-            <strong>Email:</strong> support@pharmaintel.com
+            <strong>Email:</strong> support@aushadhiai.com
             <br />
             <strong>Address:</strong> AushadhiAI, India
           </p>

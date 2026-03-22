@@ -7,7 +7,7 @@
  */
 
 import React, { useEffect, useState, useCallback, useMemo } from 'react';
-import { pharmaUIKitTheme } from '../../ui-kit/theme';
+import { pharmaUIKitThemes } from '../../ui-kit/theme';
 import { ThemeContext, type ThemeContextValue, type ThemeMode, type ResolvedTheme } from './themeContext';
 import { logger } from '../../utils/logger';
 import {
@@ -27,35 +27,47 @@ function getSystemTheme(): ResolvedTheme {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
+function getDocumentTheme(): ResolvedTheme | null {
+  if (typeof document === 'undefined') return null;
+
+  const fromResolved = document.documentElement.getAttribute(RESOLVED_THEME_ATTRIBUTE);
+  if (fromResolved === 'light' || fromResolved === 'dark') {
+    return fromResolved;
+  }
+
+  const fromTheme = document.documentElement.getAttribute(THEME_ATTRIBUTE);
+  if (fromTheme === 'light' || fromTheme === 'dark') {
+    return fromTheme;
+  }
+
+  return null;
+}
+
 /**
  * Gets stored theme preference or defaults to system
  */
 function getStoredTheme(): ThemeMode {
-  if (typeof window === 'undefined') return 'system';
+  if (typeof window === 'undefined') return 'light';
+
+  const fromDocument = getDocumentTheme();
+  if (fromDocument) {
+    return fromDocument;
+  }
+
   try {
     const stored = localStorage.getItem(THEME_STORAGE_KEY);
-    if (stored === 'light' || stored === 'dark' || stored === 'system') {
+    if (stored === 'light' || stored === 'dark') {
       return stored;
     }
   } catch (error) {
     logger.warn('Failed to read theme from localStorage:', { error });
   }
-  return 'system';
-}
-
-/**
- * Resolves theme mode to actual light/dark value
- */
-function resolveTheme(theme: ThemeMode): ResolvedTheme {
-  if (theme === 'system') {
-    return getSystemTheme();
-  }
-  return theme;
+  return getSystemTheme();
 }
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setThemeState] = useState<ThemeMode>(getStoredTheme);
-  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>(() => resolveTheme(getStoredTheme()));
+  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>(getStoredTheme);
 
   // Apply theme to DOM
   const applyTheme = useCallback((resolved: ResolvedTheme) => {
@@ -63,6 +75,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     root.setAttribute(THEME_ATTRIBUTE, resolved);
     root.setAttribute(UI_THEME_ATTRIBUTE, resolved);
     root.setAttribute(RESOLVED_THEME_ATTRIBUTE, resolved);
+    root.style.colorScheme = getCssColorScheme(resolved);
     document.body.style.colorScheme = getCssColorScheme(resolved);
     
     // Also update color-scheme meta tag for browser UI
@@ -75,9 +88,8 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   // Update theme
   const setTheme = useCallback((newTheme: ThemeMode) => {
     setThemeState(newTheme);
-    const resolved = resolveTheme(newTheme);
-    setResolvedTheme(resolved);
-    applyTheme(resolved);
+    setResolvedTheme(newTheme);
+    applyTheme(newTheme);
     
     // Persist to localStorage
     try {
@@ -92,22 +104,6 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setTheme(resolvedTheme === 'dark' ? 'light' : 'dark');
   }, [resolvedTheme, setTheme]);
 
-  // Listen to system theme changes when in system mode
-  useEffect(() => {
-    if (theme !== 'system') return;
-
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    
-    const handleChange = (e: MediaQueryListEvent) => {
-      const newResolvedTheme = e.matches ? 'dark' : 'light';
-      setResolvedTheme(newResolvedTheme);
-      applyTheme(newResolvedTheme);
-    };
-
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
-  }, [theme, applyTheme]);
-
   // Apply initial theme
   useEffect(() => {
     applyTheme(resolvedTheme);
@@ -119,7 +115,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       resolvedTheme,
       setTheme,
       toggleTheme,
-      uiKitTheme: pharmaUIKitTheme,
+      uiKitTheme: pharmaUIKitThemes[resolvedTheme],
     }),
     [theme, resolvedTheme, setTheme, toggleTheme]
   );

@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react';
 import type { PharmaUIKitTheme } from '../../ui-kit/theme';
 
-export type ThemeMode = 'light' | 'dark' | 'system';
+export type ThemeMode = 'light' | 'dark';
 export type ResolvedTheme = 'light' | 'dark';
 
 export interface ThemeContextValue {

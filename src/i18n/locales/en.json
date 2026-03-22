@@ -108,7 +108,32 @@
     "removeFavorite": "Remove from favorites",
     "error": "Error",
     "compare": "Compare",
-    "loading": "Loading..."
+    "loading": "Loading...",
+    "save": "Save",
+    "saving": "Saving",
+    "saved": "Saved successfully",
+    "settings": "Choose your default language and which languages appear in your navbar dropdown.",
+    "required": "Required",
+    "errorSaving": "Failed to save preferences",
+    "errorLoadingData": "Failed to load preferences"
+  },
+  "settings": {
+    "languagePreferences": "Language Preferences"
+  },
+  "languages": {
+    "en": "English",
+    "hi": "हिंदी (Hindi)",
+    "bn": "বাংলা (Bengali)",
+    "ta": "தமிழ் (Tamil)",
+    "te": "తెలుగు (Telugu)",
+    "mr": "मराठी (Marathi)",
+    "gu": "ગુજરાતી (Gujarati)",
+    "kn": "ಕನ್ನಡ (Kannada)",
+    "ml": "മലയാളം (Malayalam)",
+    "pa": "ਪੰਜਾਬੀ (Punjabi)",
+    "or": "ଓଡ଼ିଆ (Odia)",
+    "as": "অসমীয়া (Assamese)",
+    "ur": "اردو (Urdu)"
   },
   "auth": {
     "email": "Email",

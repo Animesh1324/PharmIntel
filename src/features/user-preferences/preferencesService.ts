@@ -1,9 +1,13 @@
 // User preferences and profile management
+import { LANGUAGE_CODES } from '../../i18n/i18n';
+
+export type LanguageCode = typeof LANGUAGE_CODES[number];
 
 export interface UserPreferences {
   userId: string;
   theme: 'light' | 'dark';
-  defaultLanguage: 'en' | 'hi';
+  defaultLanguage: LanguageCode;
+  enabledLanguages: LanguageCode[]; // Languages user has enabled for navbar dropdown
   emailNotifications: boolean;
   medicineReminders: boolean;
   pushNotifications: boolean;
@@ -18,7 +22,8 @@ const preferencesStorage: Record<string, UserPreferences> = {
   '1': {
     userId: '1',
     theme: 'light',
-    defaultLanguage: 'en',
+    defaultLanguage: 'en' as LanguageCode,
+    enabledLanguages: ['en', 'hi'] as LanguageCode[],
     emailNotifications: true,
     medicineReminders: true,
     pushNotifications: false,
@@ -37,7 +42,8 @@ export const preferencesAPI = {
       preferencesStorage[userId] || {
         userId,
         theme: 'light',
-        defaultLanguage: 'en',
+        defaultLanguage: 'en' as LanguageCode,
+        enabledLanguages: ['en', 'hi'] as LanguageCode[],
         emailNotifications: true,
         medicineReminders: true,
         pushNotifications: false,
@@ -59,7 +65,8 @@ export const preferencesAPI = {
     const current = preferencesStorage[userId] || {
       userId,
       theme: 'light',
-      defaultLanguage: 'en',
+      defaultLanguage: 'en' as LanguageCode,
+      enabledLanguages: ['en', 'hi'] as LanguageCode[],
       emailNotifications: true,
       medicineReminders: true,
       pushNotifications: false,

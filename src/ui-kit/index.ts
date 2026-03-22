@@ -8,6 +8,9 @@ export {
   animationPresets,
   themeStructure,
   pharmaUIKitTheme,
+  pharmaUIKitThemeLight,
+  pharmaUIKitThemeDark,
+  pharmaUIKitThemes,
 } from './theme';
 
 export { GlassCard } from './components/GlassCard';

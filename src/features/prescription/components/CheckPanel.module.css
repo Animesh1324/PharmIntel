@@ -18,7 +18,7 @@
     height: 40px;
     border-radius: 10px;
     background: var(--pi-accent, #2f93ff);
-    color: #fff;
+    color: var(--ui-color-white);
     display: flex;
     align-items: center;
     justify-content: center;

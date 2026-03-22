@@ -5,7 +5,7 @@ import Logo from '../components/Logo';
 export default function Navbar({ homePath = '/dashboard', className = '' }) {
     return (
         <div className={`pi-navbar ${className}`.trim()}>
-            <Link to={homePath} className="pi-navbar__brand" aria-label="PharmaIntel home">
+            <Link to={homePath} className="pi-navbar__brand" aria-label="AushadhiAI home">
                 <Logo size="md" />
             </Link>
         </div>

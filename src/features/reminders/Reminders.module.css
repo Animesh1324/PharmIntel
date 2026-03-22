@@ -27,8 +27,8 @@
 
 /* Buttons */
 .btnAdd {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  background: linear-gradient(135deg, var(--accent) 0%, rgba(96, 165, 250, 0.85) 100%);
+  color: var(--ui-color-white);
   border: none;
   padding: 0.75rem 1.5rem;
   border-radius: 8px;
@@ -58,8 +58,8 @@
 }
 
 .btnEdit {
-  background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
-  color: #2d3436;
+  background: linear-gradient(135deg, var(--warning) 0%, rgba(251, 191, 36, 0.85) 100%);
+  color: var(--text-primary);
 }
 
 .btnEdit:hover {
@@ -68,8 +68,8 @@
 }
 
 .btnDelete {
-  background: linear-gradient(135deg, #ff7675 0%, #d63031 100%);
-  color: white;
+  background: linear-gradient(135deg, var(--danger) 0%, rgba(248, 113, 113, 0.85) 100%);
+  color: var(--ui-color-white);
 }
 
 .btnDelete:hover {
@@ -79,15 +79,15 @@
 
 /* Permission Banner */
 .permissionBanner {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  background: linear-gradient(135deg, var(--accent) 0%, rgba(96, 165, 250, 0.8) 100%);
+  color: var(--ui-color-white);
   padding: 1.5rem;
   border-radius: 12px;
   margin-bottom: 2rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  box-shadow: 0 4px 12px rgba(96, 165, 250, 0.3);
 }
 
 .bannerContent {
@@ -112,8 +112,8 @@
 }
 
 .btnEnable {
-  background: white;
-  color: #667eea;
+  background: var(--surface-primary);
+  color: var(--accent);
   border: none;
   padding: 0.75rem 1.5rem;
   border-radius: 8px;
@@ -151,14 +151,15 @@
 
 .statLabel {
   font-size: 0.875rem;
-  color: #636e72;
+  color: var(--text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
 /* Upcoming Section */
 .upcomingSection {
-  background: white;
+  background: var(--surface-primary);
+  border: 1px solid var(--border-soft);
   padding: 1.5rem;
   border-radius: 12px;
   margin-bottom: 2rem;
@@ -182,7 +183,7 @@
   align-items: center;
   gap: 1rem;
   padding: 1rem;
-  background: #f8f9fa;
+  background: var(--surface-tertiary);
   border-radius: 8px;
   border-left: 4px solid #667eea;
 }
@@ -198,7 +199,7 @@
 
 .timeAgo {
   font-size: 0.75rem;
-  color: #636e72;
+  color: var(--text-secondary);
   font-weight: 400;
 }
 
@@ -214,7 +215,7 @@
 
 .upcomingDrug span {
   font-size: 0.875rem;
-  color: #636e72;
+  color: var(--text-secondary);
 }
 
 /* Reminders Section */
@@ -236,7 +237,8 @@
 
 /* Reminder Card */
 .reminderCard {
-  background: white;
+  background: var(--surface-primary);
+  border: 1px solid var(--border-soft);
   border-radius: 12px;
   padding: 1.5rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -260,7 +262,7 @@
   align-items: flex-start;
   margin-bottom: 1rem;
   padding-bottom: 1rem;
-  border-bottom: 2px solid #f0f0f0;
+  border-bottom: 1px solid var(--border-soft);
 }
 
 .cardTitle h3 {
@@ -272,7 +274,7 @@
 .dose {
   display: inline-block;
   background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
-  color: white;
+  color: var(--ui-color-white);
   padding: 0.25rem 0.75rem;
   border-radius: 12px;
   font-size: 0.875rem;
@@ -300,7 +302,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: #ccc;
+  background-color: var(--border-strong);
   transition: 0.3s;
   border-radius: 26px;
 }
@@ -312,16 +314,16 @@
   width: 20px;
   left: 3px;
   bottom: 3px;
-  background-color: white;
+  background-color: var(--surface-primary);
   transition: 0.3s;
   border-radius: 50%;
 }
 
-.toggleSwitch input:checked + .toggleSlider {
+.toggleSwitch input:checked+.toggleSlider {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 }
 
-.toggleSwitch input:checked + .toggleSlider:before {
+.toggleSwitch input:checked+.toggleSlider:before {
   transform: translateX(24px);
 }
 
@@ -343,7 +345,7 @@
 
 .label {
   font-weight: 600;
-  color: #636e72;
+  color: var(--text-secondary);
 }
 
 .value {
@@ -364,7 +366,7 @@
 
 .timeChip {
   background: linear-gradient(135deg, #81ecec 0%, #00b894 100%);
-  color: white;
+  color: var(--ui-color-white);
   padding: 0.25rem 0.75rem;
   border-radius: 12px;
   font-size: 0.875rem;
@@ -380,7 +382,7 @@
 .notesText {
   margin: 0;
   font-size: 0.875rem;
-  color: #636e72;
+  color: var(--text-secondary);
   font-style: italic;
 }
 
@@ -389,7 +391,7 @@
   display: flex;
   gap: 0.75rem;
   padding-top: 1rem;
-  border-top: 2px solid #f0f0f0;
+  border-top: 1px solid var(--border-soft);
 }
 
 .cardFooter .btn {
@@ -401,8 +403,8 @@
   position: absolute;
   top: 0;
   right: 0;
-  background: rgba(255, 255, 255, 0.9);
-  color: #636e72;
+  background: color-mix(in srgb, var(--surface-primary) 90%, transparent);
+  color: var(--text-secondary);
   padding: 0.5rem 1rem;
   border-bottom-left-radius: 12px;
   font-weight: 600;
@@ -413,7 +415,8 @@
 .emptyState {
   text-align: center;
   padding: 4rem 2rem;
-  background: white;
+  background: var(--surface-primary);
+  border: 1px solid var(--border-soft);
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
@@ -431,7 +434,7 @@
 
 .emptyState p {
   margin: 0 0 2rem 0;
-  color: #636e72;
+  color: var(--text-secondary);
 }
 
 /* Modal */
@@ -450,7 +453,8 @@
 }
 
 .modalContent {
-  background: white;
+  background: var(--surface-primary);
+  border: 1px solid var(--border-soft);
   border-radius: 16px;
   padding: 2rem;
   max-width: 600px;
@@ -488,7 +492,7 @@
 
 .formGroup label {
   font-weight: 600;
-  color: #636e72;
+  color: var(--text-secondary);
   font-size: 0.875rem;
 }
 
@@ -496,7 +500,9 @@
 .formGroup select,
 .formGroup textarea {
   padding: 0.75rem;
-  border: 2px solid #e0e0e0;
+  border: 1px solid var(--border-soft);
+  background: var(--surface-secondary);
+  color: var(--text-primary);
   border-radius: 8px;
   font-size: 1rem;
   font-family: inherit;
@@ -517,7 +523,7 @@
 
 /* Times Section */
 .timesSection {
-  background: #f8f9fa;
+  background: var(--surface-tertiary);
   padding: 1rem;
   border-radius: 8px;
 }
@@ -535,7 +541,7 @@
   align-items: center;
   gap: 0.5rem;
   background: linear-gradient(135deg, #81ecec 0%, #00b894 100%);
-  color: white;
+  color: var(--ui-color-white);
   padding: 0.5rem 1rem;
   border-radius: 12px;
   font-weight: 600;
@@ -544,7 +550,7 @@
 .removeTimeBtn {
   background: rgba(255, 255, 255, 0.3);
   border: none;
-  color: white;
+  color: var(--ui-color-white);
   width: 20px;
   height: 20px;
   border-radius: 50%;
@@ -560,7 +566,7 @@
 }
 
 .noTimes {
-  color: #636e72;
+  color: var(--text-secondary);
   font-style: italic;
   margin: 0;
 }
@@ -573,14 +579,16 @@
 .timeInput {
   flex: 1;
   padding: 0.5rem;
-  border: 2px solid #e0e0e0;
+  border: 1px solid var(--border-soft);
+  background: var(--surface-secondary);
+  color: var(--text-primary);
   border-radius: 6px;
   font-size: 1rem;
 }
 
 .addTimeBtn {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  color: var(--ui-color-white);
   border: none;
   padding: 0.5rem 1rem;
   border-radius: 6px;
@@ -614,14 +622,14 @@
   gap: 1rem;
   margin-top: 2rem;
   padding-top: 1.5rem;
-  border-top: 2px solid #f0f0f0;
+  border-top: 1px solid var(--border-soft);
 }
 
 .btnCancel {
   flex: 1;
   padding: 0.75rem;
-  background: #e0e0e0;
-  color: #636e72;
+  background: var(--surface-secondary);
+  color: var(--text-primary);
   border: none;
   border-radius: 8px;
   font-size: 1rem;
@@ -631,14 +639,14 @@
 }
 
 .btnCancel:hover {
-  background: #d0d0d0;
+  background: var(--surface-tertiary);
 }
 
 .btnSave {
   flex: 1;
   padding: 0.75rem;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  color: var(--ui-color-white);
   border: none;
   border-radius: 8px;
   font-size: 1rem;

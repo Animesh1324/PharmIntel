@@ -27,7 +27,8 @@
 }
 
 .feedback-modal {
-    background: white;
+    background: var(--surface-primary);
+    border: 1px solid var(--border-soft);
     border-radius: 12px;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
     width: 90%;
@@ -54,14 +55,14 @@
     justify-content: space-between;
     align-items: center;
     padding: 20px 24px;
-    border-bottom: 1px solid #e0e0e0;
+    border-bottom: 1px solid var(--border-soft);
 }
 
 .feedback-modal-header h2 {
     margin: 0;
     font-size: 18px;
     font-weight: 600;
-    color: #333;
+    color: var(--text-primary);
 }
 
 .feedback-modal-close {
@@ -69,7 +70,7 @@
     border: none;
     font-size: 24px;
     cursor: pointer;
-    color: #999;
+    color: var(--text-secondary);
     padding: 0;
     width: 32px;
     height: 32px;
@@ -81,8 +82,8 @@
 }
 
 .feedback-modal-close:hover {
-    background-color: #f5f5f5;
-    color: #333;
+    background-color: var(--surface-secondary);
+    color: var(--text-primary);
 }
 
 .feedback-form {
@@ -100,12 +101,12 @@
 
 .feedback-form-group label {
     font-weight: 500;
-    color: #333;
+    color: var(--text-primary);
     font-size: 14px;
 }
 
 .feedback-form-group small {
-    color: #999;
+    color: var(--text-secondary);
     font-size: 12px;
 }
 
@@ -113,7 +114,9 @@
 .feedback-input,
 .feedback-textarea {
     padding: 10px 12px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border-soft);
+    background: var(--surface-secondary);
+    color: var(--text-primary);
     border-radius: 6px;
     font-family: inherit;
     font-size: 14px;
@@ -136,7 +139,7 @@
 
 .feedback-char-count {
     text-align: right;
-    color: #999;
+    color: var(--text-secondary);
     font-size: 12px;
 }
 
@@ -193,17 +196,17 @@
 }
 
 .feedback-btn-cancel {
-    background-color: #f0f0f0;
-    color: #333;
+    background-color: var(--surface-secondary);
+    color: var(--text-primary);
 }
 
 .feedback-btn-cancel:hover:not(:disabled) {
-    background-color: #e0e0e0;
+    background-color: var(--surface-tertiary);
 }
 
 .feedback-btn-submit {
     background-color: #0066cc;
-    color: white;
+    color: var(--ui-color-white);
 }
 
 .feedback-btn-submit:hover:not(:disabled) {

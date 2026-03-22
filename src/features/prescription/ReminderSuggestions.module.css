@@ -21,20 +21,21 @@
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
 }
 
 .modal-content {
-  background: white;
+  background: var(--surface-primary);
   border-radius: 20px;
   max-width: 700px;
   width: 90%;
   max-height: 85vh;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--shadow-lg);
   animation: slideUp 0.3s ease-out;
 }
 
@@ -43,6 +44,7 @@
     transform: translateY(50px);
     opacity: 0;
   }
+
   to {
     transform: translateY(0);
     opacity: 1;
@@ -51,14 +53,14 @@
 
 .modal-header {
   padding: 2rem;
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid var(--border-soft);
 }
 
 .modal-header h2 {
   margin: 0 0 0.75rem 0;
   font-size: 1.75rem;
-  color: #333;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: var(--text-primary);
+  background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -66,7 +68,7 @@
 
 .subtitle {
   margin: 0;
-  color: #666;
+  color: var(--text-secondary);
   font-size: 0.95rem;
   line-height: 1.5;
 }
@@ -81,21 +83,21 @@
 }
 
 .suggestion-card {
-  background: linear-gradient(135deg, #f5f7fa 0%, #e8eef5 100%);
+  background: linear-gradient(135deg, rgba(96, 165, 250, 0.08), rgba(96, 165, 250, 0.04));
   border-radius: 16px;
   padding: 1.5rem;
-  border: 2px solid #667eea;
+  border: 2px solid var(--accent);
   transition: all 0.3s ease;
 }
 
 .suggestion-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+  box-shadow: 0 4px 12px rgba(96, 165, 250, 0.2);
 }
 
 .suggestion-card-disabled {
   opacity: 0.5;
-  border-color: #ccc;
+  border-color: var(--border-soft);
 }
 
 .card-header {
@@ -115,18 +117,18 @@
   cursor: pointer;
   margin-top: 2px;
   flex-shrink: 0;
-  accent-color: #667eea;
+  accent-color: var(--accent);
 }
 
 .drug-info h3 {
   margin: 0 0 0.25rem 0;
   font-size: 1.25rem;
-  color: #333;
+  color: var(--text-primary);
 }
 
 .dose {
   margin: 0;
-  color: #667eea;
+  color: var(--accent);
   font-weight: 600;
   font-size: 0.95rem;
 }
@@ -137,7 +139,7 @@
 
 .section-label {
   font-weight: 600;
-  color: #333;
+  color: var(--text-primary);
   margin-bottom: 0.75rem;
   font-size: 0.9rem;
 }
@@ -150,28 +152,30 @@
 
 .time-input {
   padding: 0.6rem;
-  border: 2px solid #e0e0e0;
+  border: 2px solid var(--border-soft);
   border-radius: 8px;
   font-size: 1rem;
   font-family: inherit;
   transition: border-color 0.2s;
+  background: var(--surface-secondary);
+  color: var(--text-primary);
 }
 
 .time-input:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: var(--accent);
 }
 
 .notes-section {
   margin: 1rem 0;
   padding: 0.75rem;
-  background: rgba(255, 255, 255, 0.7);
+  background: var(--surface-secondary);
   border-radius: 8px;
 }
 
 .notes-section p {
   margin: 0.5rem 0 0 0;
-  color: #666;
+  color: var(--text-secondary);
   font-size: 0.9rem;
   line-height: 1.5;
 }
@@ -192,21 +196,21 @@
 
 .duration-label {
   font-weight: 600;
-  color: #666;
+  color: var(--text-secondary);
 }
 
 .modal-footer {
   padding: 1.5rem 2rem;
-  border-top: 1px solid #e0e0e0;
+  border-top: 1px solid var(--border-soft);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: #f8f9fa;
+  background: var(--surface-secondary);
   border-radius: 0 0 20px 20px;
 }
 
 .footer-info {
-  color: #666;
+  color: var(--text-secondary);
   font-size: 0.9rem;
   font-weight: 500;
 }
@@ -228,25 +232,25 @@
 }
 
 .btn-cancel {
-  background: white;
-  color: #666;
-  border: 2px solid #e0e0e0;
+  background: var(--surface-tertiary);
+  color: var(--text-primary);
+  border: 2px solid var(--border-soft);
 }
 
 .btn-cancel:hover:not(:disabled) {
-  background: #f5f5f5;
-  border-color: #ccc;
+  background: var(--surface-secondary);
+  border-color: var(--border-strong);
 }
 
 .btn-create {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+  color: var(--ui-color-white);
+  box-shadow: 0 4px 12px rgba(96, 165, 250, 0.3);
 }
 
 .btn-create:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 6px 16px rgba(96, 165, 250, 0.4);
 }
 
 .btn-cancel:disabled,
@@ -298,7 +302,7 @@
   }
 
   .modal-header h2 {
-    color: #fff;
+    color: var(--ui-color-white);
   }
 
   .subtitle {
@@ -313,7 +317,7 @@
   .drug-info h3,
   .section-label,
   .duration-label {
-    color: #fff;
+    color: var(--ui-color-white);
   }
 
   .dose {
@@ -323,7 +327,7 @@
   .time-input {
     background: #333;
     border-color: #444;
-    color: #fff;
+    color: var(--ui-color-white);
   }
 
   .notes-section {
@@ -345,7 +349,7 @@
 
   .btn-cancel {
     background: #333;
-    color: #fff;
+    color: var(--ui-color-white);
     border-color: #444;
   }
 

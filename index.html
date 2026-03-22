@@ -5,11 +5,39 @@
   <meta charset="UTF-8" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="manifest" href="/manifest.json" />
-  <meta name="theme-color" content="#f4f8fc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
   <meta name="description"
-    content="PharmaIntel delivers premium healthcare intelligence with clean, clinical insights." />
+    content="AushadhiAI delivers premium healthcare intelligence with clean, clinical insights." />
+  <script>
+    (function () {
+      var key = 'pharmaintel-theme';
+      var root = document.documentElement;
+      var stored = null;
+
+      try {
+        stored = localStorage.getItem(key);
+      } catch (_error) {
+        stored = null;
+      }
+
+      var fallback = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      var theme = stored === 'light' || stored === 'dark' ? stored : fallback;
+
+      root.setAttribute('data-theme', theme);
+      root.setAttribute('data-ui-theme', theme);
+      root.setAttribute('data-color-scheme', theme);
+      root.style.colorScheme = theme;
+
+      var metaThemeColor = document.querySelector('meta[name="theme-color"]');
+      if (!metaThemeColor) {
+        metaThemeColor = document.createElement('meta');
+        metaThemeColor.setAttribute('name', 'theme-color');
+        document.head.appendChild(metaThemeColor);
+      }
+      metaThemeColor.setAttribute('content', theme === 'dark' ? '#09131d' : '#f4f8fc');
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style"
@@ -17,10 +45,10 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="PharmaIntel" />
+  <meta name="apple-mobile-web-app-title" content="AushadhiAI" />
   <meta name="mobile-web-app-capable" content="yes" />
   <link rel="apple-touch-icon" href="/icons/pharmaintel-icon-rounded-light-512.svg" />
-  <title>PharmaIntel</title>
+  <title>AushadhiAI</title>
 </head>
 
 <body>

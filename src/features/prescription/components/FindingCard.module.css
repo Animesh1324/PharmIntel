@@ -110,7 +110,7 @@
     margin-top: 12px;
     padding: 8px 16px;
     background: #2f93ff;
-    color: #fff;
+    color: var(--ui-color-white);
     border: none;
     border-radius: 8px;
     font-size: 0.85rem;

@@ -27,10 +27,10 @@ interface MedicineComparisonProps {
 const STYLES: Record<string, React.CSSProperties> = {
   container: {
     padding: '20px',
-    backgroundColor: '#f9fafb',
+    backgroundColor: 'var(--surface-secondary)',
     borderRadius: '8px',
     marginBottom: '20px',
-    border: '1px solid #e5e7eb',
+    border: '1px solid var(--border-soft)',
   },
   header: {
     display: 'flex',
@@ -41,7 +41,7 @@ const STYLES: Record<string, React.CSSProperties> = {
   title: {
     fontSize: '20px',
     fontWeight: 'bold',
-    color: '#1f2937',
+    color: 'var(--text-primary)',
   },
   closeButton: {
     padding: '8px 16px',
@@ -59,10 +59,10 @@ const STYLES: Record<string, React.CSSProperties> = {
     marginBottom: '20px',
   },
   medicineCard: {
-    backgroundColor: 'white',
+    backgroundColor: 'var(--surface-primary)',
     padding: '16px',
     borderRadius: '6px',
-    border: '1px solid #d1d5db',
+    border: '1px solid var(--border-soft)',
   },
   medicineHeader: {
     marginBottom: '16px',
@@ -72,13 +72,13 @@ const STYLES: Record<string, React.CSSProperties> = {
   medicineName: {
     fontSize: '18px',
     fontWeight: 'bold',
-    color: '#1f2937',
+    color: 'var(--text-primary)',
   },
   medicineMetadata: {
     display: 'flex',
     gap: '12px',
     fontSize: '12px',
-    color: '#6b7280',
+    color: 'var(--text-secondary)',
     marginTop: '8px',
     flexWrap: 'wrap',
   },
@@ -106,13 +106,13 @@ const STYLES: Record<string, React.CSSProperties> = {
   sectionLabel: {
     fontSize: '12px',
     fontWeight: 'bold',
-    color: '#6b7280',
+    color: 'var(--text-secondary)',
     textTransform: 'uppercase',
     marginBottom: '4px',
   },
   sectionContent: {
     fontSize: '14px',
-    color: '#374151',
+    color: 'var(--text-primary)',
     lineHeight: '1.5',
   },
   riskPattern: {
@@ -152,8 +152,8 @@ const STYLES: Record<string, React.CSSProperties> = {
   actionButton: {
     padding: '8px 12px',
     borderRadius: '4px',
-    border: '1px solid #d1d5db',
-    backgroundColor: 'white',
+    border: '1px solid var(--border-soft)',
+    backgroundColor: 'var(--surface-secondary)',
     cursor: 'pointer',
     fontSize: '12px',
     fontWeight: '500',
@@ -224,7 +224,7 @@ const MedicineComparison: React.FC<MedicineComparisonProps> = ({
   if (medicines.length === 0) {
     return (
       <div style={STYLES['container']}>
-        <p style={{ color: '#6b7280', textAlign: 'center' }}>
+        <p style={{ color: 'var(--text-secondary)', textAlign: 'center' }}>
           Select medicines to compare
         </p>
       </div>

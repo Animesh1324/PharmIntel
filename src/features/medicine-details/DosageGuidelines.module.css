@@ -65,7 +65,7 @@
 .section {
     margin-bottom: 24px;
     padding-bottom: 20px;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--border-soft);
 
     &:last-child {
         border-bottom: none;
@@ -83,8 +83,8 @@
 .doseCard,
 .maxDoseBox,
 .frequencyBox {
-    background: white;
-    border: 1px solid #e2e8f0;
+    background: var(--surface-primary);
+    border: 1px solid var(--border-soft);
     border-radius: 8px;
     padding: 16px;
 }
@@ -161,7 +161,7 @@
 .note {
     margin: 8px 0 0 0;
     font-size: 13px;
-    color: #666;
+    color: var(--text-secondary);
     font-style: italic;
 }
 
@@ -204,9 +204,9 @@
     display: flex;
     justify-content: space-between;
     padding: 8px 12px;
-    background: white;
+    background: var(--surface-secondary);
     border-radius: 4px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--border-soft);
 
     .label {
         font-weight: 600;
@@ -316,8 +316,8 @@
 
 /* Dose Validator */
 .validator {
-    background: white;
-    border: 1px solid #e2e8f0;
+    background: var(--surface-primary);
+    border: 1px solid var(--border-soft);
     border-radius: 8px;
     padding: 16px;
 }
@@ -338,11 +338,11 @@
     select {
         width: 100%;
         padding: 8px 12px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--border-soft);
         border-radius: 6px;
         font-size: 14px;
         color: #1e293b;
-        background: white;
+        background: var(--surface-secondary);
         cursor: pointer;
 
         &:focus {
@@ -360,9 +360,11 @@
 
     input {
         padding: 8px 12px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--border-soft);
         border-radius: 6px;
         font-size: 14px;
+        background: var(--surface-secondary);
+        color: var(--text-primary);
 
         &:focus {
             outline: none;
@@ -380,7 +382,7 @@
     width: 100%;
     padding: 10px 16px;
     background: #0ea5e9;
-    color: white;
+    color: var(--ui-color-white);
     border: none;
     border-radius: 6px;
     font-weight: 600;
@@ -395,7 +397,7 @@
     }
 
     &:disabled {
-        background: #cbd5e1;
+        background: var(--border-soft);
         cursor: not-allowed;
     }
 
@@ -469,9 +471,9 @@
 
 .instructionItem {
     padding: 12px;
-    background: white;
+    background: var(--surface-primary);
     border-radius: 6px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--border-soft);
 
     strong {
         display: block;
@@ -493,8 +495,8 @@
 .reportBtn {
     width: 100%;
     padding: 12px;
-    background: #f1f5f9;
-    border: 1px solid #e2e8f0;
+    background: var(--surface-secondary);
+    border: 1px solid var(--border-soft);
     border-radius: 6px;
     font-weight: 600;
     font-size: 14px;
@@ -503,15 +505,15 @@
     transition: all 0.2s;
 
     &:hover {
-        background: #e2e8f0;
+        background: var(--surface-tertiary);
     }
 }
 
 .report {
     margin-top: 12px;
     padding: 16px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background: var(--surface-tertiary);
+    border: 1px solid var(--border-soft);
     border-radius: 6px;
     font-size: 12px;
     font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
@@ -526,7 +528,7 @@
     padding: 24px;
     text-align: center;
     color: #64748b;
-    background: white;
+    background: var(--surface-primary);
     border-radius: 8px;
     border: 1px dashed #cbd5e1;
 

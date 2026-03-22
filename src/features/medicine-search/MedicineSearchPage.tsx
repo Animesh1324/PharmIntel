@@ -16,7 +16,7 @@ import FilterPanel from './FilterPanel';
 import { useKeyboardShortcuts } from '../hooks/useKeyboardShortcuts';
 import KeyboardHelp from '../hooks/KeyboardHelp';
 import MobileMenu from '../hooks/MobileMenu';
-import { useDebounce } from '../utils/debounce';
+import { useDebouncedValue } from '../utils/debounce';
 import { generateSuggestions } from '../utils/fuzzySearch';
 import { useUsageTracking } from '../utils/usageTracking';
 import { errorLogger } from '@/features/services';
@@ -63,12 +63,15 @@ function determineRenderState(
   query: string,
   items: Medicine[]
 ): RenderStateType {
-  if (loading) return RenderState.LOADING;
   if (error) return RenderState.ERROR;
   if (query.trim() === '') return RenderState.EMPTY_QUERY;
+  if (query.trim().length <= 2) return RenderState.EMPTY_QUERY;
+  if (loading && items.length === 0) return RenderState.LOADING;
   if (items.length === 0) return RenderState.NO_RESULTS;
   return RenderState.RESULTS;
 }
+
+const StableMedicineCardGrid = React.memo(MedicineCardGrid);
 
 const MedicineSearchPage: React.FC = () => {
   const { t } = useTranslation();
@@ -91,6 +94,7 @@ const MedicineSearchPage: React.FC = () => {
     () => (localStorageService.getFavorites ? localStorageService.getFavorites().map((f) => f.id) : [])
   );
   const pageSize = 8;
+  const debouncedQuery = useDebouncedValue(inputValue, 300);
 
   const {
     filters,
@@ -104,21 +108,23 @@ const MedicineSearchPage: React.FC = () => {
   } = useSearchFilters(mockMedicines);
 
   const tracking = useUsageTracking('MedicineSearchPage');
-
-  const debouncedSearchHandler = useDebounce(() => {
-    // Search is triggered after 300ms of inactivity.
-  }, 300);
+  const tOrFallback = useCallback(
+    (key: string, fallback: string) => {
+      const translated = t(key);
+      return !translated || translated === key ? fallback : translated;
+    },
+    [t]
+  );
 
   const handleInputChange = useCallback(
     (value: string) => {
       setInputValue(value);
       setPage(1);
 
-      if (value.trim().length > 0) {
+      if (value.trim().length > 2) {
         try {
           const newSuggestions = generateSuggestions(value, mockMedicines, 'name', 8);
           setSuggestions(newSuggestions);
-          tracking.trackSearch(value.length, 0);
         } catch (err) {
           errorLogger.error('Failed to generate suggestions', 'MedicineSearchPage', {
             error: err instanceof Error ? err.message : 'Unknown',
@@ -127,10 +133,8 @@ const MedicineSearchPage: React.FC = () => {
       } else {
         setSuggestions([]);
       }
-
-      debouncedSearchHandler();
     },
-    [debouncedSearchHandler, tracking]
+    []
   );
 
   const handleSuggestionClick = useCallback(
@@ -143,31 +147,46 @@ const MedicineSearchPage: React.FC = () => {
     [tracking]
   );
 
-  const { items, loading, error, total, totalPages } = useMedicineSearch(
-    inputValue,
-    page,
-    pageSize,
-    sortBy,
-    sortOrder,
-    {
+  const stableFilterParams = useMemo(
+    () => ({
       segments: filters.segments,
       categories: filters.categories,
       manufacturers: filters.manufacturers,
       trending: filters.trending === true ? true : undefined,
-    }
+    }),
+    [filters.segments, filters.categories, filters.manufacturers, filters.trending]
   );
 
-  useEffect(() => {
-    if (inputValue.trim() && items && items.length > 0 && !loading) {
-      localStorageService.addSearchHistory(inputValue, items.length);
-    }
-  }, [inputValue, items, loading]);
+  const { items, loading, error, total, totalPages } = useMedicineSearch(
+    debouncedQuery,
+    page,
+    pageSize,
+    sortBy,
+    sortOrder,
+    stableFilterParams
+  );
+
+  const safeItems = useMemo(() => (Array.isArray(items) ? items : []), [items]);
 
   useEffect(() => {
-    if (inputValue.trim() && items && items.length > 0 && !loading) {
-      tracking.trackSearch(inputValue.length, items.length);
+    if (debouncedQuery.trim().length > 2 && safeItems.length > 0 && !loading) {
+      localStorageService.addSearchHistory(debouncedQuery, safeItems.length);
     }
-  }, [inputValue, items, loading, tracking]);
+  }, [debouncedQuery, safeItems, loading]);
+
+  useEffect(() => {
+    if (debouncedQuery.trim().length > 2 && safeItems.length > 0 && !loading) {
+      tracking.trackSearch(debouncedQuery.length, safeItems.length);
+    }
+  }, [debouncedQuery, safeItems, loading, tracking]);
+
+  useEffect(() => {
+    if (error && debouncedQuery.trim().length > 2) {
+      errorLogger.error(`Search failed for query "${debouncedQuery}"`, 'MedicineSearchPage', {
+        errorMessage: error.message,
+      });
+    }
+  }, [error, debouncedQuery]);
 
   const searchTitle = useMemo(() => t('medicineSearch.title'), [t]);
 
@@ -228,15 +247,20 @@ const MedicineSearchPage: React.FC = () => {
 
   const displayMedicines = useMemo(
     () =>
-      (items || []).map((m) => ({
+      safeItems.map((m) => ({
         ...m,
+        name: (typeof m?.name === 'string' && m.name.trim())
+          ? m.name
+          : (typeof m?.['title'] === 'string' && m['title'].trim() ? m['title'] : 'Unnamed medicine'),
+        category: m?.category || 'General',
+        manufacturer: m?.manufacturer || 'Unknown manufacturer',
         uses: m.uses ? (typeof m.uses === 'string' ? [m.uses] : m.uses) : undefined,
         isTrending: m.isTrending,
         reviewCount: generateDeterministicReviewCount(m.id, !!m.rating),
         inStock: generateDeterministicStockStatus(m.id),
         price: generateDeterministicPrice(m.id),
       })),
-    [items]
+    [safeItems]
   );
 
   const handleCardClick = useCallback(
@@ -257,7 +281,7 @@ const MedicineSearchPage: React.FC = () => {
 
   const handleAddFavorite = useCallback(
     (id: string | number) => {
-      const med = items?.find((m) => m.id === id);
+      const med = safeItems.find((m) => m.id === id);
       if (med) {
         localStorageService.toggleFavorite(med);
         tracking.trackInteraction('favorite_toggled');
@@ -266,7 +290,7 @@ const MedicineSearchPage: React.FC = () => {
         );
       }
     },
-    [items, tracking]
+    [safeItems, tracking]
   );
 
   useKeyboardShortcuts({
@@ -292,7 +316,7 @@ const MedicineSearchPage: React.FC = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  const renderState = determineRenderState(loading, error, inputValue, items);
+  const renderState = determineRenderState(loading, error, debouncedQuery, safeItems);
 
   return (
     <PageWrapper fullWidth>
@@ -355,11 +379,11 @@ const MedicineSearchPage: React.FC = () => {
             <button
               onClick={() => setShowFilterPanel(true)}
               type="button"
-              title={t('medicineSearch.filters.openFilters') || 'Open filters'}
+              title={tOrFallback('medicineSearch.filters.openFilters', 'Open filters')}
               aria-label="Open filters"
               className={styles['filterButton']}
             >
-              {t('medicineSearch.filters.label') || 'Filters'}
+              {tOrFallback('medicineSearch.filters.label', 'Filters')}
               {hasActiveFilters && (
                 <span className={styles['filterBadge']}>
                   {filters.segments.length +
@@ -452,7 +476,7 @@ const MedicineSearchPage: React.FC = () => {
         </div>
       )}
 
-      {loading && inputValue.trim() && (
+      {loading && debouncedQuery.trim().length > 2 && (
         <div className={styles['loadingSurface']}>
           <div className={styles['spinner']} />
           <span className={styles['spinnerText']}>
@@ -465,13 +489,6 @@ const MedicineSearchPage: React.FC = () => {
 
       {renderState === RenderState.ERROR && (
         <>
-          {error && (
-            <>
-              {errorLogger.error(`Search failed for query "${inputValue}"`, 'MedicineSearchPage', {
-                errorMessage: error.message,
-              })}
-            </>
-          )}
           <EmptyState
             message={`${
               t('medicineSearch.errors.searchFailed') || 'Search failed'
@@ -503,11 +520,11 @@ const MedicineSearchPage: React.FC = () => {
                 </h3>
               </div>
               <span className={styles['resultsStat']}>
-                {items.length} visible result{items.length === 1 ? '' : 's'}
+                {safeItems.length} visible result{safeItems.length === 1 ? '' : 's'}
               </span>
             </div>
 
-            <MedicineCardGrid
+            <StableMedicineCardGrid
               medicines={displayMedicines}
               size="standard"
               onCardClick={handleCardClick}

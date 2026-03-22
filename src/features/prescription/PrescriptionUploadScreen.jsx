@@ -29,9 +29,24 @@ import { reminderService } from '../reminders/reminderService.ts';
 
 const DEMO_USER_ID = 'demo-patient-001';
 const DEMO_PATIENT_DB_ID = 1; // Database patient ID
+const EMPTY_HISTORY_BUNDLE = { history: [], analytics: null, patientProfile: null };
 
 // Initialize services
 const aiAnalysisService = createAnalysisService(import.meta.env.VITE_OPENAI_API_KEY || 'proxy-mode');
+
+function normalizeOcrResult(raw) {
+  const result = raw && typeof raw === 'object' ? raw : {};
+  const extractedDrugs = Array.isArray(result.extracted_drugs) ? result.extracted_drugs : [];
+  const warnings = Array.isArray(result.warnings) ? result.warnings : [];
+
+  return {
+    ...result,
+    status: typeof result.status === 'string' ? result.status : (extractedDrugs.length > 0 ? 'success' : 'failed'),
+    confidence: typeof result.confidence === 'string' ? result.confidence : 'unknown',
+    extracted_drugs: extractedDrugs,
+    warnings,
+  };
+}
 
 export default function PrescriptionUploadScreen() {
   const [asset, setAsset] = useState(null);
@@ -57,7 +72,11 @@ export default function PrescriptionUploadScreen() {
   async function refreshHistory() {
     try {
       const bundle = await getPrescriptionHistory({ userId: DEMO_USER_ID });
-      setHistoryBundle(bundle);
+      setHistoryBundle(bundle && typeof bundle === 'object' ? {
+        ...EMPTY_HISTORY_BUNDLE,
+        ...bundle,
+        history: Array.isArray(bundle.history) ? bundle.history : [],
+      } : EMPTY_HISTORY_BUNDLE);
     } catch (error) {
       logger.error('Failed to refresh history:', error);
     }
@@ -109,7 +128,8 @@ export default function PrescriptionUploadScreen() {
 
       // Step 1: OCR Extraction
       logger.info('Step 1: Starting OCR extraction...');
-      const ocrResult = await extractPrescription(asset.file);
+      const ocrRaw = await extractPrescription(asset.file);
+      const ocrResult = normalizeOcrResult(ocrRaw);
       setOcrStatus(ocrResult);
 
       if (ocrResult.status === 'failed') {
@@ -135,56 +155,75 @@ export default function PrescriptionUploadScreen() {
   }
 
   async function runAnalysisPipeline(ocrResult) {
-    logger.info(`✅ OCR complete: ${ocrResult.extracted_drugs.length} drugs extracted`);
+    const normalizedOcrResult = normalizeOcrResult(ocrResult);
+    const extractedDrugs = (normalizedOcrResult.extracted_drugs || []).filter(Boolean);
+
+    if (extractedDrugs.length === 0) {
+      setLoadingState({ analyzing: false, step: 'error', message: '' });
+      setStatusMessage('❌ Analysis failed: OCR returned no valid medications to analyze.');
+      return;
+    }
+
+    logger.info(`✅ OCR complete: ${extractedDrugs.length} drugs extracted`);
     setLoadingState({ analyzing: true, step: 'context', message: '📊 Gathering patient data and medical history...' });
 
     logger.info('Step 2: Gathering analysis context...');
     const context = await gatherAnalysisContext(
       DEMO_PATIENT_DB_ID,
-      ocrResult.extracted_drugs
+      extractedDrugs
     );
 
     logger.info('✅ Context gathered: patient data, medications, history, interactions, risks');
     setLoadingState({ analyzing: true, step: 'analysis', message: '🤖 Running AI safety analysis (6 checks)...' });
 
     logger.info('Step 3: Running AI analysis...');
-    const analysisReport = await aiAnalysisService.analyzePrescription(
-      ocrResult.extracted_drugs,
+    const analysisReportRaw = await aiAnalysisService.analyzePrescription(
+      extractedDrugs,
       context
     );
+    const analysisReport = analysisReportRaw && typeof analysisReportRaw === 'object' ? analysisReportRaw : {};
 
-    logger.info(`✅ Analysis complete: ${analysisReport.overall_summary.overall_status}`);
+    logger.info(`✅ Analysis complete: ${analysisReport?.overall_summary?.overall_status || 'unknown'}`);
     setLoadingState({ analyzing: true, step: 'enhancement', message: '🌐 Checking FDA recalls and external databases...' });
 
     logger.info('Step 3.5: Enhancing with external APIs...');
-    const enhancementResult = await enhanceAnalysisWithExternalAPIs(analysisReport);
-    const enhancedReport = enhancementResult.report;
+    const enhancementRaw = await enhanceAnalysisWithExternalAPIs(analysisReport);
+    const enhancementResult = enhancementRaw && typeof enhancementRaw === 'object' ? enhancementRaw : {};
+    const enhancedReport = enhancementResult?.report && typeof enhancementResult.report === 'object'
+      ? enhancementResult.report
+      : analysisReport;
 
-    logger.info(`✅ Enhancement complete: ${enhancementResult.enhancementMetadata.fdaRecallsChecked ? 'FDA recalls checked' : 'FDA check skipped'}, ${enhancementResult.enhancementMetadata.rxNormVerified ? 'RxNorm verified' : 'RxNorm skipped'}`);
+    logger.info(`✅ Enhancement complete: ${enhancementResult?.enhancementMetadata?.fdaRecallsChecked ? 'FDA recalls checked' : 'FDA check skipped'}, ${enhancementResult?.enhancementMetadata?.rxNormVerified ? 'RxNorm verified' : 'RxNorm skipped'}`);
 
     setAnalysisResult({
-      ocrResult,
+      ocrResult: normalizedOcrResult,
       analysisReport: enhancedReport,
       timestamp: new Date().toISOString(),
-      enhancementMetadata: enhancementResult.enhancementMetadata,
-      interactionVerifications: enhancementResult.interactionVerifications,
+      enhancementMetadata: enhancementResult?.enhancementMetadata || {},
+      interactionVerifications: enhancementResult?.interactionVerifications || [],
     });
 
     setLoadingState({ analyzing: false, step: 'complete', message: '' });
 
-    if (enhancementResult.enhancementMetadata.errors.length > 0) {
-      logger.warn('Enhancement warnings:', enhancementResult.enhancementMetadata.errors);
+    const enhancementErrors = enhancementResult?.enhancementMetadata?.errors || [];
+    if (enhancementErrors.length > 0) {
+      logger.warn('Enhancement warnings:', enhancementErrors);
       setStatusMessage('✅ Analysis complete! (Some external API checks skipped - using AI analysis only)');
     } else {
       setStatusMessage('✅ Analysis complete with FDA recall checking! Review the results below.');
     }
 
-    const suggestions = prescriptionToReminderSuggestions(enhancedReport);
+    const suggestionsRaw = prescriptionToReminderSuggestions(enhancedReport);
+    const suggestions = Array.isArray(suggestionsRaw) ? suggestionsRaw : [];
     if (suggestions.length > 0) {
       const existingReminders = reminderService.getAllReminders();
       const newSuggestions = filterNewReminderSuggestions(suggestions, existingReminders);
-      if (newSuggestions.length > 0) {
-        setReminderSuggestions(newSuggestions);
+      const safeSuggestions = (Array.isArray(newSuggestions) ? newSuggestions : []).map((item) => ({
+        ...(item && typeof item === 'object' ? item : {}),
+        title: item?.title ?? 'Untitled',
+      })).filter(Boolean);
+      if (safeSuggestions.length > 0) {
+        setReminderSuggestions(safeSuggestions);
         setShowReminderSuggestions(true);
       }
     }
@@ -221,21 +260,27 @@ export default function PrescriptionUploadScreen() {
         analysisResult.analysisReport,
         analysisResult.ocrResult
       );
+      const safeResult = result && typeof result === 'object' ? result : {};
 
       setStatusMessage(
-        `✅ Saved successfully! ${result.savedPrescriptions} prescriptions, ${result.savedRisks} risk findings.`
+        `✅ Saved successfully! ${safeResult?.savedPrescriptions ?? 0} prescriptions, ${safeResult?.savedRisks ?? 0} risk findings.`
       );
 
       await refreshHistory();
 
       // Show reminder suggestions after save if not shown during analysis
       if (!showReminderSuggestions && analysisResult?.analysisReport) {
-        const suggestions = prescriptionToReminderSuggestions(analysisResult.analysisReport);
+        const suggestionsRaw = prescriptionToReminderSuggestions(analysisResult.analysisReport);
+        const suggestions = Array.isArray(suggestionsRaw) ? suggestionsRaw : [];
         if (suggestions.length > 0) {
           const existingReminders = reminderService.getAllReminders();
           const newSuggestions = filterNewReminderSuggestions(suggestions, existingReminders);
-          if (newSuggestions.length > 0) {
-            setReminderSuggestions(newSuggestions);
+          const safeSuggestions = (Array.isArray(newSuggestions) ? newSuggestions : []).map((item) => ({
+            ...(item && typeof item === 'object' ? item : {}),
+            title: item?.title ?? 'Untitled',
+          })).filter(Boolean);
+          if (safeSuggestions.length > 0) {
+            setReminderSuggestions(safeSuggestions);
             setShowReminderSuggestions(true);
           }
         }
@@ -287,6 +332,11 @@ export default function PrescriptionUploadScreen() {
     // Placeholder for edit functionality
     setStatusMessage('📝 Edit mode - modify findings and re-analyze (coming soon)');
   }
+
+  const safeOcrStatus = ocrStatus && typeof ocrStatus === 'object' ? ocrStatus : null;
+  const safeExtractedDrugs = Array.isArray(analysisResult?.ocrResult?.extracted_drugs)
+    ? analysisResult.ocrResult.extracted_drugs
+    : [];
 
   return (
     <div style={pageStyle}>
@@ -343,15 +393,15 @@ export default function PrescriptionUploadScreen() {
       )}
 
       {/* OCR Status & Warnings */}
-      {ocrStatus && (
-        <GlassCard glow={ocrStatus.status !== 'success'}>
+      {safeOcrStatus && (
+        <GlassCard glow={safeOcrStatus.status !== 'success'}>
           <div style={cardHeaderStyle}>
             <div style={pillStackStyle}>
-              <span style={{ ...pillStyle, ...(ocrStatus.status === 'success' ? successPillStyle : ocrStatus.status === 'partial' ? warningPillStyle : errorPillStyle) }}>
-                Status: {ocrStatus.status}
+              <span style={{ ...pillStyle, ...(safeOcrStatus.status === 'success' ? successPillStyle : safeOcrStatus.status === 'partial' ? warningPillStyle : errorPillStyle) }}>
+                Status: {safeOcrStatus.status}
               </span>
-              <span style={{ ...pillStyle, ...(ocrStatus.confidence === 'high' ? successPillStyle : ocrStatus.confidence === 'medium' ? warningPillStyle : errorPillStyle) }}>
-                Confidence: {ocrStatus.confidence || 'unknown'}
+              <span style={{ ...pillStyle, ...(safeOcrStatus.confidence === 'high' ? successPillStyle : safeOcrStatus.confidence === 'medium' ? warningPillStyle : errorPillStyle) }}>
+                Confidence: {safeOcrStatus.confidence || 'unknown'}
               </span>
             </div>
             {pendingOcrResult && (
@@ -359,22 +409,22 @@ export default function PrescriptionUploadScreen() {
             )}
           </div>
 
-          {ocrStatus.warnings?.length > 0 && (
+          {(safeOcrStatus?.warnings || []).length > 0 && (
             <div style={{ marginTop: 12 }}>
               <strong>Warnings</strong>
               <ul style={{ margin: '8px 0 0 18px', color: colorSystem.light.textSecondary }}>
-                {ocrStatus.warnings.map((w, i) => (
+                {(safeOcrStatus.warnings || []).map((w, i) => (
                   <li key={i}>{w}</li>
                 ))}
               </ul>
             </div>
           )}
 
-          {ocrStatus.extracted_drugs?.length === 0 && (
+          {(safeOcrStatus?.extracted_drugs || []).length === 0 && (
             <p style={{ marginTop: 8 }}>No structured medications were extracted. Try retaking the photo with better lighting or focus.</p>
           )}
 
-          {ocrStatus.status === 'partial' && (
+          {safeOcrStatus.status === 'partial' && (
             <div style={partialActionRowStyle}>
               <NeoButton
                 onClick={handleProceedAfterPartial}
@@ -426,14 +476,29 @@ export default function PrescriptionUploadScreen() {
       {/* Extracted Medicines List */}
       {analysisResult?.ocrResult && (
         <PrescribedMedicinesList
-          medicines={analysisResult.ocrResult.extracted_drugs.map(drug => ({
-            name: drug.drug_name_as_written,
-            dose: drug.dose,
-            frequency: drug.frequency,
-            route: drug.route,
-            duration: drug.duration,
-            matched: !!drug.matched_drug_id
-          }))}
+          medicines={(safeExtractedDrugs || []).map((drug) => {
+            if (!drug || typeof drug !== 'object') {
+              return {
+                title: 'Untitled',
+                name: 'Untitled',
+                dose: 'Unknown dose',
+                frequency: 'Unknown frequency',
+                route: 'Unknown route',
+                duration: 'Unknown duration',
+                matched: false,
+              };
+            }
+            const safeTitle = drug?.title ?? drug?.drug_name_as_written ?? 'Untitled';
+            return {
+              title: safeTitle,
+              name: safeTitle,
+              dose: drug?.dose ?? 'Unknown dose',
+              frequency: drug?.frequency ?? 'Unknown frequency',
+              route: drug?.route ?? 'Unknown route',
+              duration: drug?.duration ?? 'Unknown duration',
+              matched: !!drug?.matched_drug_id,
+            };
+          })}
         />
       )}
 
@@ -475,7 +540,7 @@ const heroTitleStyle = {
   fontSize: '2.5rem',
   fontWeight: 700,
   color: colorSystem.light.textPrimary,
-  ...typographySystem.hero.title,
+  ...(typographySystem?.hero?.title || {}),
 };
 
 const heroCopyStyle = {

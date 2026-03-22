@@ -23,11 +23,11 @@ export const SegmentInsights: React.FC<SegmentInsightsProps> = ({ allMedicines }
   const getRiskColor = (level: string): string => {
     switch (level) {
       case 'high':
-        return '#e53e3e';
+        return 'var(--danger)';
       case 'moderate':
-        return '#f59e0b';
+        return 'var(--warning)';
       default:
-        return '#10b981';
+        return 'var(--success)';
     }
   };
 
@@ -38,7 +38,7 @@ export const SegmentInsights: React.FC<SegmentInsightsProps> = ({ allMedicines }
         <Card className="segment-insights__card">
           <CardHeader className="segment-insights__header">
             <h3 className="segment-insights__title">💊 Over-the-Counter (OTC)</h3>
-            <div className="segment-insights__percentage" style={{ color: '#10b981' }}>
+            <div className="segment-insights__percentage" style={{ color: 'var(--success)' }}>
               {otcInsight.percentage}%
             </div>
           </CardHeader>
@@ -89,7 +89,7 @@ export const SegmentInsights: React.FC<SegmentInsightsProps> = ({ allMedicines }
         <Card className="segment-insights__card">
           <CardHeader className="segment-insights__header">
             <h3 className="segment-insights__title">⚕️ Prescription (Rx)</h3>
-            <div className="segment-insights__percentage" style={{ color: '#f59e0b' }}>
+            <div className="segment-insights__percentage" style={{ color: 'var(--warning)' }}>
               {rxInsight.percentage}%
             </div>
           </CardHeader>

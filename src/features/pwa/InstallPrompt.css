@@ -43,7 +43,7 @@
 .install-prompt-text h3 {
   font-size: 16px;
   font-weight: 700;
-  color: white;
+  color: var(--ui-color-white);
   margin: 0 0 4px;
   line-height: 1.2;
 }
@@ -73,18 +73,18 @@
 }
 
 .install-prompt-btn.primary {
-  background: white;
+  background: var(--surface-primary);
   color: var(--accent);
 }
 
 .install-prompt-btn.primary:hover {
-  background: rgb(255 255 255 / 95%);
+  background: var(--surface-secondary);
   transform: scale(1.05);
 }
 
 .install-prompt-btn.secondary {
   background: rgb(255 255 255 / 20%);
-  color: white;
+  color: var(--ui-color-white);
   padding: 6px 8px;
   min-width: unset;
 }

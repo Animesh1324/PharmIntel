@@ -8,6 +8,7 @@ import DatabaseLoader from '../features/db/DatabaseLoader';
 // Eager imports for critical pages
 import NotFoundPage from '../features/not-found/NotFoundPage';
 import PasskeyManagementPage from '../features/auth/PasskeyManagementPage';
+import LanguagePreferencesPage from '../features/auth/LanguagePreferencesPage';
 import PrivacyPolicyPage from '../features/legal/PrivacyPolicyPage';
 import TermsOfServicePage from '../features/legal/TermsOfServicePage';
 import SplashScreen from '../screens/SplashScreen.jsx';
@@ -32,6 +33,7 @@ const ChatAssistantPage = lazy(() => import('../features/chat-assistant/ChatAssi
 const RemindersPage = lazy(() => import('../features/reminders/RemindersPage'));
 const ResourcesPage = lazy(() => import('../features/resources/ResourcesPage'));
 const PrescriptionUploadScreen = lazy(() => import('../features/prescription/PrescriptionUploadScreen.jsx'));
+const PrescriptionHistoryPage = lazy(() => import('../features/prescription/PrescriptionHistoryPage'));
 const ProductScanScreen = lazy(() => import('../features/productScanner/ProductScanScreen.jsx'));
 
 /**
@@ -74,6 +76,10 @@ export const routes: RouteObject[] = [
   {
     path: '/account/passkeys',
     element: <ProtectedLazyRoute component={PasskeyManagementPage} />,
+  },
+  {
+    path: '/account/language-preferences',
+    element: <ProtectedLazyRoute component={LanguagePreferencesPage} />,
   },
   {
     path: '/privacy',
@@ -140,6 +146,10 @@ export const routes: RouteObject[] = [
   {
     path: '/prescription/upload',
     element: <ProtectedLazyRoute component={PrescriptionUploadScreen} />,
+  },
+  {
+    path: '/prescription/history',
+    element: <ProtectedLazyRoute component={PrescriptionHistoryPage} />,
   },
   {
     path: '/product-scanner',

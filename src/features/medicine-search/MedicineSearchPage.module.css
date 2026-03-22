@@ -237,7 +237,7 @@
   padding: 0 6px;
   border-radius: var(--radius-pill);
   background: var(--gradient-accent);
-  color: #fff;
+  color: var(--ui-color-white);
   font-size: 0.72rem;
   font-weight: 700;
   box-shadow: 0 10px 20px rgb(var(--accent-rgb) / 24%);
@@ -479,7 +479,7 @@
 .toggleButton.comparisons,
 .aiInsightsToggleButton.active,
 .mobileMenuActionActive {
-  color: #fff;
+  color: var(--ui-color-white);
   border-color: transparent;
 }
 
@@ -501,7 +501,7 @@
 }
 
 .active {
-  color: #fff;
+  color: var(--ui-color-white);
 }
 
 .inactive {

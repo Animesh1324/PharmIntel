@@ -21,14 +21,14 @@ const SplashScreen: React.FC = () => {
   }, [navigate]);
 
   return (
-    <section className={styles['root']} aria-label="PharmaIntel Splash Screen">
+    <section className={styles['root']} aria-label="AushadhiAI Splash Screen">
       <div className={styles['ambientGlow']} />
       <div className={styles['logoShell']}>
         <div className={styles['logo']} aria-hidden="true">
           <span className={styles['pill']} />
           <span className={styles['cross']} />
         </div>
-        <h1 className={styles['title']}>PharmaIntel</h1>
+        <h1 className={styles['title']}>AushadhiAI</h1>
         <p className={styles['subtitle']}>Your Personal Health &amp; Medicine Companion</p>
       </div>
     </section>

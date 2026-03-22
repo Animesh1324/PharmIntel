@@ -14,9 +14,9 @@ const ArticlesScreen: React.FC = () => {
     <section className={styles['screen']}>
       <header className={styles['header']}>
         <p className={styles['eyebrow']}>Health Learning Articles</p>
-        <h1>Premium health insights inspired by Apple Health clarity</h1>
+        <h1>Medical-grade health education for everyday decisions</h1>
         <p>
-          Explore high-quality educational cards with trusted references and concise practical advice.
+          Explore evidence-informed guidance with trusted references and concise practical recommendations.
         </p>
       </header>
 

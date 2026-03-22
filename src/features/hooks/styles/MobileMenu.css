@@ -25,7 +25,7 @@
   bottom: 0;
   width: 100%;
   max-width: 400px;
-  background: white;
+  background: var(--surface-primary);
   box-shadow: 2px 0 8px rgb(0 0 0 / 15%);
   z-index: 1000;
   transform: translateX(-100%);
@@ -44,7 +44,7 @@
   align-items: center;
   justify-content: flex-end;
   padding: 16px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--border-soft);
 }
 
 .mobile-menu__close {
@@ -52,7 +52,7 @@
   border: none;
   font-size: 24px;
   cursor: pointer;
-  color: #6b7280;
+  color: var(--text-secondary);
   padding: 0;
   width: 32px;
   height: 32px;
@@ -64,8 +64,8 @@
 }
 
 .mobile-menu__close:hover {
-  background: #f3f4f6;
-  color: #1f2937;
+  background: var(--surface-secondary);
+  color: var(--text-primary);
 }
 
 .mobile-menu__content {
@@ -93,14 +93,14 @@
 }
 
 .mobile-menu::-webkit-scrollbar-track {
-  background: #f3f4f6;
+  background: var(--surface-secondary);
 }
 
 .mobile-menu::-webkit-scrollbar-thumb {
-  background: #d1d5db;
+  background: var(--border-soft);
   border-radius: 3px;
 }
 
 .mobile-menu::-webkit-scrollbar-thumb:hover {
-  background: #9ca3af;
+  background: var(--border-strong);
 }

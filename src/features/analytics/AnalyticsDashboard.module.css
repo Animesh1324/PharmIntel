@@ -83,7 +83,7 @@
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
   background: var(--gradient-accent);
-  color: #fff;
+  color: var(--ui-color-white);
   font-size: 0.94rem;
   font-weight: 700;
   box-shadow: 0 16px 26px rgb(var(--accent-rgb) / 16%);
@@ -397,3 +397,4 @@
     gap: 8px;
   }
 }
+

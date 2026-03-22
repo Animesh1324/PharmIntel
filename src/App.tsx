@@ -10,6 +10,7 @@ import OfflineIndicator from './features/pwa/OfflineIndicator';
 import FeedbackModal from './features/feedback/FeedbackModal';
 import UpdateNotificationBanner from './features/update-notification/UpdateNotificationBanner';
 import { errorLogger } from './features/services/errorLogger';
+import { ALL_LANGUAGES } from './i18n/i18n';
 
 const TOAST_DURATION = 2600;
 
@@ -70,9 +71,9 @@ const App: React.FC = () => {
 
     const handleLanguageChanged = (lng: string) => {
       const tForLang = i18n.getFixedT(lng);
-      const languageName = tForLang(
-        lng === 'en' ? 'header.languageEnglish' : 'header.languageHindi'
-      );
+      // Get the full language name from ALL_LANGUAGES
+      const langInfo = ALL_LANGUAGES.find(l => l.code === lng);
+      const languageName = langInfo?.name || lng;
       showToast(tForLang('header.languageChanged', { language: languageName }));
     };
 

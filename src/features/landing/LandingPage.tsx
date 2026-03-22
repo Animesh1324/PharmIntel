@@ -83,7 +83,7 @@ const LandingPage: React.FC = () => {
               <span className={styles['cross']} />
             </div>
           </div>
-          <h1 className={styles['title']}>PharmaIntel</h1>
+          <h1 className={styles['title']}>AushadhiAI</h1>
           <p className={styles['tagline']}>Smarter Healthcare Decisions, Powered by AI.</p>
           <p className={styles['description']}>
             A premium medicine intelligence companion for safer prescribing, faster review, and

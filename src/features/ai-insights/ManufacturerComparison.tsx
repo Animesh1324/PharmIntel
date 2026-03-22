@@ -34,11 +34,11 @@ export const ManufacturerComparison: React.FC<ManufacturerComparisonProps> = ({
   const getRiskColor = (level: string): string => {
     switch (level) {
       case 'high':
-        return '#e53e3e';
+        return 'var(--danger)';
       case 'moderate':
-        return '#f59e0b';
+        return 'var(--warning)';
       default:
-        return '#10b981';
+        return 'var(--success)';
     }
   };
 
@@ -74,7 +74,7 @@ export const ManufacturerComparison: React.FC<ManufacturerComparisonProps> = ({
                     </span>
                     <span
                       className="manufacturer-comparison__item-badge"
-                      style={{ background: '#e0e7ff', color: '#4f46e5' }}
+                      style={{ background: 'rgba(96, 165, 250, 0.12)', color: 'var(--accent)' }}
                     >
                       {mfg.trendingPercentage}% trending
                     </span>
@@ -90,8 +90,8 @@ export const ManufacturerComparison: React.FC<ManufacturerComparisonProps> = ({
                           key={seg}
                           className="manufacturer-comparison__segment-badge"
                           style={{
-                            background: seg === 'OTC' ? '#dcfce7' : '#fef3c7',
-                            color: seg === 'OTC' ? '#15803d' : '#b45309',
+                            background: seg === 'OTC' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(245, 158, 11, 0.15)',
+                            color: seg === 'OTC' ? 'var(--success)' : 'var(--warning)',
                           }}
                         >
                           {seg}
@@ -127,7 +127,7 @@ export const ManufacturerComparison: React.FC<ManufacturerComparisonProps> = ({
                             className="manufacturer-comparison__strength-fill"
                             style={{
                               width: `${mfg.medicineCount * 10}%`,
-                              background: mfg.trendingPercentage > 30 ? '#10b981' : '#f59e0b',
+                              background: mfg.trendingPercentage > 30 ? 'var(--success)' : 'var(--warning)',
                             }}
                           />
                         </div>

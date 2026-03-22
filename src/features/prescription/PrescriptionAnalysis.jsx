@@ -44,7 +44,7 @@ export default function PrescriptionAnalysis({ result, onSave, isSaving }) {
 
       {/* NEW: Clinical Reasoning Trace (Visual Timeline) */}
       {analysis.clinical_reasoning_trace && (
-        <div style={{ ...sectionStyle, background: 'linear-gradient(135deg, rgba(37, 99, 235, 0.06), rgba(147, 51, 234, 0.06))', borderRadius: 16, padding: 16, border: '1px solid rgba(255,255,255,0.4)', position: 'relative', overflow: 'hidden' }}>
+        <div style={{ ...sectionStyle, background: 'linear-gradient(135deg, rgba(37, 99, 235, 0.06), rgba(147, 51, 234, 0.06))', borderRadius: 16, padding: 16, border: '1px solid var(--border-soft)', position: 'relative', overflow: 'hidden' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
             <span style={{ fontSize: 20 }}>🧠</span>
             <strong style={{ ...sectionTitleStyle, color: colorSystem.brand.primaryStrong }}>Clinical Reasoning Trace</strong>
@@ -52,15 +52,15 @@ export default function PrescriptionAnalysis({ result, onSave, isSaving }) {
           <div style={{ display: 'grid', gap: 12 }}>
             <div style={{ position: 'relative', paddingLeft: 16, borderLeft: `2px solid ${colorSystem.brand.secondary}40` }}>
               <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', color: colorSystem.brand.secondary }}>Step 1: Validity</div>
-              <div style={{ fontSize: '0.85rem', color: colorSystem.light.textPrimary, marginTop: 4 }}>{analysis.clinical_reasoning_trace.step_1_extraction_validity}</div>
+              <div style={{ fontSize: '0.85rem', color: 'var(--text-primary)', marginTop: 4 }}>{analysis.clinical_reasoning_trace.step_1_extraction_validity}</div>
             </div>
             <div style={{ position: 'relative', paddingLeft: 16, borderLeft: `2px solid ${colorSystem.brand.primary}40` }}>
               <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', color: colorSystem.brand.primary }}>Step 2: Diagnosis Logic</div>
-              <div style={{ fontSize: '0.85rem', color: colorSystem.light.textPrimary, marginTop: 4 }}>{analysis.clinical_reasoning_trace.step_2_diagnosis_inference}</div>
+              <div style={{ fontSize: '0.85rem', color: 'var(--text-primary)', marginTop: 4 }}>{analysis.clinical_reasoning_trace.step_2_diagnosis_inference}</div>
             </div>
             <div style={{ position: 'relative', paddingLeft: 16, borderLeft: `2px solid ${colorSystem.medical.interaction}40` }}>
               <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', color: colorSystem.medical.interaction }}>Final Verdict</div>
-              <div style={{ fontSize: '0.85rem', color: colorSystem.light.textPrimary, marginTop: 4 }}>{analysis.clinical_reasoning_trace.final_verdict_reasoning}</div>
+              <div style={{ fontSize: '0.85rem', color: 'var(--text-primary)', marginTop: 4 }}>{analysis.clinical_reasoning_trace.final_verdict_reasoning}</div>
             </div>
           </div>
         </div>
@@ -77,7 +77,7 @@ export default function PrescriptionAnalysis({ result, onSave, isSaving }) {
       {clinicalInsights.lifestyle.length > 0 && (
         <div style={{ marginTop: 16, padding: 12, borderRadius: 12, background: 'rgba(52, 199, 89, 0.1)', border: `1px solid ${colorSystem.medical.safe}` }}>
           <strong style={{ fontSize: 13, color: colorSystem.medical.safe, textTransform: 'uppercase', letterSpacing: '0.5px' }}>🌿 Lifestyle & Diet Guidance</strong>
-          <ul style={{ marginTop: 8, paddingLeft: 16, fontSize: 14, color: colorSystem.light.textPrimary }}>
+          <ul style={{ marginTop: 8, paddingLeft: 16, fontSize: 14, color: 'var(--text-primary)' }}>
             {clinicalInsights.lifestyle.map((advice, i) => (
               <li key={i} style={{ marginBottom: 4 }}>{advice}</li>
             ))}
@@ -89,7 +89,7 @@ export default function PrescriptionAnalysis({ result, onSave, isSaving }) {
       {clinicalInsights.contraindications.length > 0 && (
         <div style={{ marginTop: 16, padding: 12, borderRadius: 12, background: 'rgba(255, 59, 48, 0.1)', border: `1px solid ${colorSystem.medical.critical}` }}>
           <strong style={{ fontSize: 13, color: colorSystem.medical.critical, textTransform: 'uppercase', letterSpacing: '0.5px' }}>⛔ CONTRAINDICATIONS DETECTED</strong>
-          <ul style={{ marginTop: 8, paddingLeft: 16, fontSize: 14, color: colorSystem.light.textPrimary }}>
+          <ul style={{ marginTop: 8, paddingLeft: 16, fontSize: 14, color: 'var(--text-primary)' }}>
             {clinicalInsights.contraindications.map((alert, i) => (
               <li key={i} style={{ marginBottom: 4 }}>{alert}</li>
             ))}
@@ -127,8 +127,8 @@ export default function PrescriptionAnalysis({ result, onSave, isSaving }) {
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <strong style={{ color: colorSystem.medical.interaction, fontSize: '0.85rem' }}>⚠️ {f.risk_type}</strong>
               </div>
-              <span style={{ fontSize: '0.85rem', color: colorSystem.light.textPrimary }}>{f.recommendation}</span>
-              {f.trigger_reason && <span style={{ fontSize: '0.75rem', color: colorSystem.light.textSecondary }}>Detected because: {f.trigger_reason}</span>}
+              <span style={{ fontSize: '0.85rem', color: 'var(--text-primary)' }}>{f.recommendation}</span>
+              {f.trigger_reason && <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>Detected because: {f.trigger_reason}</span>}
             </div>
           ))}
 
@@ -148,19 +148,19 @@ export default function PrescriptionAnalysis({ result, onSave, isSaving }) {
 
           {analysis.check_8_clinical_monitoring.required_labs?.length > 0 && (
             <div style={{ marginTop: 8, display: 'grid', gap: 8 }}>
-              <strong style={{ fontSize: '0.85rem', color: colorSystem.light.textSecondary, textTransform: 'uppercase' }}>Required Labs</strong>
+              <strong style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', textTransform: 'uppercase' }}>Required Labs</strong>
               {analysis.check_8_clinical_monitoring.required_labs.map((lab, i) => (
                 <div key={i} style={{
                   padding: '10px 12px',
                   borderRadius: 8,
-                  background: 'rgba(255, 255, 255, 0.4)',
+                  background: 'var(--surface-secondary)',
                   borderLeft: `3px solid ${colorSystem.brand.highlight}`
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                    <strong style={{ color: colorSystem.light.textPrimary, fontSize: '0.9rem' }}>{lab.test_name}</strong>
-                    <span style={{ fontSize: '0.8rem', padding: '2px 8px', borderRadius: 10, background: 'rgba(255,255,255,0.5)', color: colorSystem.light.textSecondary }}>{lab.frequency}</span>
+                    <strong style={{ color: 'var(--text-primary)', fontSize: '0.9rem' }}>{lab.test_name}</strong>
+                    <span style={{ fontSize: '0.8rem', padding: '2px 8px', borderRadius: 10, background: 'var(--surface-tertiary)', color: 'var(--text-secondary)' }}>{lab.frequency}</span>
                   </div>
-                  <div style={{ fontSize: '0.8rem', color: colorSystem.light.textSecondary }}>{lab.rationale}</div>
+                  <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>{lab.rationale}</div>
                 </div>
               ))}
             </div>
@@ -171,7 +171,7 @@ export default function PrescriptionAnalysis({ result, onSave, isSaving }) {
               {analysis.check_8_clinical_monitoring.vital_signs_to_watch?.length > 0 && (
                 <div style={{ padding: 12, borderRadius: 12, background: 'rgba(36, 185, 159, 0.08)' }}>
                   <strong style={{ display: 'block', color: colorSystem.brand.secondary, fontSize: '0.85rem', marginBottom: 6 }}>❤️ Vitals to Watch</strong>
-                  <ul style={{ margin: 0, paddingLeft: 16, fontSize: '0.85rem', color: colorSystem.light.textPrimary }}>
+                  <ul style={{ margin: 0, paddingLeft: 16, fontSize: '0.85rem', color: 'var(--text-primary)' }}>
                     {analysis.check_8_clinical_monitoring.vital_signs_to_watch.map((v, i) => <li key={i}>{v}</li>)}
                   </ul>
                 </div>
@@ -179,7 +179,7 @@ export default function PrescriptionAnalysis({ result, onSave, isSaving }) {
               {analysis.check_8_clinical_monitoring.symptom_watch_list?.length > 0 && (
                 <div style={{ padding: 12, borderRadius: 12, background: 'rgba(223, 91, 103, 0.08)' }}>
                   <strong style={{ display: 'block', color: colorSystem.medical.interaction, fontSize: '0.85rem', marginBottom: 6 }}>⚠️ Alert Symptoms</strong>
-                  <ul style={{ margin: 0, paddingLeft: 16, fontSize: '0.85rem', color: colorSystem.light.textPrimary }}>
+                  <ul style={{ margin: 0, paddingLeft: 16, fontSize: '0.85rem', color: 'var(--text-primary)' }}>
                     {analysis.check_8_clinical_monitoring.symptom_watch_list.map((s, i) => <li key={i}>{s}</li>)}
                   </ul>
                 </div>
@@ -201,11 +201,11 @@ export default function PrescriptionAnalysis({ result, onSave, isSaving }) {
           </p>
 
           {analysis.check_7_lifestyle_optimization.per_drug_guidance.map((drug, i) => (
-            <div key={i} style={{ marginBottom: 10, padding: 12, borderRadius: 12, background: 'rgba(255,255,255,0.5)', border: '1px solid rgba(255,255,255,0.6)' }}>
+            <div key={i} style={{ marginBottom: 10, padding: 12, borderRadius: 12, background: 'var(--surface-secondary)', border: '1px solid var(--border-soft)' }}>
               <strong style={{ color: colorSystem.brand.primaryStrong, display: 'block', marginBottom: 6 }}>{drug.drug_name}</strong>
               <div style={{ display: 'grid', gap: 6 }}>
                 {drug.guidance.nutrition_advice.recommended_foods.length > 0 && (
-                  <div style={{ fontSize: '0.85rem' }}><span style={{ marginRight: 6 }}>✅</span> <span style={{ color: colorSystem.light.textSecondary }}>Eat: {drug.guidance.nutrition_advice.recommended_foods.join(', ')}</span></div>
+                  <div style={{ fontSize: '0.85rem' }}><span style={{ marginRight: 6 }}>✅</span> <span style={{ color: 'var(--text-secondary)' }}>Eat: {drug.guidance.nutrition_advice.recommended_foods.join(', ')}</span></div>
                 )}
                 {drug.guidance.nutrition_advice.foods_to_avoid.length > 0 && (
                   <div style={{ fontSize: '0.85rem' }}><span style={{ marginRight: 6 }}>❌</span> <span style={{ color: colorSystem.medical.interaction }}>Avoid: {drug.guidance.nutrition_advice.foods_to_avoid.join(', ')}</span></div>
@@ -257,14 +257,14 @@ function MetricCard({ label, value, accent }) {
         gap: 8,
         padding: 16,
         borderRadius: 20,
-        background: 'rgba(255,255,255,0.68)',
-        border: '1px solid rgba(120,158,196,0.2)',
+        background: 'var(--surface-secondary)',
+        border: '1px solid var(--border-soft)',
       }}
     >
       <span style={{ fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.08em', color: accent, fontWeight: 700 }}>
         {label}
       </span>
-      <strong style={{ color: colorSystem.light.textPrimary, fontSize: '0.95rem' }}>{value}</strong>
+      <strong style={{ color: 'var(--text-primary)', fontSize: '0.95rem' }}>{value}</strong>
     </div>
   );
 }
@@ -284,9 +284,9 @@ const eyebrowStyle = {
   textTransform: 'uppercase',
 };
 
-const titleStyle = { margin: 0, color: colorSystem.light.textPrimary, fontSize: '1.35rem' };
+const titleStyle = { margin: 0, color: 'var(--text-primary)', fontSize: '1.35rem' };
 const metricGridStyle = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 16 };
 const sectionStyle = { display: 'grid', gap: 8 };
-const sectionTitleStyle = { color: colorSystem.light.textPrimary };
-const copyStyle = { margin: 0, color: colorSystem.light.textSecondary, lineHeight: 1.7 };
-const listStyle = { margin: 0, paddingLeft: 20, color: colorSystem.light.textSecondary, lineHeight: 1.7 };
+const sectionTitleStyle = { color: 'var(--text-primary)' };
+const copyStyle = { margin: 0, color: 'var(--text-secondary)', lineHeight: 1.7 };
+const listStyle = { margin: 0, paddingLeft: 20, color: 'var(--text-secondary)', lineHeight: 1.7 };

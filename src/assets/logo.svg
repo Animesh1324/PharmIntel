@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="440" height="120" viewBox="0 0 440 120" fill="none" role="img" aria-labelledby="logoTitle logoDesc">
-  <title id="logoTitle">PharmaIntel logo</title>
-  <desc id="logoDesc">Premium healthcare logo with glassmorphic icon, medical cross, pulse trace, and PharmaIntel wordmark.</desc>
+  <title id="logoTitle">AushadhiAI logo</title>
+  <desc id="logoDesc">Premium healthcare logo with glassmorphic icon, medical cross, pulse trace, and AushadhiAI wordmark.</desc>
   <defs>
     <linearGradient id="piGlassBg" x1="18" y1="12" x2="102" y2="96" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#f8fbff"/>
@@ -34,5 +34,5 @@
   <path d="M60 39v30" stroke="#ffffff" stroke-width="7.2" stroke-linecap="round"/>
   <path d="M42 73h11l4-8 6 15 5-8h10" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
 
-  <text x="132" y="72" fill="url(#piWordmark)" font-family="SF Pro Display, SF Pro Text, Inter, -apple-system, Segoe UI, sans-serif" font-size="48" font-weight="700" letter-spacing="-0.96">PharmaIntel</text>
+  <text x="132" y="72" fill="url(#piWordmark)" font-family="SF Pro Display, SF Pro Text, Inter, -apple-system, Segoe UI, sans-serif" font-size="48" font-weight="700" letter-spacing="-0.96">AushadhiAI</text>
 </svg>

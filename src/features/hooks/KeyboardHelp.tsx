@@ -39,16 +39,17 @@ export const KeyboardHelp: React.FC<KeyboardHelpProps> = ({ isOpen, onClose }) =
     >
       <div
         style={{
-          background: 'white',
+          background: 'var(--surface-primary)',
           borderRadius: 12,
           padding: '32px',
           maxWidth: 400,
+          border: '1px solid var(--border-soft)',
           boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1)',
         }}
         onClick={(e) => e.stopPropagation()}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
-          <h2 style={{ margin: 0, fontSize: 20, fontWeight: 600 }}>
+          <h2 style={{ margin: 0, fontSize: 20, fontWeight: 600, color: 'var(--text-primary)' }}>
             ⌨️ {t('keyboard.title') || 'Keyboard Shortcuts'}
           </h2>
           <button
@@ -59,7 +60,7 @@ export const KeyboardHelp: React.FC<KeyboardHelpProps> = ({ isOpen, onClose }) =
               border: 'none',
               fontSize: 24,
               cursor: 'pointer',
-              color: '#6b7280',
+              color: 'var(--text-secondary)',
             }}
           >
             ×
@@ -69,15 +70,15 @@ export const KeyboardHelp: React.FC<KeyboardHelpProps> = ({ isOpen, onClose }) =
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           {shortcuts.map(({ key, action }) => (
             <div key={key} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ color: '#6b7280', fontSize: 14 }}>{action}</span>
+              <span style={{ color: 'var(--text-secondary)', fontSize: 14 }}>{action}</span>
               <code
                 style={{
-                  background: '#f3f4f6',
+                  background: 'var(--surface-secondary)',
                   padding: '4px 8px',
                   borderRadius: 4,
                   fontSize: 12,
                   fontWeight: 600,
-                  color: '#1f2937',
+                  color: 'var(--text-primary)',
                 }}
               >
                 {key}

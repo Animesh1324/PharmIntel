@@ -1,5 +1,6 @@
 import React from 'react';
 import { AuthProvider } from '../features/auth/AuthContext';
+import { LanguageProvider } from '../features/language/LanguageContext';
 import { ThemeProvider } from '../features/theme/ThemeProvider';
 
 /**
@@ -10,7 +11,9 @@ import { ThemeProvider } from '../features/theme/ThemeProvider';
 export const Providers: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return (
     <ThemeProvider>
-      <AuthProvider>{children}</AuthProvider>
+      <LanguageProvider>
+        <AuthProvider>{children}</AuthProvider>
+      </LanguageProvider>
     </ThemeProvider>
   );
 };

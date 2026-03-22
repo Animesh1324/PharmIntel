@@ -64,7 +64,7 @@
     height: 32px;
     border-radius: 8px;
     background: var(--semantic-warning, #f59e0b);
-    color: #fff;
+    color: var(--ui-color-white);
     display: flex;
     align-items: center;
     justify-content: center;

@@ -16,13 +16,13 @@
 .page-header h1 {
   font-size: 2.5rem;
   font-weight: 700;
-  color: #1a202c;
+  color: var(--text-primary);
   margin-bottom: 0.5rem;
 }
 
 .subtitle {
   font-size: 1.1rem;
-  color: #718096;
+  color: var(--text-secondary);
 }
 
 /* Search Section */
@@ -41,7 +41,9 @@
   flex: 1;
   padding: 1rem 1.5rem;
   font-size: 1rem;
-  border: 2px solid #e2e8f0;
+  border: 1px solid var(--border-soft);
+  background: var(--surface-secondary);
+  color: var(--text-primary);
   border-radius: 12px;
   transition: all 0.2s;
 }
@@ -56,8 +58,8 @@
   padding: 1rem 2rem;
   font-size: 1rem;
   font-weight: 600;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  background: linear-gradient(135deg, var(--accent) 0%, rgba(96, 165, 250, 0.8) 100%);
+  color: var(--ui-color-white);
   border: none;
   border-radius: 12px;
   cursor: pointer;
@@ -84,8 +86,8 @@
 
 .api-badge {
   padding: 0.5rem 1rem;
-  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-  color: white;
+  background: linear-gradient(135deg, var(--accent) 0%, rgba(96, 165, 250, 0.85) 100%);
+  color: var(--ui-color-white);
   border-radius: 20px;
   font-size: 0.85rem;
   font-weight: 600;
@@ -101,8 +103,8 @@
   width: 60px;
   height: 60px;
   margin: 0 auto 1.5rem;
-  border: 4px solid #e2e8f0;
-  border-top-color: #667eea;
+  border: 4px solid var(--border-soft);
+  border-top-color: var(--accent);
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
@@ -114,14 +116,15 @@
 }
 
 .loading-detail {
-  color: #718096;
+  color: var(--text-secondary);
   font-size: 0.9rem;
   margin-top: 0.5rem;
 }
 
 /* Results Section */
 .results-section {
-  background: white;
+  background: var(--surface-primary);
+  border: 1px solid var(--border-soft);
   border-radius: 16px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 10px 15px rgba(0, 0, 0, 0.1);
   padding: 2rem;
@@ -129,7 +132,7 @@
 }
 
 .drug-header {
-  border-bottom: 2px solid #e2e8f0;
+  border-bottom: 1px solid var(--border-soft);
   padding-bottom: 1.5rem;
   margin-bottom: 2rem;
 }
@@ -137,7 +140,7 @@
 .drug-header h2 {
   font-size: 2rem;
   font-weight: 700;
-  color: #1a202c;
+  color: var(--text-primary);
   margin-bottom: 0.5rem;
 }
 
@@ -145,7 +148,7 @@
   display: inline-block;
   padding: 0.35rem 0.75rem;
   background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-  color: white;
+  color: var(--ui-color-white);
   border-radius: 16px;
   font-size: 0.85rem;
   font-weight: 600;
@@ -176,7 +179,7 @@
 
 .tab {
   padding: 0.9rem 1.4rem;
-  background: linear-gradient(180deg, rgb(255 255 255 / 68%), rgb(245 250 255 / 54%));
+  background: var(--surface-secondary);
   border: 1px solid transparent;
   border-radius: var(--radius-pill, 999px);
   cursor: pointer;
@@ -185,7 +188,7 @@
   color: var(--text-secondary);
   transition: all 0.22s ease;
   white-space: nowrap;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 52%);
+  box-shadow: none;
   scroll-snap-align: start;
 }
 
@@ -197,10 +200,10 @@
 }
 
 .tab-active {
-  color: #fff;
-  background: linear-gradient(135deg, #2c7cf0 0%, #1f5ed8 100%);
-  border-color: rgb(var(--accent-rgb, 37 99 235) / 22%);
-  box-shadow: 0 16px 30px rgb(44 124 240 / 18%), inset 0 1px 0 rgb(255 255 255 / 32%);
+  color: var(--ui-color-white);
+  background: linear-gradient(135deg, var(--accent) 0%, rgba(96, 165, 250, 0.85) 100%);
+  border-color: rgba(96, 165, 250, 0.22);
+  box-shadow: 0 16px 30px rgba(96, 165, 250, 0.18);
 }
 
 .tab-content {
@@ -215,12 +218,12 @@
 .data-section h3 {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #2d3748;
+  color: var(--text-primary);
   margin-bottom: 1rem;
 }
 
 .section-note {
-  color: #718096;
+  color: var(--text-secondary);
   font-size: 0.9rem;
   margin-bottom: 1rem;
 }
@@ -230,14 +233,14 @@
 .event-card,
 .interaction-card,
 .detail-card {
-  background: linear-gradient(180deg, rgb(255 255 255 / 92%), rgb(244 248 255 / 82%));
+  background: var(--surface-secondary);
   border: 1px solid var(--border-soft);
-  border-left: 4px solid rgb(var(--accent-rgb, 37 99 235) / 34%);
+  border-left: 4px solid rgba(96, 165, 250, 0.34);
   border-radius: 14px;
   padding: 1.25rem;
   margin-bottom: 1rem;
   transition: all 0.22s ease;
-  box-shadow: var(--shadow-sm, 0 6px 16px rgb(15 23 42 / 8%)), inset 0 1px 0 rgb(255 255 255 / 60%);
+  box-shadow: var(--shadow-sm);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
@@ -247,8 +250,8 @@
 .interaction-card:hover,
 .detail-card:hover {
   transform: translateX(4px);
-  border-color: rgb(var(--accent-rgb, 37 99 235) / 28%);
-  box-shadow: 0 16px 30px rgb(15 23 42 / 14%), inset 0 1px 0 rgb(255 255 255 / 62%);
+  border-color: rgba(96, 165, 250, 0.28);
+  box-shadow: 0 16px 30px rgba(15, 23, 42, 0.14);
 }
 
 .recall-header,
@@ -269,30 +272,30 @@
 }
 
 .class-i {
-  background: linear-gradient(135deg, #f78b96 0%, #fcd670 100%);
-  color: #7f1d1d;
+  background: rgba(248, 113, 113, 0.12);
+  color: var(--danger);
 }
 
 .class-ii {
-  background: linear-gradient(135deg, rgb(var(--accent-rgb, 37 99 235) / 16%), rgb(111 157 255 / 16%));
-  color: #1e3a8a;
+  background: linear-gradient(135deg, rgba(96, 165, 250, 0.16), rgba(111, 157, 255, 0.16));
+  color: var(--accent);
 }
 
 .class-iii {
-  background: linear-gradient(135deg, rgb(34 197 94 / 14%), rgb(16 185 129 / 14%));
-  color: #0f5132;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(16, 185, 129, 0.14));
+  color: var(--success);
 }
 
 .recall-date,
 .event-date {
-  color: #718096;
+  color: var(--text-secondary);
   font-size: 0.85rem;
 }
 
 .serious-badge {
   padding: 0.35rem 0.75rem;
-  background: linear-gradient(135deg, #f78b96 0%, #fcd670 100%);
-  color: #7f1d1d;
+  background: rgba(248, 113, 113, 0.12);
+  color: var(--danger);
   border-radius: 16px;
   font-size: 0.75rem;
   font-weight: 700;
@@ -372,7 +375,7 @@
 .empty-state {
   text-align: center;
   padding: 4rem 2rem;
-  color: #718096;
+  color: var(--text-secondary);
 }
 
 /* Errors */
@@ -396,7 +399,7 @@
   padding: 2rem;
   background: linear-gradient(135deg, #2c7cf0 0%, #1fcab6 100%);
   border-radius: 16px;
-  color: white;
+  color: var(--ui-color-white);
   box-shadow: 0 28px 54px rgb(12 25 44 / 18%);
 }
 
