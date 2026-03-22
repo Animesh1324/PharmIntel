@@ -14,13 +14,16 @@ const isValidLanguage = (lang: unknown): lang is typeof LANGUAGE_CODES[number] =
   return typeof lang === 'string' && LANGUAGE_CODES.includes(lang as never);
 };
 const initialLang = storedLanguage && isValidLanguage(storedLanguage) ? storedLanguage : 'en';
+const fallbackLng = LANGUAGE_CODES.includes('en' as never) ? 'en' : LANGUAGE_CODES[0];
 
 i18n
   .use(initReactI18next)
   .init({
     resources,
-    lng: initialLang,
-    fallbackLng: 'en',
+    lng: resources[initialLang] ? initialLang : fallbackLng,
+    fallbackLng,
+    supportedLngs: LANGUAGE_CODES,
+    initImmediate: false, // keep synchronous to avoid first-render flash
     debug: import.meta.env.DEV,
     interpolation: {
       escapeValue: false, // not needed for react as it escapes by default

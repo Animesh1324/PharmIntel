@@ -1,23 +1,23 @@
-import React, { useEffect, useState, useCallback, useMemo } from 'react';
+import React, { useEffect, useState, useCallback, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import PageWrapper from '../../shared/PageWrapper';
 import { NeoButton } from '../../ui-kit';
 import { useAuth } from './useAuth';
 import { preferencesAPI, type LanguageCode, type UserPreferences } from '../user-preferences/preferencesService';
-import { ALL_LANGUAGES } from '../../i18n/i18n';
 import { useLanguageContext } from '../language/LanguageContext';
 import styles from './LanguagePreferencesPage.module.css';
 
 const LanguagePreferencesPage: React.FC = () => {
   const { t } = useTranslation();
-  const { language, setLanguage } = useLanguageContext();
+  const { language, setLanguage, userEnabledLanguages, setUserEnabledLanguages, allLanguages, loading: languageLoading } = useLanguageContext();
   const { user } = useAuth();
+  const hydrationGuard = useRef(false);
 
   const [preferences, setPreferences] = useState<UserPreferences | null>(null);
   const [enabledLanguages, setEnabledLanguages] = useState<Set<LanguageCode>>(
-    new Set(['en', 'hi'] as LanguageCode[])
+    () => new Set(userEnabledLanguages as LanguageCode[])
   );
-  const [selectedLanguage, setSelectedLanguage] = useState<LanguageCode>('en');
+  const [selectedLanguage, setSelectedLanguage] = useState<LanguageCode>(language);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -29,9 +29,19 @@ const LanguagePreferencesPage: React.FC = () => {
   }, [language]);
 
   useEffect(() => {
+    setEnabledLanguages(new Set(userEnabledLanguages));
+  }, [userEnabledLanguages]);
+
+  useEffect(() => {
+    hydrationGuard.current = false;
+  }, [user?.id]);
+
+  useEffect(() => {
     const loadPreferences = async () => {
+      if (hydrationGuard.current) return;
       if (!user?.id) {
         setLoading(false);
+        hydrationGuard.current = true;
         return;
       }
 
@@ -41,17 +51,23 @@ const LanguagePreferencesPage: React.FC = () => {
       try {
         const userPrefs = await preferencesAPI.getPreferences(user.id);
         setPreferences(userPrefs);
-        setEnabledLanguages(new Set(userPrefs.enabledLanguages || ['en', 'hi']));
-        setSelectedLanguage((userPrefs.defaultLanguage || 'en') as LanguageCode);
+        const enabled = (userPrefs.enabledLanguages || userEnabledLanguages || ['en', 'hi']) as LanguageCode[];
+        setEnabledLanguages(new Set(enabled));
+        setSelectedLanguage((userPrefs.defaultLanguage || language || 'en') as LanguageCode);
+        await setUserEnabledLanguages(enabled);
+        if (userPrefs.defaultLanguage && userPrefs.defaultLanguage !== language) {
+          await setLanguage(userPrefs.defaultLanguage as LanguageCode);
+        }
       } catch {
         setError(t('common.errorLoadingData', { defaultValue: 'Failed to load preferences' }));
       } finally {
         setLoading(false);
+        hydrationGuard.current = true;
       }
     };
 
     void loadPreferences();
-  }, [user?.id, t]);
+  }, [user?.id, t, language, setLanguage, setUserEnabledLanguages, userEnabledLanguages]);
 
   const handleToggleLanguage = useCallback((langCode: LanguageCode) => {
     setEnabledLanguages((prev) => {
@@ -72,7 +88,7 @@ const LanguagePreferencesPage: React.FC = () => {
   }, []);
 
   const handleSave = useCallback(async () => {
-    if (!user?.id || !preferences) return;
+    if (!user?.id) return;
 
     setSaving(true);
     setError(null);
@@ -81,12 +97,12 @@ const LanguagePreferencesPage: React.FC = () => {
     try {
       const enabledArray = Array.from(enabledLanguages) as LanguageCode[];
 
-      const updated = await preferencesAPI.updatePreferences(user.id, {
+      await preferencesAPI.updatePreferences(user.id, {
         enabledLanguages: enabledArray,
         defaultLanguage: selectedLanguage,
       });
 
-      setPreferences(updated);
+      await setUserEnabledLanguages(enabledArray);
       await setLanguage(selectedLanguage);
       setSuccessMessage(
         t('common.saved', { defaultValue: 'Language preferences saved successfully!' })
@@ -99,7 +115,7 @@ const LanguagePreferencesPage: React.FC = () => {
     } finally {
       setSaving(false);
     }
-  }, [user?.id, preferences, enabledLanguages, selectedLanguage, setLanguage, t]);
+  }, [user?.id, enabledLanguages, selectedLanguage, setLanguage, setUserEnabledLanguages, t]);
 
   const hasChanges = useMemo(() => {
     if (!preferences) return false;
@@ -112,7 +128,7 @@ const LanguagePreferencesPage: React.FC = () => {
     );
   }, [preferences, enabledLanguages, selectedLanguage]);
 
-  if (loading) {
+  if (loading || languageLoading) {
     return (
       <PageWrapper title={t('settings.languagePreferences', { defaultValue: 'Language Preferences' })}>
         <div className={styles['pageContainer']}>
@@ -149,7 +165,7 @@ const LanguagePreferencesPage: React.FC = () => {
               value={selectedLanguage}
               onChange={(event) => setSelectedLanguage(event.target.value as LanguageCode)}
             >
-              {ALL_LANGUAGES.map((lang) => (
+              {allLanguages.map((lang) => (
                 <option key={lang.code} value={lang.code}>
                   {t(`languages.${lang.code}`, { defaultValue: lang.name })}
                 </option>
@@ -161,7 +177,7 @@ const LanguagePreferencesPage: React.FC = () => {
           {successMessage && <div className={styles['alert'] + ' ' + styles['alertSuccess']}>{successMessage}</div>}
 
           <div className={styles['languagesList']}>
-            {ALL_LANGUAGES.map((lang) => {
+            {allLanguages.map((lang) => {
               const isEnabled = enabledLanguages.has(lang.code);
               const isOnlyOne = enabledLanguages.size === 1 && isEnabled;
               const languageLabel = t(`languages.${lang.code}`, { defaultValue: lang.name });

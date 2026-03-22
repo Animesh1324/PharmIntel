@@ -6,9 +6,8 @@ import { useAuth } from '../features/auth/useAuth';
 import { DarkModeToggle } from './DarkModeToggle';
 import { logger } from '../utils/logger';
 import Logo from '../components/Logo.jsx';
-import { ALL_LANGUAGES } from '../i18n/i18n';
-import { preferencesAPI, type LanguageCode } from '../features/user-preferences/preferencesService';
 import { useLanguageContext } from '../features/language/LanguageContext';
+import type { LanguageCode } from '../features/user-preferences/preferencesService';
 
 const NAV_LINKS = [
   { to: '/dashboard', key: 'home.title' },
@@ -21,44 +20,18 @@ const NAV_LINKS = [
 ];
 
 function Header() {
-  const { t, i18n } = useTranslation();
-  const { setLanguage } = useLanguageContext();
+  const { t } = useTranslation();
+  const { language, setLanguage, userEnabledLanguages, allLanguages, loading: languageLoading } = useLanguageContext();
   const { user, isAuthenticated, logout, loading } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
-  const [enabledLanguages, setEnabledLanguages] = useState<LanguageCode[]>(['en', 'hi']);
   const profileShellRef = useRef<HTMLDivElement | null>(null);
   const profileMenuRef = useRef<HTMLDivElement | null>(null);
   const profileTriggerRef = useRef<HTMLButtonElement | null>(null);
   const isOnline = useNetworkStatus();
 
-  const language = i18n.language;
   const profileLabel = user?.name || user?.email?.split('@')[0] || 'User';
   const canManagePasskeys = typeof window !== 'undefined' && 'PublicKeyCredential' in window;
-
-  // Load user language preferences
-  useEffect(() => {
-    const loadLanguagePreferences = async () => {
-      if (!user?.id) {
-        // Not authenticated, use default enabled languages
-        setEnabledLanguages(['en', 'hi']);
-        return;
-      }
-
-      try {
-        const prefs = await preferencesAPI.getPreferences(user.id);
-        if (prefs.enabledLanguages && prefs.enabledLanguages.length > 0) {
-          setEnabledLanguages(prefs.enabledLanguages);
-        }
-      } catch (err) {
-        logger.error('Failed to load language preferences', { error: err });
-        // Fall back to defaults on error
-        setEnabledLanguages(['en', 'hi']);
-      }
-    };
-
-    void loadLanguagePreferences();
-  }, [user?.id]);
 
   const handleLanguageChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     const lng = event.target.value as LanguageCode;
@@ -214,8 +187,10 @@ function Header() {
 
   // Memoize available languages (only those enabled by user)
   const availableLanguagesForDropdown = useMemo(() => {
-    return ALL_LANGUAGES.filter(lang => enabledLanguages.includes(lang.code));
-  }, [enabledLanguages]);
+    const enabledSet = new Set(userEnabledLanguages);
+    const filtered = allLanguages.filter((lang) => enabledSet.has(lang.code));
+    return filtered.length ? filtered : allLanguages;
+  }, [userEnabledLanguages, allLanguages]);
 
   return (
     <header className="app-header">
@@ -232,7 +207,7 @@ function Header() {
         <div className="app-header__utilities">
           <label className="app-header__lang">
             <span>{t('header.languageLabel')}:</span>
-            <select value={language} onChange={handleLanguageChange}>
+            <select value={language} onChange={handleLanguageChange} disabled={languageLoading}>
               {availableLanguagesForDropdown.map((lang) => (
                 <option key={lang.code} value={lang.code}>
                   {t(`languages.${lang.code}`, { defaultValue: lang.name })}

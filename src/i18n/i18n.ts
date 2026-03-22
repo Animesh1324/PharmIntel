@@ -1,49 +1,42 @@
-import en from './locales/en.json';
-import hi from './locales/hi.json';
-import bn from './locales/bn.json';
-import ta from './locales/ta.json';
-import te from './locales/te.json';
-import mr from './locales/mr.json';
-import gu from './locales/gu.json';
-import kn from './locales/kn.json';
-import ml from './locales/ml.json';
-import pa from './locales/pa.json';
-import or_lang from './locales/or.json';
-import as_lang from './locales/as.json';
-import ur from './locales/ur.json';
+import type { Resource } from 'i18next';
 
-// All available languages (can be used for public API, Settings page, etc.)
-export const ALL_LANGUAGES = [
-  { code: 'en', name: 'English' },
-  { code: 'hi', name: 'हिंदी (Hindi)' },
-  { code: 'bn', name: 'বাংলা (Bengali)' },
-  { code: 'ta', name: 'தமிழ் (Tamil)' },
-  { code: 'te', name: 'తెలుగు (Telugu)' },
-  { code: 'mr', name: 'मराठी (Marathi)' },
-  { code: 'gu', name: 'ગુજરાતી (Gujarati)' },
-  { code: 'kn', name: 'ಕನ್ನಡ (Kannada)' },
-  { code: 'ml', name: 'മലയാളം (Malayalam)' },
-  { code: 'pa', name: 'ਪੰਜਾਬੀ (Punjabi)' },
-  { code: 'or', name: 'ଓଡ଼ିଆ (Odia)' },
-  { code: 'as', name: 'অসমীয়া (Assamese)' },
-  { code: 'ur', name: 'اردو (Urdu)' },
-] as const;
-
-// Extract language codes for use in i18next
-export const LANGUAGE_CODES = ALL_LANGUAGES.map(lang => lang.code);
-
-export const resources = {
-  en: { translation: en },
-  hi: { translation: hi },
-  bn: { translation: bn },
-  ta: { translation: ta },
-  te: { translation: te },
-  mr: { translation: mr },
-  gu: { translation: gu },
-  kn: { translation: kn },
-  ml: { translation: ml },
-  pa: { translation: pa },
-  or: { translation: or_lang },
-  as: { translation: as_lang },
-  ur: { translation: ur },
+// Friendly display names for known languages; file name is used as fallback label.
+const LANGUAGE_NAME_MAP: Record<string, string> = {
+  en: 'English',
+  hi: 'हिंदी (Hindi)',
+  bn: 'বাংলা (Bengali)',
+  ta: 'தமிழ் (Tamil)',
+  te: 'తెలుగు (Telugu)',
+  mr: 'मराठी (Marathi)',
+  gu: 'ગુજરાતી (Gujarati)',
+  kn: 'ಕನ್ನಡ (Kannada)',
+  ml: 'മലയാളം (Malayalam)',
+  pa: 'ਪੰਜਾਬੀ (Punjabi)',
+  or: 'ଓଡ଼ିଆ (Odia)',
+  as: 'অসমীয়া (Assamese)',
+  ur: 'اردو (Urdu)',
 };
+
+// Auto-load every JSON file in ./locales at build time. Vite inlines them eagerly.
+const localeModules = import.meta.glob('./locales/*.json', { eager: true }) as Record<
+  string,
+  { default: Record<string, unknown> }
+>;
+
+// Build resources and language metadata from discovered locale files
+const resources = Object.entries(localeModules).reduce<Resource>((acc, [path, mod]) => {
+  const codeMatch = path.match(/\.\/locales\/([a-zA-Z-]+)\.json$/);
+  const code = codeMatch?.[1];
+  if (!code) return acc;
+  acc[code] = { translation: mod.default };
+  return acc;
+}, {} as Resource);
+
+// Derive language arrays from discovered locale files
+export const LANGUAGE_CODES = Object.keys(resources);
+export const ALL_LANGUAGES = LANGUAGE_CODES.map((code) => ({
+  code,
+  name: LANGUAGE_NAME_MAP[code] || code,
+})) as const;
+
+export { resources };
