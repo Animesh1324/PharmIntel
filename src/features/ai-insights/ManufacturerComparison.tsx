@@ -31,14 +31,14 @@ export const ManufacturerComparison: React.FC<ManufacturerComparisonProps> = ({
     onSelectManufacturer?.(mfg);
   };
 
-  const getRiskColor = (level: string): string => {
+  const getRiskClass = (level: string): string => {
     switch (level) {
       case 'high':
-        return 'var(--danger)';
+        return 'manufacturer-comparison__risk-level--high';
       case 'moderate':
-        return 'var(--warning)';
+        return 'manufacturer-comparison__risk-level--moderate';
       default:
-        return 'var(--success)';
+        return 'manufacturer-comparison__risk-level--low';
     }
   };
 
@@ -73,8 +73,7 @@ export const ManufacturerComparison: React.FC<ManufacturerComparisonProps> = ({
                       {mfg.medicineCount} medicine{mfg.medicineCount !== 1 ? 's' : ''}
                     </span>
                     <span
-                      className="manufacturer-comparison__item-badge"
-                      style={{ background: 'rgba(96, 165, 250, 0.12)', color: 'var(--accent)' }}
+                      className="manufacturer-comparison__item-badge manufacturer-comparison__item-badge--trending"
                     >
                       {mfg.trendingPercentage}% trending
                     </span>
@@ -88,11 +87,11 @@ export const ManufacturerComparison: React.FC<ManufacturerComparisonProps> = ({
                       {mfg.segments.map((seg) => (
                         <span
                           key={seg}
-                          className="manufacturer-comparison__segment-badge"
-                          style={{
-                            background: seg === 'OTC' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(245, 158, 11, 0.15)',
-                            color: seg === 'OTC' ? 'var(--success)' : 'var(--warning)',
-                          }}
+                          className={`manufacturer-comparison__segment-badge ${
+                            seg === 'OTC'
+                              ? 'manufacturer-comparison__segment-badge--otc'
+                              : 'manufacturer-comparison__segment-badge--rx'
+                          }`}
                         >
                           {seg}
                         </span>
@@ -102,7 +101,7 @@ export const ManufacturerComparison: React.FC<ManufacturerComparisonProps> = ({
 
                   <div className="manufacturer-comparison__stat-row">
                     <span className="manufacturer-comparison__stat-label">Risk Level:</span>
-                    <span style={{ color: getRiskColor(mfg.averageRiskLevel), fontWeight: 600 }}>
+                    <span className={`manufacturer-comparison__risk-level ${getRiskClass(mfg.averageRiskLevel)}`}>
                       {mfg.averageRiskLevel.toUpperCase()}
                     </span>
                   </div>
@@ -124,11 +123,17 @@ export const ManufacturerComparison: React.FC<ManufacturerComparisonProps> = ({
                         <h5 className="manufacturer-comparison__detail-title">Portfolio Strength</h5>
                         <div className="manufacturer-comparison__strength-bar">
                           <div
-                            className="manufacturer-comparison__strength-fill"
-                            style={{
-                              width: `${mfg.medicineCount * 10}%`,
-                              background: mfg.trendingPercentage > 30 ? 'var(--success)' : 'var(--warning)',
-                            }}
+                            className={`manufacturer-comparison__strength-fill ${
+                              mfg.medicineCount >= 8
+                                ? 'manufacturer-comparison__strength-fill--high'
+                                : mfg.medicineCount >= 4
+                                  ? 'manufacturer-comparison__strength-fill--medium'
+                                  : 'manufacturer-comparison__strength-fill--low'
+                            } ${
+                              mfg.trendingPercentage > 30
+                                ? 'manufacturer-comparison__strength-fill--positive'
+                                : 'manufacturer-comparison__strength-fill--caution'
+                            }`}
                           />
                         </div>
                         <span className="manufacturer-comparison__strength-text">

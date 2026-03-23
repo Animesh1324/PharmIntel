@@ -1,14 +1,29 @@
 .screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  align-items: center;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.header {
   display: grid;
-  gap: 20px;
+  gap: var(--space-3);
 }
 
 .header h1 {
-  margin: 8px 0 0;
+  margin: 0;
+  font-size: clamp(1.6rem, 2.4vw, 2.4rem);
+  line-height: 1.16;
 }
 
 .header p {
-  margin-top: 8px;
+  margin: 0;
+  max-width: 76ch;
+  line-height: 1.65;
 }
 
 .eyebrow {
@@ -23,13 +38,15 @@
 .articleGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: var(--space-4);
+  align-items: stretch;
 }
 
 .articleCard {
   display: grid;
-  gap: 12px;
-  min-height: 270px;
+  gap: var(--space-3);
+  min-height: 300px;
+  height: 100%;
 }
 
 .articleCard h3 {
@@ -41,9 +58,9 @@
 }
 
 .articleImageWrap {
-  border-radius: 16px;
+  border-radius: var(--radius-md);
   overflow: hidden;
-  height: 152px;
+  height: 168px;
   background: var(--bg-muted);
 }
 
@@ -86,8 +103,8 @@
 
 .detailBody {
   display: grid;
-  gap: 14px;
-  padding: 22px;
+  gap: var(--space-4);
+  padding: var(--space-6);
 }
 
 .detailBody h1 {
@@ -114,9 +131,12 @@
   gap: 8px;
 }
 
-@media (width <= 860px) {
+@media (width <=860px) {
   .articleGrid {
     grid-template-columns: 1fr;
   }
-}
 
+  .articleCard {
+    min-height: 0;
+  }
+}

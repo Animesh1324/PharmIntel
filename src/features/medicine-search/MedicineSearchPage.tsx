@@ -319,15 +319,15 @@ const MedicineSearchPage: React.FC = () => {
   const renderState = determineRenderState(loading, error, debouncedQuery, safeItems);
 
   return (
-    <PageWrapper fullWidth>
-      <Breadcrumb
-        items={[
-          { label: t('home.title'), path: '/' },
-          { label: t('medicines.title'), path: '/medicines' },
-          { label: t('medicineSearch.title') },
-        ]}
-      />
-
+    <PageWrapper>
+      <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 mt-10 pb-20" style={{ backgroundColor: 'var(--background-dark)' }}>
+        <Breadcrumb
+          items={[
+            { label: t('home.title'), path: '/' },
+            { label: t('medicines.title'), path: '/medicines' },
+            { label: t('medicineSearch.title') },
+          ]}
+        />
       <section className={styles['searchSurface']}>
         <div className={styles['searchIntro']}>
           <span className={styles['searchEyebrow']}>Clinical Search</span>
@@ -339,7 +339,6 @@ const MedicineSearchPage: React.FC = () => {
             </p>
           </div>
         </div>
-
         <div className={styles['searchContainer']}>
           <div className={styles['searchInputWrapper']}>
             <span className={styles['searchIcon']} aria-hidden="true" />
@@ -374,7 +373,6 @@ const MedicineSearchPage: React.FC = () => {
               listId="medicine-search-suggestions"
             />
           </div>
-
           <div className={styles['controlsRow']}>
             <button
               onClick={() => setShowFilterPanel(true)}
@@ -428,7 +426,6 @@ const MedicineSearchPage: React.FC = () => {
             >
               {sortOrder === 'asc' ? 'A-Z' : 'Z-A'}
             </button>
-
             <button
               onClick={() => setShowKeyboardHelp(true)}
               type="button"
@@ -438,7 +435,6 @@ const MedicineSearchPage: React.FC = () => {
             >
               Keys
             </button>
-
             <button
               onClick={() => setShowMobileMenu((prev) => !prev)}
               type="button"
@@ -743,6 +739,7 @@ const MedicineSearchPage: React.FC = () => {
           </MobileMenu>
         </>
       )}
+      </div>
     </PageWrapper>
   );
 };

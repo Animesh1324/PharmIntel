@@ -112,13 +112,20 @@
     "save": "Save",
     "saving": "Saving",
     "saved": "Saved successfully",
-    "settings": "Choose your default language and which languages appear in your navbar dropdown.",
+    "settings": "Settings",
     "required": "Required",
     "errorSaving": "Failed to save preferences",
     "errorLoadingData": "Failed to load preferences"
   },
   "settings": {
-    "languagePreferences": "Language Preferences"
+    "languagePreferences": "Language Preferences",
+    "languagePreferencesDescription": "Choose your default language and which languages appear in the navbar dropdown."
+  },
+  "pwa": {
+    "installTitle": "Install AushadhiAI",
+    "installDescription": "Get instant access on your device",
+    "install": "Install",
+    "dismiss": "Dismiss"
   },
   "languages": {
     "en": "English",

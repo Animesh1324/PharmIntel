@@ -9,9 +9,9 @@ export interface PrescriptionRecord {
     dataUrl: string | null;
     previewUrl: string | null;
   };
-  parsedPrescription?: any;
+  parsedPrescription?: Record<string, unknown>;
   mappedMedicines: Array<{ displayName: string }>;
-  analysis?: any;
+  analysis?: Record<string, unknown>;
 }
 
 export interface CreatePrescriptionModelParams {
@@ -23,9 +23,9 @@ export interface CreatePrescriptionModelParams {
     dataUrl?: string;
     previewUrl?: string;
   };
-  parsedPrescription?: any;
+  parsedPrescription?: Record<string, unknown>;
   mappedMedicines?: Array<{ displayName: string }>;
-  analysis?: any;
+  analysis?: Record<string, unknown>;
 }
 
 export function createPrescriptionModel(params: CreatePrescriptionModelParams): PrescriptionRecord;

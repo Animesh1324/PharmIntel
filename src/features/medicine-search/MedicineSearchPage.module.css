@@ -1,3 +1,13 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--space-4);
+  width: 100%;
+  border: 1px solid var(--border-soft);
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
 .searchSurface {
   position: relative;
   overflow: visible;
@@ -8,6 +18,9 @@
   background:
     radial-gradient(circle at top left, rgb(var(--accent-rgb) / 14%), transparent 30%),
     linear-gradient(180deg, rgb(255 255 255 / 90%), rgb(244 249 253 / 82%));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   box-shadow:
     0 28px 58px rgb(17 43 76 / 12%),
     inset 0 1px 0 rgb(255 255 255 / 72%);

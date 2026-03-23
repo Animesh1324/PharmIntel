@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useUsageTracking } from '../utils/usageTracking';
 import { getSearchHistory, getTopSearchQueries, clearSearchHistory } from '../services/localStorageService';
+import styles from './SearchHistory.module.css';
 
 interface SearchHistoryEntry {
   query: string;
@@ -12,110 +13,10 @@ interface SearchHistoryProps {
   onSearchSelect: (query: string) => void;
 }
 
-const STYLES: Record<string, React.CSSProperties> = {
-  container: {
-    padding: '16px',
-    backgroundColor: 'var(--surface-primary)',
-    borderRadius: '8px',
-    border: '1px solid var(--border-soft)',
-    marginBottom: '20px',
-  },
-  header: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: '16px',
-    borderBottom: '1px solid var(--border-soft)',
-    paddingBottom: '12px',
-  },
-  title: {
-    fontSize: '16px',
-    fontWeight: 'bold',
-    color: 'var(--text-primary)',
-  },
-  clearButton: {
-    padding: '6px 12px',
-    backgroundColor: 'var(--surface-secondary)',
-    border: '1px solid var(--border-soft)',
-    borderRadius: '4px',
-    cursor: 'pointer',
-    fontSize: '12px',
-    color: 'var(--text-primary)',
-  },
-  section: {
-    marginBottom: '20px',
-  },
-  sectionTitle: {
-    fontSize: '12px',
-    fontWeight: 'bold',
-    color: 'var(--text-secondary)',
-    textTransform: 'uppercase',
-    marginBottom: '12px',
-  },
-  historyList: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '8px',
-  },
-  historyItem: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: '10px 12px',
-    backgroundColor: 'var(--surface-secondary)',
-    borderRadius: '6px',
-    cursor: 'pointer',
-    transition: 'all 0.2s ease',
-    border: '1px solid transparent',
-  },
-  historyItemHover: {
-    backgroundColor: 'var(--surface-tertiary)',
-    borderColor: 'var(--accent)',
-  },
-  historyQuery: {
-    fontSize: '14px',
-    color: 'var(--text-primary)',
-    fontWeight: '500',
-  },
-  historyTime: {
-    fontSize: '11px',
-    color: 'var(--text-tertiary)',
-  },
-  topQueriesGrid: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))',
-    gap: '8px',
-  },
-  topQueryTag: {
-    padding: '8px 12px',
-    backgroundColor: 'rgba(96, 165, 250, 0.12)',
-    color: 'var(--accent)',
-    borderRadius: '6px',
-    cursor: 'pointer',
-    fontSize: '13px',
-    fontWeight: '500',
-    textAlign: 'center',
-    border: '1px solid rgba(96, 165, 250, 0.25)',
-    transition: 'all 0.2s ease',
-  },
-  topQueryTagHover: {
-    backgroundColor: 'rgba(96, 165, 250, 0.22)',
-    borderColor: 'rgba(96, 165, 250, 0.4)',
-  },
-  emptyState: {
-    textAlign: 'center',
-    padding: '20px',
-    color: 'var(--text-secondary)',
-    fontSize: '13px',
-  },
-};
-
 const SearchHistory: React.FC<SearchHistoryProps> = ({ onSearchSelect }) => {
   const tracking = useUsageTracking('SearchHistory');
   const [history, setHistory] = useState<SearchHistoryEntry[]>([]);
   const [topQueries, setTopQueries] = useState<SearchHistoryEntry[]>([]);
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const [hoveredTopQuery, setHoveredTopQuery] = useState<string | null>(null);
 
   const loadHistory = () => {
     const allHistory = getSearchHistory();
@@ -168,22 +69,22 @@ const SearchHistory: React.FC<SearchHistoryProps> = ({ onSearchSelect }) => {
 
   if (history.length === 0 && topQueries.length === 0) {
     return (
-      <div style={STYLES['container']}>
-        <div style={STYLES['header']}>
-          <div style={STYLES['title']}>🔍 Search History</div>
+      <div className={styles['container']}>
+        <div className={styles['header']}>
+          <div className={styles['title']}>🔍 Search History</div>
         </div>
-        <div style={STYLES['emptyState']}>No search history yet. Start searching to build history.</div>
+        <div className={styles['emptyState']}>No search history yet. Start searching to build history.</div>
       </div>
     );
   }
 
   return (
-    <div style={STYLES['container']}>
-      <div style={STYLES['header']}>
-        <div style={STYLES['title']}>🔍 Search History</div>
+    <div className={styles['container']}>
+      <div className={styles['header']}>
+        <div className={styles['title']}>🔍 Search History</div>
         {history.length > 0 && (
           <button
-            style={STYLES['clearButton']}
+            className={styles['clearButton']}
             onClick={handleClearHistory}
             aria-label="Clear search history"
           >
@@ -193,19 +94,14 @@ const SearchHistory: React.FC<SearchHistoryProps> = ({ onSearchSelect }) => {
       </div>
 
       {topQueries.length > 0 && (
-        <div style={STYLES['section']}>
-          <div style={STYLES['sectionTitle']}>Popular Searches</div>
-          <div style={STYLES['topQueriesGrid']}>
+        <div className={styles['section']}>
+          <div className={styles['sectionTitle']}>Popular Searches</div>
+          <div className={styles['topQueriesGrid']}>
             {topQueries.map(entry => (
               <div
                 key={entry.query}
-                style={{
-                  ...STYLES['topQueryTag'],
-                  ...(hoveredTopQuery === entry.query && STYLES['topQueryTagHover']),
-                }}
+                className={styles['topQueryTag']}
                 onClick={() => handleSearchSelect(entry.query)}
-                onMouseEnter={() => setHoveredTopQuery(entry.query)}
-                onMouseLeave={() => setHoveredTopQuery(null)}
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) => {
@@ -224,19 +120,14 @@ const SearchHistory: React.FC<SearchHistoryProps> = ({ onSearchSelect }) => {
       )}
 
       {history.length > 0 && (
-        <div style={STYLES['section']}>
-          <div style={STYLES['sectionTitle']}>Recent Searches</div>
-          <div style={STYLES['historyList']}>
-            {history.map((entry, idx) => (
+        <div className={styles['section']}>
+          <div className={styles['sectionTitle']}>Recent Searches</div>
+          <div className={styles['historyList']}>
+            {history.map((entry) => (
               <div
                 key={`${entry.query}-${entry.timestamp}`}
-                style={{
-                  ...STYLES['historyItem'],
-                  ...(hoveredIndex === idx && STYLES['historyItemHover']),
-                }}
+                className={styles['historyItem']}
                 onClick={() => handleSearchSelect(entry.query)}
-                onMouseEnter={() => setHoveredIndex(idx)}
-                onMouseLeave={() => setHoveredIndex(null)}
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) => {
@@ -247,8 +138,8 @@ const SearchHistory: React.FC<SearchHistoryProps> = ({ onSearchSelect }) => {
                 }}
                 aria-label={`Re-search for ${entry.query}`}
               >
-                <span style={STYLES['historyQuery']}>{entry.query}</span>
-                <span style={STYLES['historyTime']}>{formatTime(entry.timestamp)}</span>
+                <span className={styles['historyQuery']}>{entry.query}</span>
+                <span className={styles['historyTime']}>{formatTime(entry.timestamp)}</span>
               </div>
             ))}
           </div>

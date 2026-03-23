@@ -35,6 +35,31 @@ interface StatChartProps {
 export function SimpleBarChart({ title, data, maxItems = 10 }: StatChartProps) {
   const displayData = data.slice(0, maxItems);
   const maxValue = Math.max(...displayData.map((d) => d.value), 1);
+  type BarWidthClass =
+    | 'barWidth10'
+    | 'barWidth20'
+    | 'barWidth30'
+    | 'barWidth40'
+    | 'barWidth50'
+    | 'barWidth60'
+    | 'barWidth70'
+    | 'barWidth80'
+    | 'barWidth90'
+    | 'barWidth100';
+
+  const getBarWidthClass = (value: number): BarWidthClass => {
+    const pct = Math.max(0, Math.min(100, Math.round((value / maxValue) * 100)));
+    if (pct <= 10) return 'barWidth10';
+    if (pct <= 20) return 'barWidth20';
+    if (pct <= 30) return 'barWidth30';
+    if (pct <= 40) return 'barWidth40';
+    if (pct <= 50) return 'barWidth50';
+    if (pct <= 60) return 'barWidth60';
+    if (pct <= 70) return 'barWidth70';
+    if (pct <= 80) return 'barWidth80';
+    if (pct <= 90) return 'barWidth90';
+    return 'barWidth100';
+  };
 
   return (
     <div className={styles['chartContainer']}>
@@ -45,8 +70,7 @@ export function SimpleBarChart({ title, data, maxItems = 10 }: StatChartProps) {
             <div className={styles['barLabel']}>{item.label}</div>
             <div className={styles['barWrapper']}>
               <div
-                className={styles['bar']}
-                style={{ width: `${(item.value / maxValue) * 100}%` }}
+                className={`${styles['bar']} ${styles[getBarWidthClass(item.value)] || ''}`}
               />
               <span className={styles['barValue']}>{item.value}</span>
             </div>

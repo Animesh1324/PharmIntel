@@ -10,9 +10,10 @@ interface PageWrapperProps {
 const PageWrapper: React.FC<PageWrapperProps> = ({ title, children, fullWidth }) => {
   return (
     <div
-      className={`${styles['wrapper']} ${
+      className={`max-w-6xl mx-auto px-4 md:px-6 lg:px-8 mt-10 ${styles['wrapper']} ${
         fullWidth ? styles['fullWidth'] : styles['constrained']
       }`}
+      data-testid="page-wrapper"
     >
       {title ? (
         <header className={styles['header']}>

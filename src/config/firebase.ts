@@ -66,8 +66,9 @@ ${authDomainLooksValid ? '' : `Invalid auth domain: ${firebaseAuthDomain}`}
 
 Check your environment configuration and restart the server.
 `;
-  logger.error(errorMessage);
-  throw new Error('Firebase configuration is invalid. Check environment variables.');
+  // Keep app booting even when Firebase credentials are missing.
+  // Individual auth operations will fail with actionable errors instead of blank-screening the app.
+  logger.warn(errorMessage);
 }
 
 if (import.meta.env.DEV && typeof window !== 'undefined') {

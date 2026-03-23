@@ -4,11 +4,17 @@
   flex-direction: column;
 }
 
+
 .main {
   flex: 1;
-  width: min(1248px, 100%);
+  width: 100%;
+  max-width: 96rem;
   margin: 0 auto;
-  padding: clamp(120px, 12vw, 144px) var(--space-6) var(--space-9);
+  padding-left: var(--space-6);
+  padding-right: var(--space-6);
+  padding-top: 0;
+  padding-bottom: var(--space-9);
+  box-sizing: border-box;
 }
 
 .mainNoChrome {
@@ -16,7 +22,7 @@
   padding: 10px;
 }
 
-@media (width <= 768px) {
+@media (width <=768px) {
   .main {
     padding: 112px var(--space-4) var(--space-7);
   }

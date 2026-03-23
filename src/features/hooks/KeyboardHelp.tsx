@@ -1,5 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import styles from './KeyboardHelp.module.css';
 
 interface KeyboardHelpProps {
   isOpen: boolean;
@@ -25,62 +26,26 @@ export const KeyboardHelp: React.FC<KeyboardHelpProps> = ({ isOpen, onClose }) =
   ];
 
   return (
-    <div
-      style={{
-        position: 'fixed',
-        inset: 0,
-        background: 'rgba(0, 0, 0, 0.5)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        zIndex: 2000,
-      }}
-      onClick={onClose}
-    >
-      <div
-        style={{
-          background: 'var(--surface-primary)',
-          borderRadius: 12,
-          padding: '32px',
-          maxWidth: 400,
-          border: '1px solid var(--border-soft)',
-          boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1)',
-        }}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
-          <h2 style={{ margin: 0, fontSize: 20, fontWeight: 600, color: 'var(--text-primary)' }}>
+    <div className={styles['overlay']} onClick={onClose}>
+      <div className={styles['modal']} onClick={(e) => e.stopPropagation()}>
+        <div className={styles['header']}>
+          <h2 className={styles['title']}>
             ⌨️ {t('keyboard.title') || 'Keyboard Shortcuts'}
           </h2>
           <button
             onClick={onClose}
             type="button"
-            style={{
-              background: 'none',
-              border: 'none',
-              fontSize: 24,
-              cursor: 'pointer',
-              color: 'var(--text-secondary)',
-            }}
+            className={styles['closeIconButton']}
           >
             ×
           </button>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <div className={styles['shortcuts']}>
           {shortcuts.map(({ key, action }) => (
-            <div key={key} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ color: 'var(--text-secondary)', fontSize: 14 }}>{action}</span>
-              <code
-                style={{
-                  background: 'var(--surface-secondary)',
-                  padding: '4px 8px',
-                  borderRadius: 4,
-                  fontSize: 12,
-                  fontWeight: 600,
-                  color: 'var(--text-primary)',
-                }}
-              >
+            <div key={key} className={styles['shortcutRow']}>
+              <span className={styles['shortcutAction']}>{action}</span>
+              <code className={styles['shortcutKey']}>
                 {key}
               </code>
             </div>
@@ -90,17 +55,7 @@ export const KeyboardHelp: React.FC<KeyboardHelpProps> = ({ isOpen, onClose }) =
         <button
           onClick={onClose}
           type="button"
-          style={{
-            width: '100%',
-            marginTop: 24,
-            padding: '12px',
-            background: 'var(--accent)',
-            color: 'white',
-            border: 'none',
-            borderRadius: 8,
-            fontWeight: 500,
-            cursor: 'pointer',
-          }}
+          className={styles['closeButton']}
         >
           {t('keyboard.close') || 'Close'}
         </button>
@@ -110,3 +65,4 @@ export const KeyboardHelp: React.FC<KeyboardHelpProps> = ({ isOpen, onClose }) =
 };
 
 export default KeyboardHelp;
+

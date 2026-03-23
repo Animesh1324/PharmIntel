@@ -20,8 +20,8 @@ export default function InstallPrompt() {
       <div className="install-prompt-content">
         <div className="install-prompt-icon">📱</div>
         <div className="install-prompt-text">
-          <h3>{t('pwa.installTitle') || 'Install AushadhiAI'}</h3>
-          <p>{t('pwa.installDescription') || 'Get instant access on your device'}</p>
+          <h3>{t('pwa.installTitle', { defaultValue: 'Install AushadhiAI' })}</h3>
+          <p>{t('pwa.installDescription', { defaultValue: 'Get instant access on your device' })}</p>
         </div>
       </div>
       <div className="install-prompt-actions">
@@ -29,15 +29,15 @@ export default function InstallPrompt() {
           onClick={installApp}
           className="install-prompt-btn primary"
           type="button"
-          aria-label={t('pwa.install') || 'Install'}
+          aria-label={t('pwa.install', { defaultValue: 'Install' })}
         >
-          {t('pwa.install') || 'Install'}
+          {t('pwa.install', { defaultValue: 'Install' })}
         </button>
         <button
           onClick={dismissPrompt}
           className="install-prompt-btn secondary"
           type="button"
-          aria-label={t('pwa.dismiss') || 'Dismiss'}
+          aria-label={t('pwa.dismiss', { defaultValue: 'Dismiss' })}
         >
           ✕
         </button>

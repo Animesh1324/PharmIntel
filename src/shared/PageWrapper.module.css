@@ -1,11 +1,18 @@
 .wrapper {
   width: 100%;
   margin: 0 auto;
+  padding-left: var(--space-6);
+  padding-right: var(--space-6);
+  box-sizing: border-box;
 }
+
 
 .constrained {
   max-width: 1080px;
+  margin-left: auto;
+  margin-right: auto;
 }
+
 
 .fullWidth {
   max-width: 100%;
@@ -23,7 +30,7 @@
   letter-spacing: var(--letter-spacing-tight);
 }
 
-@media (width <= 768px) {
+@media (width <=768px) {
   .header {
     margin-bottom: var(--space-5);
   }

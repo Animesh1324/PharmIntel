@@ -1,81 +1,102 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import EmptyState from '../../shared/EmptyState';
 import LoadingPlaceholder from '../../shared/LoadingPlaceholder';
-import PageWrapper from '../../shared/PageWrapper';
-import styles from './MedicinesPage.module.css';
+import Breadcrumb from '../../shared/Breadcrumb';
+import { MedicineCard } from '../../shared/MedicineCard';
+import type { Medicine } from '../medicine-search/useMedicineSearch';
 
-interface Medicine {
-  id: number;
-  name: string;
-}
+type MedicineCardReady = Pick<
+  Medicine,
+  | 'id'
+  | 'name'
+  | 'category'
+  | 'manufacturer'
+  | 'segment'
+  | 'rating'
+  | 'reviewCount'
+  | 'imageUrl'
+  | 'price'
+  | 'inStock'
+  | 'isTrending'
+> & { uses?: string[] };
 
-const MedicinesPage: React.FC = () => {
+const MedicinesPage = () => {
   const { t } = useTranslation();
-  const [data, setData] = useState<Medicine[] | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [error, setError] = useState<Error | null>(null);
+  const [medicines, setMedicines] = useState<Medicine[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      if (Math.random() > 0.5) {
-        setData([
-          { id: 1, name: 'Paracetamol' },
-          { id: 2, name: 'Ibuprofen' },
-        ]);
-      } else {
-        setError(new Error('Failed to fetch data'));
-      }
+    try {
+      // Fetch medicines logic here (placeholder until API is wired)
+      setMedicines([]);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to load medicines');
+    } finally {
       setLoading(false);
-    }, 1000);
-
-    return () => {
-      window.clearTimeout(timer);
-    };
+    }
   }, []);
 
   if (loading) {
     return (
-      <PageWrapper fullWidth>
+      <div className="universal-wrapper">
         <LoadingPlaceholder />
-      </PageWrapper>
+      </div>
     );
   }
 
   if (error) {
     return (
-      <PageWrapper fullWidth>
+      <div className="universal-wrapper">
         <EmptyState message={t('emptyState.errorLoadingData')} />
-      </PageWrapper>
+      </div>
     );
   }
 
   return (
-    <PageWrapper fullWidth>
-      <div className={styles['page']}>
-        <section className={styles['hero']}>
-          <span className={styles['eyebrow']}>Medicine Library</span>
-          <h2 className={styles['title']}>{t('medicines.title')}</h2>
-          <p className={styles['description']}>
-            Browse the medicine catalog in a calmer, clinical layout with clearer spacing and a
-            more premium visual rhythm.
-          </p>
-        </section>
+    <div className="universal-wrapper">
+      <Breadcrumb
+        items={[
+          { label: t('home.title'), path: '/' },
+          { label: t('medicines.title') },
+        ]}
+      />
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-8">
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{t('medicines.title')}</h1>
+        <button className="bg-primary-600 text-white px-4 py-2 rounded hover:bg-primary-700 focus:outline-none mt-4 md:mt-0" type="button">
+          {t('medicines.addMedicine')}
+        </button>
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {medicines.length > 0 ? (
+          medicines.map((medicine) => {
+            const normalizedMedicine: MedicineCardReady = {
+              id: medicine.id,
+              name: medicine.name,
+              category: medicine.category,
+              manufacturer: medicine.manufacturer,
+              segment: medicine.segment,
+              rating: medicine.rating,
+              reviewCount: medicine.reviewCount,
+              imageUrl: medicine.imageUrl,
+              price: medicine.price,
+              inStock: medicine.inStock,
+              isTrending: medicine.isTrending,
+              uses: Array.isArray(medicine.uses) ? medicine.uses : medicine.uses ? [medicine.uses] : undefined,
+            };
 
-        {data && data.length > 0 ? (
-          <ul className={styles['list']}>
-            {data.map((medicine) => (
-              <li key={medicine.id} className={styles['item']}>
-                <span className={styles['itemName']}>{medicine.name}</span>
-                <span className={styles['itemMeta']}>Medicine #{medicine.id}</span>
-              </li>
-            ))}
-          </ul>
+            return (
+              <div key={medicine.id} className="w-full md:w-[48%] mx-auto">
+                <MedicineCard medicine={normalizedMedicine} />
+              </div>
+            );
+          })
         ) : (
           <EmptyState message={t('medicineSearch.empty.noResults')} />
         )}
       </div>
-    </PageWrapper>
+    </div>
   );
 };
 

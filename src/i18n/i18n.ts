@@ -37,6 +37,6 @@ export const LANGUAGE_CODES = Object.keys(resources);
 export const ALL_LANGUAGES = LANGUAGE_CODES.map((code) => ({
   code,
   name: LANGUAGE_NAME_MAP[code] || code,
-})) as const;
+}));
 
 export { resources };

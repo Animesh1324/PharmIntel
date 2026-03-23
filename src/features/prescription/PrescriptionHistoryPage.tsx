@@ -11,7 +11,7 @@ interface PrescriptionRecord {
   uploadedAt: string;
   sourceType: string;
   mappedMedicines: Array<{ displayName: string }>;
-  analysis?: any;
+  analysis?: Record<string, unknown>;
 }
 
 const PrescriptionHistoryPage: React.FC = () => {

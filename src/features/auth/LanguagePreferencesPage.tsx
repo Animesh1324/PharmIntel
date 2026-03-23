@@ -150,7 +150,7 @@ const LanguagePreferencesPage: React.FC = () => {
             {t('settings.languagePreferences', { defaultValue: 'Language Preferences' })}
           </h1>
           <p className={styles['pageDescription']}>
-            {t('common.settings', {
+            {t('settings.languagePreferencesDescription', {
               defaultValue: 'Choose your default language and which languages appear in the navbar dropdown.',
             })}
           </p>
@@ -211,6 +211,7 @@ const LanguagePreferencesPage: React.FC = () => {
               disabled={!hasChanges || saving}
               variant="primary"
               size="md"
+              className={styles['saveButton']}
             >
               {saving
                 ? `${t('common.saving', { defaultValue: 'Saving' })}...`

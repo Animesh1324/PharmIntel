@@ -230,7 +230,6 @@ function Header() {
                 aria-label={`User menu for ${user.name || user.email}`}
                 aria-haspopup="menu"
                 aria-controls="profile-menu"
-                aria-expanded={profileMenuOpen}
               >
                 <div className="app-header__avatar">
                   {user.avatar ? (

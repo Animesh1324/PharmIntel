@@ -53,8 +53,9 @@ To get these values:
 4. Copy the values to your .env file
     `.trim();
 
-    logger.error(message);
-    throw new Error(`Missing required environment variables: ${missing.join(', ')}`);
+    // Do not block initial UI rendering; auth/features will surface scoped errors when used.
+    logger.warn(message);
+    return;
   }
 
   logger.info('✅ Environment validation passed');

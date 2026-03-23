@@ -11,9 +11,9 @@ import { ThemeProvider } from '../features/theme/ThemeProvider';
 export const Providers: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return (
     <ThemeProvider>
-      <LanguageProvider>
-        <AuthProvider>{children}</AuthProvider>
-      </LanguageProvider>
+      <AuthProvider>
+        <LanguageProvider>{children}</LanguageProvider>
+      </AuthProvider>
     </ThemeProvider>
   );
 };

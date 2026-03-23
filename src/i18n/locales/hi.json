@@ -112,13 +112,20 @@
     "save": "सहेजें",
     "saving": "सहेजा जा रहा है",
     "saved": "सफलतापूर्वक सहेजा गया",
-    "settings": "अपनी डिफ़ॉल्ट भाषा और नेवबार ड्रॉपडाउन में दिखने वाली भाषाएँ चुनें।",
+    "settings": "सेटिंग्स",
     "required": "आवश्यक",
     "errorSaving": "प्राथमिकताएँ सहेजने में विफल",
     "errorLoadingData": "प्राथमिकताएँ लोड करने में विफल"
   },
   "settings": {
-    "languagePreferences": "भाषा प्राथमिकताएँ"
+    "languagePreferences": "भाषा प्राथमिकताएँ",
+    "languagePreferencesDescription": "अपनी डिफ़ॉल्ट भाषा और नेवबार ड्रॉपडाउन में दिखने वाली भाषाएँ चुनें।"
+  },
+  "pwa": {
+    "installTitle": "AushadhiAI इंस्टॉल करें",
+    "installDescription": "अपने डिवाइस पर तुरंत एक्सेस प्राप्त करें",
+    "install": "इंस्टॉल करें",
+    "dismiss": "बंद करें"
   },
   "auth": {
     "email": "ईमेल",
